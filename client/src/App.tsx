@@ -65,6 +65,11 @@ export default function App() {
     if (!header) return;
     const update = () => setHeaderHeight(header.getBoundingClientRect().height);
     update();
+    // ResizeObserver is missing in jsdom (tests) and very old browsers; fall back to window resize
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", update);
+      return () => window.removeEventListener("resize", update);
+    }
     const observer = new ResizeObserver(update);
     observer.observe(header);
     return () => observer.disconnect();
