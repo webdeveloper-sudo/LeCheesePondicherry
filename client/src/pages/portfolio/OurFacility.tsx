@@ -2,7 +2,6 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import DynamicPageBanner from "@/components/DynamicPageBanner";
-import facilityBanner from "@/assets/images/hero-cheese-board.webp";
 import {
   MotionContainer,
   MotionHeading,
@@ -99,7 +98,6 @@ const OurFacility: React.FC = () => {
         pageKey="/portfolio/facility"
         fallbackTitle="Our Modern Facility"
         fallbackVariant="BannerAndBreadCrumb"
-        fallbackImage={facilityBanner}
       />
 
       {/* ── Stats Bar ────────────────────────────────────────────────────────── */}

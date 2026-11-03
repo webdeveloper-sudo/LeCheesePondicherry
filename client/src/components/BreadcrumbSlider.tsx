@@ -1,8 +1,10 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import heroCheeseBoard from "@/assets/images/hero-cheese-board.webp";
-import ResponsiveBannerImage from "./ResponsiveBannerImage";
+import ResponsiveBannerImage, { bannerAspectClass } from "./ResponsiveBannerImage";
+
+const SWIPE_THRESHOLD = 40; // px of horizontal movement before a swipe changes slide
 
 export interface CarouselSlide {
   image: string; // Large screen image
@@ -111,13 +113,42 @@ const BreadcrumbSlider: React.FC<BreadcrumbSliderProps> = ({
     if (isPaused || slides.length <= 1) return;
     const interval = setInterval(nextSlide, autoPlayInterval);
     return () => clearInterval(interval);
-  }, [isPaused, nextSlide, autoPlayInterval, slides.length]);
+  }, [isPaused, nextSlide, autoPlayInterval, slides.length, currentIndex]);
+
+  // Touch swipe (used on mobile, where the arrow buttons are hidden)
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    touchStart.current = { x: t.clientX, y: t.clientY };
+    setIsPaused(true);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    setIsPaused(false);
+    if (!start || slides.length <= 1) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    // Only treat clearly horizontal gestures as swipes so vertical scrolling still works
+    if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx < 0) nextSlide();
+    else prevSlide();
+  };
 
   return (
     <section
-      className="w-full h-[300px] sm:h-[150px] md:h-[300px] lg:h-[400px] xl:h-[450px] relative overflow-hidden select-none bg-black"
+      className={`w-full ${bannerAspectClass()} relative overflow-hidden select-none bg-black touch-pan-y`}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      onTouchCancel={() => {
+        touchStart.current = null;
+        setIsPaused(false);
+      }}
     >
       {/* Slides (Crossfade Transition) */}
       {slides.map((slide, index) => {
@@ -133,7 +164,6 @@ const BreadcrumbSlider: React.FC<BreadcrumbSliderProps> = ({
           >
             <ResponsiveBannerImage
               image={slide.image}
-              tabletImage={slide.tabletImage}
               mobileImage={slide.mobileImage}
               alt={currentTitle}
               loading={index === 0 ? "eager" : "lazy"}
@@ -172,11 +202,12 @@ const BreadcrumbSlider: React.FC<BreadcrumbSliderProps> = ({
         );
       })}
 
-      {/* Top-Left Breadcrumb */}
+      {/* Breadcrumb: top-right on mobile, top-left from tab up */}
       <div
         className="
-          absolute top-4 left-4 sm:top-5 sm:left-6 md:top-6 md:left-10 lg:left-16
-          text-xs sm:text-sm md:text-base font-medium text-white
+          absolute top-0 right-0 sm:top-5 sm:right-6 md:top-6 md:right-auto md:left-10 lg:left-16
+          max-w-[calc(100%-2rem)] justify-end md:justify-start
+          text-[10px] sm:text-sm md:text-base font-medium text-white
           flex flex-wrap items-center gap-1.5 sm:gap-2 z-20
           bg-black/25 backdrop-blur-xs px-3.5 py-1.5 rounded-full border border-white/20 shadow-sm
         "
@@ -218,11 +249,11 @@ const BreadcrumbSlider: React.FC<BreadcrumbSliderProps> = ({
           onClick={prevSlide}
           aria-label="Previous slide"
           className="
-            absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20
-            w-10 h-10 sm:w-12 sm:h-12 rounded-full
+            absolute left-6 top-1/2 -translate-y-1/2 z-20 hidden md:flex
+            w-12 h-12 rounded-full
             bg-white/80 hover:bg-white text-gray-900
             shadow-lg backdrop-blur-xs
-            flex items-center justify-center
+            items-center justify-center
             transition-all duration-300 hover:scale-110 active:scale-95
             focus:outline-none focus:ring-2 focus:ring-white/50
           "
@@ -237,11 +268,11 @@ const BreadcrumbSlider: React.FC<BreadcrumbSliderProps> = ({
           onClick={nextSlide}
           aria-label="Next slide"
           className="
-            absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20
-            w-10 h-10 sm:w-12 sm:h-12 rounded-full
+            absolute right-6 top-1/2 -translate-y-1/2 z-20 hidden md:flex
+            w-12 h-12 rounded-full
             bg-white/80 hover:bg-white text-gray-900
             shadow-lg backdrop-blur-xs
-            flex items-center justify-center
+            items-center justify-center
             transition-all duration-300 hover:scale-110 active:scale-95
             focus:outline-none focus:ring-2 focus:ring-white/50
           "

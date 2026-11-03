@@ -21,19 +21,19 @@ import {
   ExternalLink,
   Type,
   Smartphone,
-  Tablet,
   Monitor,
   AlertTriangle,
 } from "lucide-react";
 import { bannerAPI, BannerConfigData, BannerSlideItem } from "@/lib/api";
 import { clearBannerCache } from "@/components/DynamicPageBanner";
+import { DEFAULT_BANNER } from "@/components/ResponsiveBannerImage";
 import { useToastStore } from "@/store/useToastStore";
 import { prepareImageUpload } from "@/lib/imageUpload";
 
 type SlotField = "mobileImage" | "tabletImage" | "image";
 type PreviewDevice = "mobile" | "tablet" | "large";
 
-// One upload slot per device view. Tab is optional and falls back to the large screen image.
+// One upload slot per device view. The large screen image is also used on tabs (768px+).
 const VIEW_SLOTS: {
   field: SlotField;
   device: PreviewDevice;
@@ -42,15 +42,14 @@ const VIEW_SLOTS: {
   required: boolean;
   Icon: typeof Monitor;
 }[] = [
-  { field: "mobileImage", device: "mobile", label: "Mobile", size: "800 × 600", required: true, Icon: Smartphone },
-  { field: "tabletImage", device: "tablet", label: "Tab", size: "1200 × 450", required: false, Icon: Tablet },
-  { field: "image", device: "large", label: "Large Screen", size: "1920 × 500", required: true, Icon: Monitor },
+  { field: "mobileImage", device: "mobile", label: "Mobile", size: "374 × 289", required: true, Icon: Smartphone },
+  { field: "image", device: "large", label: "Large Screen / Tab", size: "1904 × 448", required: true, Icon: Monitor },
 ];
 
 const PREVIEW_FRAME: Record<PreviewDevice, string> = {
-  mobile: "max-w-[260px] h-[200px]",
-  tablet: "max-w-[480px] h-[200px]",
-  large: "w-full h-[190px] sm:h-[230px]",
+  mobile: "max-w-[260px] aspect-[374/289]",
+  tablet: "max-w-[480px] aspect-[1904/448]",
+  large: "w-full aspect-[1904/448]",
 };
 
 const getPreviewImage = (slide: BannerSlideItem | undefined, device: PreviewDevice) => {
@@ -102,7 +101,8 @@ const MENU_PAGES: PageDefinition[] = [
     defaultTitle: "About Us",
     defaultSlides: [
       {
-        image: "https://images.unsplash.com/photo-1452195100486-9cc805987862?auto=format&fit=crop&q=80&w=1600",
+        image: DEFAULT_BANNER.large,
+        mobileImage: DEFAULT_BANNER.mobile,
         title: "About Us",
       },
     ],
@@ -114,7 +114,8 @@ const MENU_PAGES: PageDefinition[] = [
     defaultTitle: "The Artisan Process",
     defaultSlides: [
       {
-        image: "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&q=80&w=1600",
+        image: DEFAULT_BANNER.large,
+        mobileImage: DEFAULT_BANNER.mobile,
         title: "The Artisan Process",
       },
     ],
@@ -126,7 +127,8 @@ const MENU_PAGES: PageDefinition[] = [
     defaultTitle: "Our Modern Facility",
     defaultSlides: [
       {
-        image: "https://images.unsplash.com/photo-1589881133595-a3c085cb731d?auto=format&fit=crop&q=80&w=1600",
+        image: DEFAULT_BANNER.large,
+        mobileImage: DEFAULT_BANNER.mobile,
         title: "Our Modern Facility",
       },
     ],
@@ -138,7 +140,8 @@ const MENU_PAGES: PageDefinition[] = [
     defaultTitle: "Visual Gallery",
     defaultSlides: [
       {
-        image: "https://images.unsplash.com/photo-1552767059-ce182ead6c1b?auto=format&fit=crop&q=80&w=1600",
+        image: DEFAULT_BANNER.large,
+        mobileImage: DEFAULT_BANNER.mobile,
         title: "Visual Gallery",
       },
     ],
@@ -150,7 +153,8 @@ const MENU_PAGES: PageDefinition[] = [
     defaultTitle: "What Our Customers Say",
     defaultSlides: [
       {
-        image: "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&q=80&w=1600",
+        image: DEFAULT_BANNER.large,
+        mobileImage: DEFAULT_BANNER.mobile,
         title: "What Our Customers Say",
       },
     ],
@@ -162,7 +166,8 @@ const MENU_PAGES: PageDefinition[] = [
     defaultTitle: "Wholesale & Partnerships",
     defaultSlides: [
       {
-        image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=1600",
+        image: DEFAULT_BANNER.large,
+        mobileImage: DEFAULT_BANNER.mobile,
         title: "Wholesale & Partnerships",
       },
     ],
@@ -174,7 +179,8 @@ const MENU_PAGES: PageDefinition[] = [
     defaultTitle: "The Cheese Journal",
     defaultSlides: [
       {
-        image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=1600",
+        image: DEFAULT_BANNER.large,
+        mobileImage: DEFAULT_BANNER.mobile,
         title: "The Cheese Journal",
       },
     ],
@@ -186,7 +192,8 @@ const MENU_PAGES: PageDefinition[] = [
     defaultTitle: "Get In Touch",
     defaultSlides: [
       {
-        image: "https://images.unsplash.com/photo-1452195100486-9cc805987862?auto=format&fit=crop&q=80&w=1600",
+        image: DEFAULT_BANNER.large,
+        mobileImage: DEFAULT_BANNER.mobile,
         title: "Get In Touch",
       },
     ],
@@ -198,7 +205,8 @@ const MENU_PAGES: PageDefinition[] = [
     defaultTitle: "Frequently Asked Questions",
     defaultSlides: [
       {
-        image: "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&q=80&w=1600",
+        image: DEFAULT_BANNER.large,
+        mobileImage: DEFAULT_BANNER.mobile,
         title: "Frequently Asked Questions",
       },
     ],
@@ -210,7 +218,8 @@ const MENU_PAGES: PageDefinition[] = [
     defaultTitle: "Order Confirmation",
     defaultSlides: [
       {
-        image: "https://images.unsplash.com/photo-1552767059-ce182ead6c1b?auto=format&fit=crop&q=80&w=1600",
+        image: DEFAULT_BANNER.large,
+        mobileImage: DEFAULT_BANNER.mobile,
         title: "Order Confirmation",
       },
     ],
@@ -748,7 +757,7 @@ export default function BannerManagement() {
               <strong>BannerAndBreadCrumb:</strong> Single background image + page title.
             </li>
             <li>
-              <strong>Device Images:</strong> Every slide has 3 images — <strong>Mobile</strong> (required, below 768px), <strong>Tab</strong> (optional, 768–1023px) and <strong>Large Screen</strong> (required, 1024px+). If no Tab image is uploaded, the Large Screen image is used on tabs.
+              <strong>Device Images:</strong> Every slide has 2 images — <strong>Mobile</strong> (required, 374 × 289, below 768px) and <strong>Large Screen</strong> (required, 1904 × 448, 768px and up incl. tabs). The banner height scales with the screen width, so the full image is shown without cropping.
             </li>
             <li>
               <strong>Title & Overlay Rule:</strong> Whenever a title is applied to a slide/banner, a <span className="font-mono bg-amber-200/60 px-1 py-0.5 rounded text-amber-950 font-bold">black/35 gradient overlay (rgba(0,0,0,0.35))</span> is automatically applied to ensure crisp, elegant readability.

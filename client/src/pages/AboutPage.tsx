@@ -74,7 +74,6 @@ export default function AboutPage() {
         pageKey="/about"
         fallbackTitle="About Us"
         fallbackVariant="BannerAndBreadCrumb"
-        fallbackImage={cheesemakerImage}
       />
 
       {/* ── Origin Story ─────────────────────────────────────────────────────── */}

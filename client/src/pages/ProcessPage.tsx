@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import cheesemakerImage from "@/assets/images/process-hero-new.webp";
 import cow from "@/assets/icons/process/cow.webp";
 import curd from "@/assets/icons/process/curd.webp";
 import caves from "@/assets/icons/process/cave.webp";
@@ -54,7 +53,6 @@ export default function ProcessPage() {
         pageKey="/process"
         fallbackTitle="The Artisan Process"
         fallbackVariant="BannerAndBreadCrumb"
-        fallbackImage={cheesemakerImage}
       />
 
       <section className="py-20">

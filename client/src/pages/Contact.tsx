@@ -1,7 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import CountryList from "country-list-with-dial-code-and-flag";
-import heroImage from "@/assets/images/hero-cheese-board.webp";
 import DynamicPageBanner from "@/components/DynamicPageBanner";
 import SubmissionSuccessModal from "@/components/ui/SubmissionSuccessModal";
 import {
@@ -103,7 +102,6 @@ export default function ContactPage() {
         pageKey="/contact"
         fallbackTitle="Get In Touch"
         fallbackVariant="BannerAndBreadCrumb"
-        fallbackImage={heroImage}
       />
 
       <section className="py-24 relative overflow-hidden">

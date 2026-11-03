@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import FlashSaleBanner from "@/components/FlashSaleBanner";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -54,6 +54,22 @@ export default function App() {
   const [isRouting, setIsRouting] = useState(false);
   const [settings, setSettings] = useState<any>(null);
 
+  // The header is position: fixed, so the space under it has to match its real
+  // height (top bar, flash sale banner, nav). Measure it instead of guessing.
+  const headerSpacerRef = useRef<HTMLDivElement>(null);
+  const [headerHeight, setHeaderHeight] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (isAdminPath) return;
+    const header = headerSpacerRef.current?.querySelector("header");
+    if (!header) return;
+    const update = () => setHeaderHeight(header.getBoundingClientRect().height);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, [isAdminPath]);
+
   useEffect(() => {
     setIsRouting(true);
     const timer = setTimeout(() => {
@@ -85,10 +101,14 @@ export default function App() {
     <CartProvider>
       {/* {isRouting && <LoaderComponent fullScreen={true} size="lg" label="Loading..." />} */}
       {!isAdminPath && (
-        <div className={isFlashSaleActive 
-          ? "mb-[160px] sm:mb-[180px] md:mb-[185px]" 
-          : "mb-[110px] sm:mb-[130px] md:mb-[135px]"
-        }>
+        <div
+          ref={headerSpacerRef}
+          className={isFlashSaleActive
+            ? "mb-[160px] sm:mb-[180px] md:mb-[185px]"
+            : "mb-[110px] sm:mb-[130px] md:mb-[135px]"
+          }
+          style={headerHeight !== null ? { marginBottom: headerHeight } : undefined}
+        >
           <Header settings={settings} isFlashSaleActive={!!isFlashSaleActive} />
         </div>
       )}

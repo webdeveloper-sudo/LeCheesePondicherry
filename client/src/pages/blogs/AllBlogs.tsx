@@ -1,4 +1,3 @@
-import heroImage from "@/assets/images/hero-cheese-board.webp";
 import DynamicPageBanner from "@/components/DynamicPageBanner";
 import { BlogsGrid } from "./components/BlogsGrid";
 
@@ -10,7 +9,6 @@ export default function AllBlogs() {
         pageKey="/stories"
         fallbackTitle="The Cheese Journal"
         fallbackVariant="BannerAndBreadCrumb"
-        fallbackImage={heroImage}
       />
 
       {/* Post Grid */}

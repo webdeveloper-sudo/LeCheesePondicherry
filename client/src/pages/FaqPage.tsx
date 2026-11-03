@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import DynamicPageBanner from "@/components/DynamicPageBanner";
-import faqBanner from "@/assets/images/process-hero-new.webp";
 import {
   MotionContainer,
   MotionHeading,
@@ -89,7 +88,6 @@ export default function FAQPage() {
         pageKey="/faq"
         fallbackTitle="Frequently Asked Questions"
         fallbackVariant="BannerAndBreadCrumb"
-        fallbackImage={faqBanner}
       />
 
       <div className="container mx-auto px-4 max-w-4xl py-16">
