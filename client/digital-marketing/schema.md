@@ -109,7 +109,7 @@
       ],
 
       "url": [
-        "https://www.lepondicheese.com/shop",
+        "https:https://www.lepondicheese.com/buy-cheese-online",
         "https://www.lepondicheese.com/about",
         "https://www.lepondicheese.com/portfolio",
         "https://www.lepondicheese.com/wholesale",
@@ -123,7 +123,7 @@
       "@type": "ItemList",
       "@id": "https://www.lepondicheese.com/#cheese-catalog",
       "name": "Le Pondicherry Cheese Collection",
-      "url": "https://www.lepondicheese.com/shop",
+      "url": "https://www.lepondicheese.com/buy-cheese-online",
       "numberOfItems": 8,
 
       "itemListElement": [
@@ -133,9 +133,9 @@
           "position": 1,
           "item": {
             "@type": "Product",
-            "@id": "https://www.lepondicheese.com/#product-feta",
-            "name": "Feta",
-            "description": "Crumbly and brined soft salad cheese.",
+            "@id": "https://www.lepondicheese.com/#product-fetta-cheese",
+            "name": "Fetta Cheese",
+            "description": "Crumbly and Brined",
             "brand": {
               "@type": "Brand",
               "name": "Le Pondicherry Cheese"
@@ -145,7 +145,7 @@
               "price": "360.00",
               "priceCurrency": "INR",
               "availability": "https://www.schema.org/InStock",
-              "url": "https://www.lepondicheese.com/products/feta"
+              "url": "https://www.lepondicheese.com/products/buy-fetta-cheese"
             }
           }
         },
@@ -155,9 +155,9 @@
           "position": 2,
           "item": {
             "@type": "Product",
-            "@id": "https://www.lepondicheese.com/#product-halloumi",
-            "name": "Halloumi",
-            "description": "The grilled cheese with high heat stability.",
+            "@id": "https://www.lepondicheese.com/#product-halloumi-cheese",
+            "name": "Halloumi Cheese",
+            "description": "The grilled cheese - high heat stability.",
             "brand": {
               "@type": "Brand",
               "name": "Le Pondicherry Cheese"
@@ -167,7 +167,7 @@
               "price": "360.00",
               "priceCurrency": "INR",
               "availability": "https://www.schema.org/InStock",
-              "url": "https://www.lepondicheese.com/products/hallomi"
+              "url": "https://www.lepondicheese.com/products/buy-halloumi-cheese"
             }
           }
         },
@@ -177,8 +177,8 @@
           "position": 3,
           "item": {
             "@type": "Product",
-            "@id": "https://www.lepondicheese.com/#product-fresh-mozzarella",
-            "name": "Fresh Mozzarella",
+            "@id": "https://www.lepondicheese.com/#product-mozzarella-cheese",
+            "name": "Mozzarella Cheese",
             "description": "Soft, fresh and gently melting.",
             "brand": {
               "@type": "Brand",
@@ -189,7 +189,7 @@
               "price": "300.00",
               "priceCurrency": "INR",
               "availability": "https://www.schema.org/InStock",
-              "url": "https://www.lepondicheese.com/products/mozzarella"
+              "url": "https://www.lepondicheese.com/products/buy-mozzarella-cheese"
             }
           }
         },
@@ -199,9 +199,9 @@
           "position": 4,
           "item": {
             "@type": "Product",
-            "@id": "https://www.lepondicheese.com/#product-burrata",
-            "name": "Burrata",
-            "description": "Soft, fresh and gently melting.",
+            "@id": "https://www.lepondicheese.com/#product-burrata-cheese",
+            "name": "Burrata Cheese",
+            "description": "Creamy Inside, Glossy Outside",
             "brand": {
               "@type": "Brand",
               "name": "Le Pondicherry Cheese"
@@ -211,7 +211,7 @@
               "price": "175.00",
               "priceCurrency": "INR",
               "availability": "https://www.schema.org/InStock",
-              "url": "https://www.lepondicheese.com/products/burrata"
+              "url": "https://www.lepondicheese.com/products/buy-burrata-cheese"
             }
           }
         },
@@ -221,8 +221,8 @@
           "position": 5,
           "item": {
             "@type": "Product",
-            "@id": "https://www.lepondicheese.com/#product-grana-cherry",
-            "name": "Grana Cherry",
+            "@id": "https://www.lepondicheese.com/#product-grana-cherry-cheese",
+            "name": "Grana Cherry Cheese",
             "description": "Hard, aged and grate-ready.",
             "brand": {
               "@type": "Brand",
@@ -233,7 +233,7 @@
               "price": "450.00",
               "priceCurrency": "INR",
               "availability": "https://www.schema.org/InStock",
-              "url": "https://www.lepondicheese.com/products/grana-chery"
+              "url": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese"
             }
           }
         },
@@ -243,8 +243,8 @@
           "position": 6,
           "item": {
             "@type": "Product",
-            "@id": "https://www.lepondicheese.com/#product-pondy-orange",
-            "name": "Pondy Orange",
+            "@id": "https://www.lepondicheese.com/#product-pondy-orange-cheese",
+            "name": "Pondy Orange Cheese",
             "description": "Smooth, mature and versatile.",
             "brand": {
               "@type": "Brand",
@@ -255,7 +255,7 @@
               "price": "420.00",
               "priceCurrency": "INR",
               "availability": "https://www.schema.org/InStock",
-              "url": "https://www.lepondicheese.com/products/pondyorange"
+              "url": "https://www.lepondicheese.com/products/buy-cheddar-cheese"
             }
           }
         },
@@ -265,9 +265,9 @@
           "position": 7,
           "item": {
             "@type": "Product",
-            "@id": "https://www.lepondicheese.com/#product-daddy-swiss",
-            "name": "Daddy Swiss",
-            "description": "Rich, mature Swiss-style cheese.",
+            "@id": "https://www.lepondicheese.com/#product-daddy-swiss-cheese",
+            "name": "Daddy Swiss Cheese",
+            "description": "Rich, Mature Swiss-Style",
             "brand": {
               "@type": "Brand",
               "name": "Le Pondicherry Cheese"
@@ -277,7 +277,7 @@
               "price": "450.00",
               "priceCurrency": "INR",
               "availability": "https://www.schema.org/InStock",
-              "url": "https://www.lepondicheese.com/products/daddy-swiss"
+              "url": "https://www.lepondicheese.com/products/buy-daddy-swiss-fondue-cheese"
             }
           }
         },
@@ -287,7 +287,7 @@
           "position": 8,
           "item": {
             "@type": "Product",
-            "@id": "https://www.lepondicheese.com/#productbuy-baby-swiss-cheese",
+            "@id": "https://www.lepondicheese.com/#product-buy-baby-swiss-cheese",
             "name": "Baby Swiss Cheese",
             "description": "Mild and gently sweet.",
             "brand": {
@@ -299,7 +299,7 @@
               "price": "420.00",
               "priceCurrency": "INR",
               "availability": "https://www.schema.org/InStock",
-              "url": "https://www.lepondicheese.com/products/baby-swiss"
+              "url": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese"
             }
           }
         }
@@ -405,10 +405,10 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Shop Our Cheeses",
-          "url": "https://www.lepondicheese.com/shop"
+          "url": "https://www.lepondicheese.com/buy-cheese-online"
         },
         {
-          "@type": "ListItem",.
+          "@type": "ListItem",
           "position": 2,
           "name": "Our Story",
           "url": "https://www.lepondicheese.com/about"
@@ -417,7 +417,7 @@
           "@type": "ListItem",
           "position": 3,
           "name": "View All Cheeses",
-          "url": "https://www.lepondicheese.com/shop"
+          "url": "https://www.lepondicheese.com/buy-cheese-online"
         },
         {
           "@type": "ListItem",
@@ -447,7 +447,6 @@
 }
 </script>
 
-
 <!-- Home END -->
 
 <!-- SHOP START -->
@@ -465,9 +464,9 @@
     },
     {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/shop-cheese#pizza-cheese",
-      "name": "Pizza Cheese",
-      "image": "https://drive.google.com/thumbnail?id=1rEKFoS2D0IbzlUgMjVkOn9-Pr54AlsDX&sz=w1000 ",
+      "@id": "https://www.lepondicheese.com/buy-cheese-online#pizza-cheese",
+      "name": "Pizzaella Cheese",
+      "image": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494258/lepondicheese.com/products/PIZZAELLA_Front_result_1792494254993_dqnfmz.webp",
       "description": "Built for High-Heat Cooking",
       "url": "",
       "offers": {
@@ -478,13 +477,12 @@
         "url": "https://www.lepondicheese.com/products/buy-pizza-cheese"
       }
     },
-
     {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/shop-cheese#fetta-cheese",
+      "@id": "https://www.lepondicheese.com/buy-cheese-online#fetta-cheese",
       "name": "Fetta Cheese",
-      "image": "https://drive.google.com/thumbnail?id=16iUjgfeT-isKZOWi7zGoOCoW0olQXp5m&sz=w1000 ",
-      "description": "Crumbly and moist",
+      "image": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494310/lepondicheese.com/products/FETTA_Front_result_1792494307107_snh7m8.webp",
+      "description": "Crumbly and Brined",
       "url": "https://www.lepondicheese.com/products/buy-fetta-cheese",
       "offers": {
         "@type": "Offer",
@@ -494,12 +492,11 @@
         "url": "https://www.lepondicheese.com/products/buy-fetta-cheese"
       }
     },
-
     {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/shop-cheese#halloumi-cheese",
+      "@id": "https://www.lepondicheese.com/buy-cheese-online#halloumi-cheese",
       "name": "Halloumi Cheese",
-      "image": "https://drive.google.com/thumbnail?id=1I3lschsmW_iZ7bLYyWJlCBCCx4tW950I&sz=w1000 ",
+      "image": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494357/lepondicheese.com/products/Hallomi_Front_result_1792494353366_hq1gki.webp",
       "description": "The Grilling Cheese – High Heat Stable",
       "url": "https://www.lepondicheese.com/products/buy-halloumi-cheese",
       "offers": {
@@ -510,12 +507,11 @@
         "url": "https://www.lepondicheese.com/products/buy-halloumi-cheese"
       }
     },
-
     {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/shop-cheese#ricotta-cheese",
+      "@id": "https://www.lepondicheese.com/buy-cheese-online#ricotta-cheese",
       "name": "Ricotta Cheese",
-      "image": "RICOTTA-IMAGE-URL",
+      "image": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494424/lepondicheese.com/products/RICOTTA_Top_result_1792494422988_7an3fj.webp",
       "description": "Light & Whey-Based",
       "url": "https://www.lepondicheese.com/products/buy-ricotta-cheese",
       "offers": {
@@ -526,13 +522,11 @@
         "url": "https://www.lepondicheese.com/products/buy-ricotta-cheese"
       }
     },
-
     {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/shop-cheese#bocconcini-cheese",
+      "@id": "https://www.lepondicheese.com/buy-cheese-online#bocconcini-cheese",
       "name": "Bocconcini Cheese",
-      "image": "https://drive.google.com/thumbnail?id=1NI_BGC3oGtcWvjJExkYqAAGB4XUtBecp&sz=w1000",
-      "description": "Small, Fresh & Mild",
+      "image": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494511/lepondicheese.com/products/BOCCONCINI_Top_result_1792494507339_1vdzzn.webp",
       "url": "https://www.lepondicheese.com/products/buy-bocconcini-cheese",
       "offers": {
         "@type": "Offer",
@@ -542,12 +536,11 @@
         "url": "https://www.lepondicheese.com/products/buy-bocconcini-cheese"
       }
     },
-
     {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/shop-cheese#mozzarella-cheese",
+      "@id": "https://www.lepondicheese.com/buy-cheese-online#mozzarella-cheese",
       "name": "Mozzarella Cheese",
-      "image": "https://drive.google.com/thumbnail?id=1R8TqTOigCA0eZ9QbcAM52Rk7Fy12-IZl&sz=w1000 ",
+      "image": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494558/lepondicheese.com/products/MOZZARELLA_Top_result_1792494556315_v0ad4q.webp",
       "description": "Soft, Fresh & Gently Melting",
       "url": "https://www.lepondicheese.com/products/buy-mozzarella-cheese",
       "offers": {
@@ -558,12 +551,11 @@
         "url": "https://www.lepondicheese.com/products/buy-mozzarella-cheese"
       }
     },
-
     {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/shop-cheese#burrata-cheese",
+      "@id": "https://www.lepondicheese.com/buy-cheese-online#burrata-cheese",
       "name": "Burrata Cheese",
-      "image":"https://drive.google.com/thumbnail?id=1MwzV2g8p8_m9H8oDZSn06RfwJpqAcpfJ&sz=w1000 ",
+      "Image": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494604/lepondicheese.com/products/BURRATA_Top_result_1792494600542_6nau62.webp",
       "description": "Creamy Inside, Glossy Outside",
       "url": "https://www.lepondicheese.com/products/buy-burrata-cheese",
       "offers": {
@@ -574,12 +566,11 @@
         "url": "https://www.lepondicheese.com/products/buy-burrata-cheese"
       }
     },
-
     {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/shop-cheese#pondy-orange-cheese",
+      "@id": "https://www.lepondicheese.com/buy-cheese-online#pondy-orange-cheese",
       "name": "Pondy Orange Cheese",
-      "Image": "https://drive.google.com/thumbnail?id=1kS61BOzWDhF4whBF_7odNndwmg6K3zbY&sz=w1000 ",
+      "Image": "https://drive.google.com/thumbnail?id=1kS61BOzWDhF4whBF_7odNndwmg6K3zbY&sz=w1000",
       "description": "Smooth, Mature & Versatile",
       "url": "https://www.lepondicheese.com/products/buy-cheddar-cheese",
       "offers": {
@@ -590,12 +581,11 @@
         "url": "https://www.lepondicheese.com/products/buy-cheddar-cheese"
       }
     },
-
     {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/shop-cheese#grana-cherry-cheese",
+      "@id": "https://www.lepondicheese.com/buy-cheese-online#grana-cherry-cheese",
       "name": "Grana Cherry Cheese",
-      "image": "GRANA-CHERRY-IMAGE-URL",
+      "image": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494660/lepondicheese.com/products/GRANA_CHERY_Front_result_1792494656206_o3x456.webp",
       "description": "Hard, Aged & Grate-Ready",
       "url": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese",
       "offers": {
@@ -606,12 +596,11 @@
         "url": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese"
       }
     },
-
  {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/shop-cheese#Baby-swiss-cheese",
+      "@id": "https://www.lepondicheese.com/buy-cheese-online#Baby-swiss-cheese",
       "name": "Baby Swiss Cheese",
-      "image": "https://drive.google.com/thumbnail?id=1V_r44qSncnKtoCWrIaFznc4vQnFE1FGv&sz=w1000 ",
+      "image": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494767/lepondicheese.com/products/BABY_SWISS_Front_result_1792494763871_nhl0vz.webp",
       "description": "Mild & Gently Sweet",
       "url": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese",
       "offers": {
@@ -622,14 +611,11 @@
         "url": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese"
       }
     },
-
-
-
     {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/shop-cheese#daddy-swiss-cheese",
+      "@id": "https://www.lepondicheese.com/buy-cheese-online#daddy-swiss-cheese",
       "name": "Daddy Swiss Cheese",
-      "image": "https://drive.google.com/thumbnail?id=1pt7_obtupzq26SrwgIyyuJg6Nbspbt7n&sz=w1000 ",
+      "image": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494727/lepondicheese.com/products/DADDY_SWISS_Front_result_1792494725077_hjt59t.webp",
       "description": "Rich, Mature Swiss-Style",
       "url": "https://www.lepondicheese.com/products/buy-daddy-swiss-fondue-cheese",
       "offers": {
@@ -642,9 +628,9 @@
     },
     {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/shop#paneer",
+      "@id": "https://www.lepondicheese.com/buy-cheese-online#paneer",
       "name": "Paneer",
-      "image": "https://www.lh3.googleusercontent.com/d/126NV97ttLy8Z77kaBbO2oDfXTXpFXxEs",
+      "image": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494136/lepondicheese.com/products/PANEER_Front_result_1792494133072_h1zcyf.webp",
       "description": "Firm and crumbly",
       "url": "https://www.lepondicheese.com/products/buy-paneer-online",
       "offers": {
@@ -657,7 +643,7 @@
     },
     {
       "@type": "WebPageElement",
-      "@id": "https://www.lepondicheese.com/shop-cheese#wholesale-partnerships",
+      "@id": "https://www.lepondicheese.com/buy-cheese-online#wholesale-partnerships",
       "name": "Wholesale & Partnerships",
       "description": "Elevate your menu with Pondicherry's finest handcrafted artisan cheeses. We partner with premium restaurants, hotels, and cafes across India.",
       "url": "https://www.lepondicheese.com/wholesale",
@@ -675,19 +661,25 @@
 </script>
 
 
-
-
 <!-- SHOP END -->
 
 <!-- PIZZELLA START -->
+
 <script type="application/ld+json">
 {
-  "@context": "https://www.schema.org",
+  "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://www.lepondicheese.com/products/buy-pizza-cheese#webpage",
+      "url": "https://www.lepondicheese.com/products/buy-pizza-cheese",
+      "name": "Buy Pizza Cheese | Le Pondicherry Cheese",
+      "description": "Buy premium Pizza Cheese online at Le Pondicherry Cheese. Enjoy excellent melt, stretch and flavour. Check pizza cheese prices and shop today."
+    },
+    {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/products/pizzaella#product",
-      "name": "Pizza Cheese",
+      "@id": "https://www.lepondicheese.com/products/buy-pizza-cheese#product",
+      "name": "Pizzaella Cheese",
       "url": "https://www.lepondicheese.com/products/buy-pizza-cheese",
       "brand": {
         "@type": "Brand",
@@ -697,9 +689,9 @@
       "description": "Pizzaella is a block-style mozzarella crafted for high-temperature cooking, delivering a controlled melt, delicious stretch, and minimal moisture release. Buy premium Pizza Cheese with rich flavour, perfect for homemade pizzas, restaurants, and professional kitchens. Check the pizza cheese price and shop today!",
       "image": [
         "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494258/lepondicheese.com/products/PIZZAELLA_Front_result_1792494254993_dqnfmz.webp",
-"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494259/lepondicheese.com/products/PIZZAELLA_Side_result_1792494259250_s3ah53.webp",
-"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494262/lepondicheese.com/products/PIZZAELLA_Back_result_1792494261528_x3azmi.webp",
-"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494262/lepondicheese.com/products/PIZZAELLA_Bottom_result_1792494262456_9csuzy.webp"
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494259/lepondicheese.com/products/PIZZAELLA_Side_result_1792494259250_s3ah53.webp",
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494262/lepondicheese.com/products/PIZZAELLA_Back_result_1792494261528_x3azmi.webp",
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494262/lepondicheese.com/products/PIZZAELLA_Bottom_result_1792494262456_9csuzy.webp"
       ],
       "aggregateRating": {
         "@id": "https://www.lepondicheese.com/products/buy-pizza-cheese#rating"
@@ -708,14 +700,14 @@
         {
           "@type": "PropertyValue",
           "name": "Best Pairings",
-          "value": "Ideal for pizzas, toasts and all melty bakes. Gives a longer shelf life due to low moisture"
+          "value": "Pizzas, toasts and baked dishes. Its low moisture content helps provide a longer shelf life."
         },
         {
           "@type": "PropertyValue",
           "name": "Texture",
           "value": "Firm and elastic"
         },
-          {
+        {
           "@type": "PropertyValue",
           "name": "Available Sizes",
           "value": "200g, 400g, 600g, 800g and 1kg"
@@ -728,39 +720,39 @@
           "url": "https://www.lepondicheese.com/products/buy-pizza-cheese",
           "price": "275",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Pizza Cheese 400g",
           "url": "https://www.lepondicheese.com/products/buy-pizza-cheese",
-          "price": "509",
+          "price": "550",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Pizza Cheese 600g",
           "url": "https://www.lepondicheese.com/products/buy-pizza-cheese",
-          "price": "729",
+          "price": "825",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Pizza Cheese 800g",
           "url": "https://www.lepondicheese.com/products/buy-pizza-cheese",
-          "price": "935",
+          "price": "1100",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Pizza Cheese 1kg",
           "url": "https://www.lepondicheese.com/products/buy-pizza-cheese",
-          "price": "1128",
+          "price": "1375",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         }
       ]
     },
@@ -778,36 +770,9 @@
     {
       "@type": "ImageObject",
       "@id": "https://www.lepondicheese.com/products/buy-pizza-cheese#product-image",
-  "contentUrl":"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494258/lepondicheese.com/products/PIZZAELLA_Front_result_1792494254993_dqnfmz.webp",
+      "contentUrl": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494258/lepondicheese.com/products/PIZZAELLA_Front_result_1792494254993_dqnfmz.webp",
       "caption": "Buy Pizza Cheese | Le Pondicherry Cheese",
-      "name": "Pizza Cheese"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.lepondicheese.com/products/buy-pizza-cheese#webpage",
-      "url": "https://www.lepondicheese.com/products/buy-pizza-cheese",
-      "name": "Buy Pizza Cheese | Le Pondicherry Cheese",
-      "mainEntity": {
-        "@id": "https://www.lepondicheese.com/products/buy-pizza-cheese#product"
-      },
-      "potentialAction": [
-        {
-          "@type": "AddAction",
-          "name": "Add to Cart",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.lepondicheese.com/cart"
-          }
-        },
-        {
-          "@type": "BuyAction",
-          "name": "Buy Now",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.www.lepondicheese.com/checkout"
-          }
-        }
-      ]
+      "name": "Pizzaella Cheese"
     },
     {
       "@type": "BreadcrumbList",
@@ -828,7 +793,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Pizza Cheese",
+          "name": "Pizzaella Cheese",
           "item": "https://www.lepondicheese.com/products/buy-pizza-cheese"
         }
       ]
@@ -836,6 +801,8 @@
   ]
 }
 </script>
+
+
 
 
 <!-- PIZZELLA END -->
@@ -895,7 +862,7 @@
           "@type": "Offer",
           "name": "Fetta Cheese 400g",
           "url": "https://www.lepondicheese.com/products/buy-fetta-cheese",
-          "price": "666",
+          "price": "720",
           "priceCurrency": "INR",
           "itemCondition": "https://www.schema.org/NewCondition"
         },
@@ -903,7 +870,7 @@
           "@type": "Offer",
           "name": "Fetta Cheese 600g",
           "url": "https://www.lepondicheese.com/products/buy-fetta-cheese",
-          "price": "954",
+          "price": "1080",
           "priceCurrency": "INR",
           "itemCondition": "https://www.schema.org/NewCondition"
         },
@@ -911,7 +878,7 @@
           "@type": "Offer",
           "name": "Fetta Cheese 800g",
           "url": "https://www.lepondicheese.com/products/buy-fetta-cheese",
-          "price": "1224",
+          "price": "1440",
           "priceCurrency": "INR",
           "itemCondition": "https://www.schema.org/NewCondition"
         },
@@ -919,7 +886,7 @@
           "@type": "Offer",
           "name": "Fetta Cheese 1kg",
           "url": "https://www.lepondicheese.com/products/buy-fetta-cheese",
-          "price": "1476",
+          "price": "1800",
           "priceCurrency": "INR",
           "itemCondition": "https://www.schema.org/NewCondition"
         }
@@ -999,12 +966,6 @@
 </script>
 
 
-
-
-
-
-
-
 <!-- FETTA END -->
 
 <!-- HALLOUMI START -->
@@ -1013,8 +974,14 @@
   "@context": "https://www.schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://www.lepondicheese.com/products/buy-halloumi-cheese#webpage",
+      "url": "https://www.lepondicheese.com/products/buy-halloumi-cheese",
+      "name": "Buy Halloumi Cheese Online | Le Pondicherry Cheese"
+    },
+    {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/products/hallomi#product",
+      "@id": "https://www.lepondicheese.com/products/buy-halloumi-cheese#product",
       "name": "Halloumi Cheese",
       "url": "https://www.lepondicheese.com/products/buy-halloumi-cheese",
       "brand": {
@@ -1025,8 +992,8 @@
       "description": "Buy Halloumi Cheese is a premium Cypriot cheese known for its firm, chewy texture and rich, savoury flavour. Ideal for grilling, frying, and baking, it develops a golden crust while maintaining its texture. Perfect for salads, wraps, sandwiches, and gourmet recipes, Le Pondicherry Cheese offers premium quality. Check the Halloumi Cheese price and shop online today!",
       "image": [
         "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494357/lepondicheese.com/products/Hallomi_Front_result_1792494353366_hq1gki.webp",
-"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494357/lepondicheese.com/products/Hallomi_Side_result_1792494357392_92iv5v.webp",
-"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494359/lepondicheese.com/products/Hallomi_Back_result_1792494358485_xdspgs.webp"
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494357/lepondicheese.com/products/Hallomi_Side_result_1792494357392_92iv5v.webp",
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494359/lepondicheese.com/products/Hallomi_Back_result_1792494358485_xdspgs.webp"
       ],
       "aggregateRating": {
         "@id": "https://www.lepondicheese.com/products/buy-halloumi-cheese#rating"
@@ -1042,7 +1009,7 @@
           "name": "Texture",
           "value": "Firm and slightly elastic, squeaky when bitten"
         },
-          {
+        {
           "@type": "PropertyValue",
           "name": "Available Sizes",
           "value": "200g, 400g, 600g, 800g and 1kg"
@@ -1061,7 +1028,7 @@
           "@type": "Offer",
           "name": "Halloumi Cheese 400g",
           "url": "https://www.lepondicheese.com/products/buy-halloumi-cheese",
-          "price": "666",
+          "price": "720",
           "priceCurrency": "INR",
           "itemCondition": "https://www.schema.org/NewCondition"
         },
@@ -1069,7 +1036,7 @@
           "@type": "Offer",
           "name": "Halloumi Cheese 600g",
           "url": "https://www.lepondicheese.com/products/buy-halloumi-cheese",
-          "price": "954",
+          "price": "1080",
           "priceCurrency": "INR",
           "itemCondition": "https://www.schema.org/NewCondition"
         },
@@ -1077,7 +1044,7 @@
           "@type": "Offer",
           "name": "Halloumi Cheese 800g",
           "url": "https://www.lepondicheese.com/products/buy-halloumi-cheese",
-          "price": "1224",
+          "price": "1440",
           "priceCurrency": "INR",
           "itemCondition": "https://www.schema.org/NewCondition"
         },
@@ -1085,7 +1052,7 @@
           "@type": "Offer",
           "name": "Halloumi Cheese 1kg",
           "url": "https://www.lepondicheese.com/products/buy-halloumi-cheese",
-          "price": "1476",
+          "price": "1800",
           "priceCurrency": "INR",
           "itemCondition": "https://www.schema.org/NewCondition"
         }
@@ -1105,36 +1072,9 @@
     {
       "@type": "ImageObject",
       "@id": "https://www.lepondicheese.com/products/buy-halloumi-cheese#product-image",
-  "contentUrl":"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494357/lepondicheese.com/products/Hallomi_Front_result_1792494353366_hq1gki.webp",
+      "contentUrl": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494357/lepondicheese.com/products/Hallomi_Front_result_1792494353366_hq1gki.webp",
       "caption": "Buy Halloumi Cheese Online | Le Pondicherry Cheese",
       "name": "Halloumi Cheese"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.lepondicheese.com/products/buy-halloumi-cheese#webpage",
-      "url": "https://www.lepondicheese.com/products/buy-halloumi-cheese",
-      "name": "Buy Halloumi Cheese Online | Le Pondicherry Cheese",
-      "mainEntity": {
-        "@id": "https://www.lepondicheese.com/products/buy-halloumi-cheese#product"
-      },
-      "potentialAction": [
-        {
-          "@type": "AddAction",
-          "name": "Add to Cart",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.lepondicheese.com/cart"
-          }
-        },
-        {
-          "@type": "BuyAction",
-          "name": "Buy Now",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.www.lepondicheese.com/checkout"
-          }
-        }
-      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -1163,11 +1103,6 @@
   ]
 }
 </script>
-
-
-
-
-
 
 
 <!-- HALLOUMI END -->
@@ -1226,7 +1161,7 @@
           "@type": "Offer",
           "name": "Ricotta Cheese 400g",
           "url": "https://www.lepondicheese.com/products/buy-ricotta-cheese",
-          "price": "509",
+          "price": "550",
           "priceCurrency": "INR",
           "itemCondition": "https://www.schema.org/NewCondition"
         },
@@ -1234,7 +1169,7 @@
           "@type": "Offer",
           "name": "Ricotta Cheese 600g",
           "url": "https://www.lepondicheese.com/products/buy-ricotta-cheese",
-          "price": "729",
+          "price": "825",
           "priceCurrency": "INR",
           "itemCondition": "https://www.schema.org/NewCondition"
         },
@@ -1242,7 +1177,7 @@
           "@type": "Offer",
           "name": "Ricotta Cheese 800g",
           "url": "https://www.lepondicheese.com/products/buy-ricotta-cheese",
-          "price": "935",
+          "price": "1100",
           "priceCurrency": "INR",
           "itemCondition": "https://www.schema.org/NewCondition"
         },
@@ -1250,7 +1185,7 @@
           "@type": "Offer",
           "name": "Ricotta Cheese 1kg",
           "url": "https://www.lepondicheese.com/products/buy-ricotta-cheese",
-          "price": "1128",
+          "price": "1375",
           "priceCurrency": "INR",
           "itemCondition": "https://www.schema.org/NewCondition"
         }
@@ -1330,16 +1265,24 @@
 </script>
 
 
+
 <!-- RICOTTA END -->
 
 <!-- BOCCONCINI START -->
+
 <script type="application/ld+json">
 {
-  "@context": "https://www.schema.org",
+  "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://www.lepondicheese.com/products/buy-bocconcini-cheese#webpage",
+      "url": "https://www.lepondicheese.com/products/buy-bocconcini-cheese",
+      "name": "Buy Bocconcini Cheese | Le Pondicherry Cheese"
+    },
+    {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/products/bocconcini#product",
+      "@id": "https://www.lepondicheese.com/products/buy-bocconcini-cheese#product",
       "name": "Bocconcini Cheese",
       "url": "https://www.lepondicheese.com/products/buy-bocconcini-cheese",
       "brand": {
@@ -1350,8 +1293,8 @@
       "description": "Bocconcini is a premium, bite-sized mozzarella cheese known for its soft, delicate texture, fresh milky flavour, and subtle tanginess. Perfect for salads, appetisers, pasta, pizzas, and gourmet dishes, it adds a creamy touch to every meal. Buy Bocconcini Cheese Online from Le Pondicherry Cheese and explore the Bocconcini cheese price. Order today and enjoy premium cheese delivered to your doorstep!",
       "image": [
         "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494511/lepondicheese.com/products/BOCCONCINI_Top_result_1792494507339_1vdzzn.webp",
-"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494512/lepondicheese.com/products/BOCCONCINI_Front_result_1792494511772_lrccn8.webp",
-"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494513/lepondicheese.com/products/BOCCONCINI_Back_result_1792494512829_d5f15z.webp"
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494512/lepondicheese.com/products/BOCCONCINI_Front_result_1792494511772_lrccn8.webp",
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494513/lepondicheese.com/products/BOCCONCINI_Back_result_1792494512829_d5f15z.webp"
       ],
       "aggregateRating": {
         "@id": "https://www.lepondicheese.com/products/buy-bocconcini-cheese#rating"
@@ -1360,14 +1303,14 @@
         {
           "@type": "PropertyValue",
           "name": "Best Pairings",
-          "value": "Small bite sized mozzarella balls with milky and tangy taste"
+          "value": "Small bite-sized mozzarella balls with a milky and tangy taste"
         },
         {
           "@type": "PropertyValue",
           "name": "Texture",
           "value": "Soft and moist"
         },
-          {
+        {
           "@type": "PropertyValue",
           "name": "Available Sizes",
           "value": "100g, 200g, 300g, 400g, 500g and 600g"
@@ -1380,47 +1323,47 @@
           "url": "https://www.lepondicheese.com/products/buy-bocconcini-cheese",
           "price": "300",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Bocconcini Cheese 200g",
           "url": "https://www.lepondicheese.com/products/buy-bocconcini-cheese",
-          "price": "555",
+          "price": "600",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Bocconcini Cheese 300g",
           "url": "https://www.lepondicheese.com/products/buy-bocconcini-cheese",
-          "price": "795",
+          "price": "900",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Bocconcini Cheese 400g",
           "url": "https://www.lepondicheese.com/products/buy-bocconcini-cheese",
-          "price": "1020",
+          "price": "1200",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Bocconcini Cheese 500g",
           "url": "https://www.lepondicheese.com/products/buy-bocconcini-cheese",
-          "price": "1230",
+          "price": "1500",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
-  {
+        {
           "@type": "Offer",
           "name": "Bocconcini Cheese 600g",
           "url": "https://www.lepondicheese.com/products/buy-bocconcini-cheese",
-          "price": "1440",
+          "price": "1800",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         }
       ]
     },
@@ -1438,36 +1381,9 @@
     {
       "@type": "ImageObject",
       "@id": "https://www.lepondicheese.com/products/buy-bocconcini-cheese#product-image",
-  "contentUrl":"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494511/lepondicheese.com/products/BOCCONCINI_Top_result_1792494507339_1vdzzn.webp",
-      "caption":"Buy Bocconcini Cheese | Le Pondicherry Cheese",
+      "contentUrl": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494511/lepondicheese.com/products/BOCCONCINI_Top_result_1792494507339_1vdzzn.webp",
+      "caption": "Buy Bocconcini Cheese | Le Pondicherry Cheese",
       "name": "Bocconcini Cheese"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.lepondicheese.com/products/buy-bocconcini-cheese#webpage",
-      "url": "https://www.lepondicheese.com/products/buy-bocconcini-cheese",
-      "name": "Buy Bocconcini Cheese | Le Pondicherry Cheese",
-      "mainEntity": {
-        "@id": "https://www.lepondicheese.com/products/buy-bocconcini-cheese#product"
-      },
-      "potentialAction": [
-        {
-          "@type": "AddAction",
-          "name": "Add to Cart",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.lepondicheese.com/cart"
-          }
-        },
-        {
-          "@type": "BuyAction",
-          "name": "Buy Now",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.www.lepondicheese.com/checkout"
-          }
-        }
-      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -1498,16 +1414,24 @@
 </script>
 
 
+
 <!-- BOCCONCINI END -->
 
 <!-- MOZZARELLA START -->
+
 <script type="application/ld+json">
 {
-  "@context": "https://www.schema.org",
+  "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://www.lepondicheese.com/products/buy-mozzarella-cheese#webpage",
+      "url": "https://www.lepondicheese.com/products/buy-mozzarella-cheese",
+      "name": "Buy Mozzarella Cheese Online | Le Pondicherry Cheese"
+    },
+    {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/products/mozzarella#product",
+      "@id": "https://www.lepondicheese.com/products/buy-mozzarella-cheese#product",
       "name": "Mozzarella Cheese",
       "url": "https://www.lepondicheese.com/products/buy-mozzarella-cheese",
       "brand": {
@@ -1517,10 +1441,10 @@
       "category": "Cheese",
       "description": "Buy Fresh Mozzarella Cheese with a soft, moist texture, delicate milky flavour, subtle tang, and gentle salty undertone. Perfect for fresh salads, pizzas, pasta, and light cooking, this versatile cheese adds a creamy touch to your favourite dishes. Check the mozzarella cheese price and shop online today!",
       "image": [
-"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494558/lepondicheese.com/products/MOZZARELLA_Top_result_1792494556315_v0ad4q.webp",  "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494559/lepondicheese.com/products/MOZZARELLA_Side_result_1792494559054_lwpkat.webp",
-"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494560/lepondicheese.com/products/MOZZARELLA_Front_result_1792494559951_m9tct0.webp",
-"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494561/lepondicheese.com/products/MOZZARELLA_Back_result_1792494560738_bgex3r.webp"
-
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494558/lepondicheese.com/products/MOZZARELLA_Top_result_1792494556315_v0ad4q.webp",
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494559/lepondicheese.com/products/MOZZARELLA_Side_result_1792494559054_lwpkat.webp",
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494560/lepondicheese.com/products/MOZZARELLA_Front_result_1792494559951_m9tct0.webp",
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494561/lepondicheese.com/products/MOZZARELLA_Back_result_1792494560738_bgex3r.webp"
       ],
       "aggregateRating": {
         "@id": "https://www.lepondicheese.com/products/buy-mozzarella-cheese#rating"
@@ -1536,7 +1460,7 @@
           "name": "Texture",
           "value": "Soft and moist"
         },
-          {
+        {
           "@type": "PropertyValue",
           "name": "Available Sizes",
           "value": "200g, 400g, 600g, 800g and 1kg"
@@ -1549,39 +1473,39 @@
           "url": "https://www.lepondicheese.com/products/buy-mozzarella-cheese",
           "price": "300",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Mozzarella Cheese 400g",
           "url": "https://www.lepondicheese.com/products/buy-mozzarella-cheese",
-          "price": "555",
+          "price": "600",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Mozzarella Cheese 600g",
           "url": "https://www.lepondicheese.com/products/buy-mozzarella-cheese",
-          "price": "795",
+          "price": "900",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Mozzarella Cheese 800g",
           "url": "https://www.lepondicheese.com/products/buy-mozzarella-cheese",
-          "price": "1020",
+          "price": "1200",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Mozzarella Cheese 1kg",
           "url": "https://www.lepondicheese.com/products/buy-mozzarella-cheese",
-          "price": "1230",
+          "price": "1500",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         }
       ]
     },
@@ -1599,36 +1523,9 @@
     {
       "@type": "ImageObject",
       "@id": "https://www.lepondicheese.com/products/buy-mozzarella-cheese#product-image",
-  "contentUrl":"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494558/lepondicheese.com/products/MOZZARELLA_Top_result_1792494556315_v0ad4q.webp",
+      "contentUrl": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494558/lepondicheese.com/products/MOZZARELLA_Top_result_1792494556315_v0ad4q.webp",
       "caption": "Buy Mozzarella Cheese Online | Le Pondicherry Cheese",
       "name": "Mozzarella Cheese"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.lepondicheese.com/products/buy-mozzarella-cheese#webpage",
-      "url": "https://www.lepondicheese.com/products/buy-mozzarella-cheese",
-      "name": "Buy Mozzarella Cheese Online | Le Pondicherry Cheese",
-      "mainEntity": {
-        "@id": "https://www.lepondicheese.com/products/buy-mozzarella-cheese#product"
-      },
-      "potentialAction": [
-        {
-          "@type": "AddAction",
-          "name": "Add to Cart",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.lepondicheese.com/cart"
-          }
-        },
-        {
-          "@type": "BuyAction",
-          "name": "Buy Now",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.www.lepondicheese.com/checkout"
-          }
-        }
-      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -1662,17 +1559,23 @@
 
 
 
-
 <!-- MOZZARELLA END -->
 
 <!-- BURRATA START -->
+
 <script type="application/ld+json">
 {
-  "@context": "https://www.schema.org",
+  "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://www.lepondicheese.com/products/buy-burrata-cheese#webpage",
+      "url": "https://www.lepondicheese.com/products/buy-burrata-cheese",
+      "name": "Buy Fresh Burrata Cheese | Le Pondicherry Cheese"
+    },
+    {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/products/burrata#product",
+      "@id": "https://www.lepondicheese.com/products/buy-burrata-cheese#product",
       "name": "Burrata Cheese",
       "url": "https://www.lepondicheese.com/products/buy-burrata-cheese",
       "brand": {
@@ -1682,7 +1585,11 @@
       "category": "Cheese",
       "description": "Buy Burrata Cheese featuring a delicate outer shell and rich, creamy centre with a smooth texture and fresh, indulgent flavour. Perfect for salads, appetisers, pasta, and gourmet dishes, Burrata Cheese is best enjoyed fresh. Check the Burrata Cheese price online and elevate your dining experience with this premium cheese.",
       "image": [
-        "https://lepondicheese.com/assets/burrata-package-CptbtFu_.webp"
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494604/lepondicheese.com/products/BURRATA_Top_result_1792494600542_6nau62.webp",
+"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494606/lepondicheese.com/products/BURRATA_Front_result_1792494605776_a5cc9v.webp",
+"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494607/lepondicheese.com/products/BURRATA_Side_result_1792494607083_3r3i69.webp",
+"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494609/lepondicheese.com/products/BURRATA_Back_result_1792494608455_u99iwv.webp"
+
       ],
       "aggregateRating": {
         "@id": "https://www.lepondicheese.com/products/buy-burrata-cheese#rating"
@@ -1698,7 +1605,7 @@
           "name": "Texture",
           "value": "Soft outside with a creamy centre"
         },
-          {
+        {
           "@type": "PropertyValue",
           "name": "Available Sizes",
           "value": "150g, 300g, 450g, 600g and 750g"
@@ -1711,39 +1618,39 @@
           "url": "https://www.lepondicheese.com/products/buy-burrata-cheese",
           "price": "175",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Burrata Cheese 300g",
           "url": "https://www.lepondicheese.com/products/buy-burrata-cheese",
-          "price": "324",
+          "price": "350",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Burrata Cheese 450g",
           "url": "https://www.lepondicheese.com/products/buy-burrata-cheese",
-          "price": "464",
+          "price": "525",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Burrata Cheese 600g",
           "url": "https://www.lepondicheese.com/products/buy-burrata-cheese",
-          "price": "595",
+          "price": "700",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Burrata Cheese 750g",
           "url": "https://www.lepondicheese.com/products/buy-burrata-cheese",
-          "price": "717",
+          "price": "875",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         }
       ]
     },
@@ -1761,36 +1668,9 @@
     {
       "@type": "ImageObject",
       "@id": "https://www.lepondicheese.com/products/buy-burrata-cheese#product-image",
-  "contentUrl":"https://lepondicheese.com/assets/burrata-package-CptbtFu_.webp",
+      "contentUrl": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494604/lepondicheese.com/products/BURRATA_Top_result_1792494600542_6nau62.webp",
       "caption": "Buy Fresh Burrata Cheese | Le Pondicherry Cheese",
       "name": "Burrata Cheese"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.lepondicheese.com/products/buy-burrata-cheese#webpage",
-      "url": "https://www.lepondicheese.com/products/buy-burrata-cheese",
-      "name": "Buy Fresh Burrata Cheese | Le Pondicherry Cheese",
-      "mainEntity": {
-        "@id": "https://www.lepondicheese.com/products/buy-burrata-cheese#product"
-      },
-      "potentialAction": [
-        {
-          "@type": "AddAction",
-          "name": "Add to Cart",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.lepondicheese.com/cart"
-          }
-        },
-        {
-          "@type": "BuyAction",
-          "name": "Buy Now",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.www.lepondicheese.com/checkout"
-          }
-        }
-      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -1823,17 +1703,23 @@
 
 
 
-
 <!-- BURRATA END -->
 
 <!-- GRANA CHERRY START -->
+
 <script type="application/ld+json">
 {
-  "@context": "https://www.schema.org",
+  "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese#webpage",
+      "url": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese",
+      "name": "Buy Grana Parmesan Cheese | Le Pondicherry Cheese"
+    },
+    {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/products/grana-chery#product",
+      "@id": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese#product",
       "name": "Grana Cherry Cheese",
       "url": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese",
       "brand": {
@@ -1842,10 +1728,11 @@
       },
       "category": "Cheese",
       "description": "Grana Cherry Cheese from Le Pondicherry Cheese is a hard Parmesan-style cheese aged for nine months, offering a dense, crumbly texture and rich savoury umami flavour with delicate hints of toasted nuts. Winner of a Silver Award at the International Cheese & Dairy Awards 2024, this premium aged cheese is perfect for grating over pasta, risotto, salads, soups, and gourmet dishes. Shop Grana Cherry Cheese Online from Le Pondicherry Cheese for an award-winning cheese experience.",
-      "image": [      "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494660/lepondicheese.com/products/GRANA_CHERY_Front_result_1792494656206_o3x456.webp",      "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494660/lepondicheese.com/products/GRANA_CHERY_Side_result_1792494660494_55ai45.webp",
-"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494661/lepondicheese.com/products/GRANA_CHERY_Bottom_result_1792494661301_5j78wr.webp",
-"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494662/lepondicheese.com/products/GRANA_CHERY_Back_result_1792494662215_wymuiq.webp"
-
+      "image": [
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494660/lepondicheese.com/products/GRANA_CHERY_Front_result_1792494656206_o3x456.webp",
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494660/lepondicheese.com/products/GRANA_CHERY_Side_result_1792494660494_55ai45.webp",
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494661/lepondicheese.com/products/GRANA_CHERY_Bottom_result_1792494661301_5j78wr.webp",
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494662/lepondicheese.com/products/GRANA_CHERY_Back_result_1792494662215_wymuiq.webp"
       ],
       "aggregateRating": {
         "@id": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese#rating"
@@ -1854,7 +1741,7 @@
         {
           "@type": "PropertyValue",
           "name": "Best Pairings",
-          "value": "A hard cheese similar to Parmigiana with a savoury umami flavour with hints of toasted nuts "
+          "value": "A hard cheese similar to Parmigiana with a savoury umami flavour and hints of toasted nuts"
         },
         {
           "@type": "PropertyValue",
@@ -1869,7 +1756,7 @@
         {
           "@type": "PropertyValue",
           "name": "Flavour",
-          "value": "savoury umami"
+          "value": "Savoury umami"
         },
         {
           "@type": "PropertyValue",
@@ -1889,39 +1776,39 @@
           "url": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese",
           "price": "450",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Grana Cherry 400g",
           "url": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese",
-          "price": "833",
+          "price": "900",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Grana Cherry 600g",
           "url": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese",
-          "price": "1193",
+          "price": "1350",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Grana Cherry 800g",
           "url": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese",
-          "price": "1530",
+          "price": "1800",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Grana Cherry 1kg",
           "url": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese",
-          "price": "1845",
+          "price": "2250",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         }
       ]
     },
@@ -1939,36 +1826,9 @@
     {
       "@type": "ImageObject",
       "@id": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese#product-image",
-  "contentUrl":"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494660/lepondicheese.com/products/GRANA_CHERY_Front_result_1792494656206_o3x456.webp",
-      "caption": "Buy Grana parmesan Cheese | Le Pondicherry Cheese",
-      "name": "Grana Cherry"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese#webpage",
-      "url": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese",
-      "name": "Buy Grana parmesan Cheese | Le Pondicherry Cheese",
-      "mainEntity": {
-        "@id": "https://www.lepondicheese.com/products/buy-grana-parmesan-cheese#product"
-      },
-      "potentialAction": [
-        {
-          "@type": "AddAction",
-          "name": "Add to Cart",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.lepondicheese.com/cart"
-          }
-        },
-        {
-          "@type": "BuyAction",
-          "name": "Buy Now",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.www.lepondicheese.com/checkout"
-          }
-        }
-      ]
+      "contentUrl": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494660/lepondicheese.com/products/GRANA_CHERY_Front_result_1792494656206_o3x456.webp",
+      "caption": "Buy Grana Parmesan Cheese | Le Pondicherry Cheese",
+      "name": "Grana Cherry Cheese"
     },
     {
       "@type": "BreadcrumbList",
@@ -1984,7 +1844,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Shop",
-          "item": "https://www.lepondicheese.com/shop"
+          "item": "https://www.lepondicheese.com/buy-cheese-online"
         },
         {
           "@type": "ListItem",
@@ -2004,13 +1864,20 @@
 <!-- GRANA CHERRY END -->
 
 <!-- PONDY ORANGE START -->
+
 <script type="application/ld+json">
 {
-  "@context": "https://www.schema.org",
+  "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://www.lepondicheese.com/products/buy-cheddar-cheese#webpage",
+      "url": "https://www.lepondicheese.com/products/buy-cheddar-cheese",
+      "name": "Buy Cheddar Cheese | Le Pondicherry Cheese"
+    },
+    {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/products/pondyorange#product",
+      "@id": "https://www.lepondicheese.com/products/buy-cheddar-cheese#product",
       "name": "Pondy Orange Cheese",
       "url": "https://www.lepondicheese.com/products/buy-cheddar-cheese",
       "brand": {
@@ -2020,9 +1887,9 @@
       "category": "Cheese",
       "description": "Pondy Orange is a semi-hard Cheddar-style cheese aged for around six months, developing a balanced tangy flavour and smooth texture. Perfect for slicing, melting, sandwiches, and everyday cooking, it adds rich flavour to your favourite dishes. Check the cheddar cheese price and buy online today!",
       "image": [
-  "https://lepondicheese.com/assets/pondy-orange-package-D5aGjQvQ.webp",
-        "https://lepondicheese.com/assets/pondy-orange-texture-CYo6lyzb.webp",
- "https://lepondicheese.com/assets/pondy-orange-pairing-DOtzMnNw.webp"
+        "https://drive.google.com/thumbnail?id=1kS61BOzWDhF4whBF_7odNndwmg6K3zbY&sz=w1000",
+        "https://drive.google.com/thumbnail?id=19g9eqhFybRp89TE7x5gKt9hbdwT00pxZ&sz=w1000",
+        "https://drive.google.com/thumbnail?id=10f53BLCwI8MjTm2AHxNcplN9Vq2g29nv&sz=w1000"
       ],
       "aggregateRating": {
         "@id": "https://www.lepondicheese.com/products/buy-cheddar-cheese#rating"
@@ -2031,7 +1898,7 @@
         {
           "@type": "PropertyValue",
           "name": "Best Pairings",
-          "value": "When you need strong cheesy flavour like Mac ‘n’ Cheese, Baked Potatoes, Burgers etc"
+          "value": "Mac 'n' Cheese, baked potatoes, burgers and other dishes requiring a strong cheesy flavour"
         },
         {
           "@type": "PropertyValue",
@@ -2041,12 +1908,12 @@
         {
           "@type": "PropertyValue",
           "name": "Ageing",
-          "value": "Five to six months"
+          "value": "Around six months"
         },
         {
           "@type": "PropertyValue",
           "name": "Flavour",
-          "value": "tangy flavour"
+          "value": "Tangy flavour"
         },
         {
           "@type": "PropertyValue",
@@ -2066,39 +1933,39 @@
           "url": "https://www.lepondicheese.com/products/buy-cheddar-cheese",
           "price": "420",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Pondy Orange 400g",
           "url": "https://www.lepondicheese.com/products/buy-cheddar-cheese",
-          "price": "777",
+          "price": "840",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Pondy Orange 600g",
           "url": "https://www.lepondicheese.com/products/buy-cheddar-cheese",
-          "price": "1113",
+          "price": "1260",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
-          "name": "Pondy orange 800g",
+          "name": "Pondy Orange 800g",
           "url": "https://www.lepondicheese.com/products/buy-cheddar-cheese",
-          "price": "1428",
+          "price": "1680",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Pondy Orange 1kg",
           "url": "https://www.lepondicheese.com/products/buy-cheddar-cheese",
-          "price": "1722",
+          "price": "2100",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         }
       ]
     },
@@ -2116,36 +1983,9 @@
     {
       "@type": "ImageObject",
       "@id": "https://www.lepondicheese.com/products/buy-cheddar-cheese#product-image",
-      "contentUrl":"https://lepondicheese.com/assets/pondy-orange-package-D5aGjQvQ.webp",
+      "contentUrl": "https://drive.google.com/thumbnail?id=1kS61BOzWDhF4whBF_7odNndwmg6K3zbY&sz=w1000",
       "caption": "Buy Cheddar Cheese | Le Pondicherry Cheese",
-      "name": "Pondy Orange"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.lepondicheese.com/products/buy-cheddar-cheese#webpage",
-      "url": "https://www.lepondicheese.com/products/buy-cheddar-cheese",
-      "name": "Buy Cheddar Cheese | Le Pondicherry Cheese",
-      "mainEntity": {
-        "@id": "https://www.lepondicheese.com/products/buy-cheddar-cheese#product"
-      },
-      "potentialAction": [
-        {
-          "@type": "AddAction",
-          "name": "Add to Cart",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.lepondicheese.com/cart"
-          }
-        },
-        {
-          "@type": "BuyAction",
-          "name": "Buy Now",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.www.lepondicheese.com/checkout"
-          }
-        }
-      ]
+      "name": "Pondy Orange Cheese"
     },
     {
       "@type": "BreadcrumbList",
@@ -2161,7 +2001,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Shop",
-          "item": "https://www.lepondicheese.com/shop"
+          "item": "https://www.lepondicheese.com/buy-cheese-online"
         },
         {
           "@type": "ListItem",
@@ -2177,18 +2017,29 @@
 
 
 
+
+
+
+
 <!-- PONDY ORANGE END -->
 
 <!-- DADDY SWISS START -->
+
 <script type="application/ld+json">
 {
-  "@context": "https://www.schema.org",
+  "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://www.lepondicheese.com/products/buy-daddy-swiss-fondue-cheese#webpage",
+      "url": "https://www.lepondicheese.com/products/buy-daddy-swiss-fondue-cheese",
+      "name": "Buy Daddy Swiss Fondue Cheese | Le Pondicherry Cheese"
+    },
+    {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/products/daddy-swiss#product",
+      "@id": "https://www.lepondicheese.com/products/buy-daddy-swiss-fondue-cheese#product",
       "name": "Daddy Swiss Cheese",
-      "url": "https://www.lepondicheese.com/products/daddy-swiss",
+      "url": "https://www.lepondicheese.com/products/buy-daddy-swiss-fondue-cheese",
       "brand": {
         "@type": "Brand",
         "name": "Le Pondicherry Cheese"
@@ -2196,9 +2047,9 @@
       "category": "Cheese",
       "description": "Daddy Swiss is a premium Swiss-style cheese aged for five to six months, offering a rich buttery, nutty flavour and a firm, smooth texture. A Bronze Award Winner at the International Cheese & Dairy Awards 2024, it is perfect for sandwiches, cheese boards, gourmet recipes, and fondue. Check the fondue cheese price and enjoy premium quality from Le Pondicherry Cheese.",
       "image": [
-        "https://lepondicheese.com/assets/daddy-swiss-package-B9LqSjZP.webp",
-        "https://lepondicheese.com/assets/daddy-swiss-texture-BUDi53ZM.webp ",
-        "https://lepondicheese.com/assets/daddy-swiss-pairing-Fh0jlpS7.webp"
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494727/lepondicheese.com/products/DADDY_SWISS_Front_result_1792494725077_hjt59t.webp",        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494728/lepondicheese.com/products/DADDY_SWISS_Side_result_1792494728172_s6llxz.webp",        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494729/lepondicheese.com/products/DADDY_SWISS_Bottom_result_1792494728920_v22azj.webp",
+"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494730/lepondicheese.com/products/DADDY_SWISS_Back_result_1792494730033_54vanz.webp"
+
       ],
       "aggregateRating": {
         "@id": "https://www.lepondicheese.com/products/buy-daddy-swiss-fondue-cheese#rating"
@@ -2207,7 +2058,7 @@
         {
           "@type": "PropertyValue",
           "name": "Best Pairings",
-          "value": "Bold flavour addition to your sandwiches, pastas and cheese board"
+          "value": "Sandwiches, pasta and cheese boards"
         },
         {
           "@type": "PropertyValue",
@@ -2242,39 +2093,39 @@
           "url": "https://www.lepondicheese.com/products/buy-daddy-swiss-fondue-cheese",
           "price": "450",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Daddy Swiss 400g",
           "url": "https://www.lepondicheese.com/products/buy-daddy-swiss-fondue-cheese",
-          "price": "833",
+          "price": "900",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Daddy Swiss 600g",
           "url": "https://www.lepondicheese.com/products/buy-daddy-swiss-fondue-cheese",
-          "price": "1193",
+          "price": "1350",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Daddy Swiss 800g",
           "url": "https://www.lepondicheese.com/products/buy-daddy-swiss-fondue-cheese",
-          "price": "1530",
+          "price": "1800",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Daddy Swiss 1kg",
           "url": "https://www.lepondicheese.com/products/buy-daddy-swiss-fondue-cheese",
-          "price": "1845",
+          "price": "2250",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         }
       ]
     },
@@ -2292,36 +2143,9 @@
     {
       "@type": "ImageObject",
       "@id": "https://www.lepondicheese.com/products/buy-daddy-swiss-fondue-cheese#product-image",
-      "contentUrl": "https://lepondicheese.com/assets/daddy-swiss-package-B9LqSjZP.webp",
+      "contentUrl": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494727/lepondicheese.com/products/DADDY_SWISS_Front_result_1792494725077_hjt59t.webp",
       "caption": "Buy Daddy Swiss Fondue Cheese - Le Pondicherry Cheese",
-      "name": "Daddy Swiss"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.lepondicheese.com/products/buy-daddy-swiss-fondue-cheese#webpage",
-      "url": "https://www.lepondicheese.com/products/buy-daddy-swiss-fondue-cheese",
-      "name": "Buy Daddy Swiss Fondue Cheese | Le Pondicherry Cheese",
-      "mainEntity": {
-        "@id": "https://www.lepondicheese.com/products/buy-daddy-swiss-fondue-cheese#product"
-      },
-      "potentialAction": [
-        {
-          "@type": "AddAction",
-          "name": "Add to Cart",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.lepondicheese.com/cart"
-          }
-        },
-        {
-          "@type": "BuyAction",
-          "name": "Buy Now",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.www.lepondicheese.com/checkout"
-          }
-        }
-      ]
+      "name": "Daddy Swiss Cheese"
     },
     {
       "@type": "BreadcrumbList",
@@ -2337,7 +2161,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Shop",
-          "item": "https://www.lepondicheese.com/shop"
+          "item": "https://www.lepondicheese.com/buy-cheese-online"
         },
         {
           "@type": "ListItem",
@@ -2352,14 +2176,22 @@
 </script>
 
 
+
 <!-- DADDY SWISS END -->
 
 <!-- BABY SWISS START -->
 
+
 <script type="application/ld+json">
 {
-  "@context": "https://www.schema.org",
+  "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese#webpage",
+      "url": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese",
+      "name": "Baby Swiss Cheese | Le Pondicherry Cheese"
+    },
     {
       "@type": "Product",
       "@id": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese#product",
@@ -2372,22 +2204,17 @@
       "category": "Cheese",
       "description": "Baby Swiss is a Swiss-style cheese aged for three months, developing a mild nutty flavour, slight tang, and smooth texture with small eyes. Its semi-firm and smooth texture makes it ideal for sandwiches, burgers, cheese platters, and gourmet dishes.",
       "image": [
-        "https://lepondicheese.com/assets/baby-swiss-package-BRqrM2EA.webp",
-       "https://lepondicheese.com/assets/baby-swiss-texture-DcLxgmsw.webp",
-        "https://lepondicheese.com/assets/baby-swiss-pairing-CmH6VO8q.webp"
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494767/lepondicheese.com/products/BABY_SWISS_Front_result_1792494763871_nhl0vz.webp",        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494768/lepondicheese.com/products/BABY_SWISS_Side_result_1792494767633_dksz9z.webp",        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494768/lepondicheese.com/products/BABY_SWISS_Bottom_result_1792494768564_80xfj8.web",
+"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494770/lepondicheese.com/products/BABY_SWISS_Back_result_1792494769655_l1w46w.webp"
       ],
       "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": 5,
-        "bestRating": 5,
-        "worstRating": 1,
-        "reviewCount": 3
+        "@id": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese#rating"
       },
       "additionalProperty": [
         {
           "@type": "PropertyValue",
           "name": "Best Pairings",
-          "value": "A versatile cheese that pairs well with fruits and salads. Melts well in fondues, omelettes, and casseroles."
+          "value": "Fruits, salads, fondues, omelettes and casseroles"
         },
         {
           "@type": "PropertyValue",
@@ -2417,75 +2244,59 @@
           "url": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese",
           "price": "420",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Baby Swiss Cheese 400g",
           "url": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese",
-          "price": "777",
+          "price": "840",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Baby Swiss Cheese 600g",
           "url": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese",
-          "price": "1113",
+          "price": "1260",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Baby Swiss Cheese 800g",
           "url": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese",
-          "price": "1428",
+          "price": "1680",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Baby Swiss Cheese 1kg",
           "url": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese",
-          "price": "1722",
+          "price": "2100",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         }
       ]
+    },
+    {
+      "@type": "AggregateRating",
+      "@id": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese#rating",
+      "ratingValue": 5,
+      "bestRating": 5,
+      "worstRating": 1,
+      "reviewCount": 3,
+      "itemReviewed": {
+        "@id": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese#product"
+      }
     },
     {
       "@type": "ImageObject",
       "@id": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese#product-image",
-      "contentUrl": "https://lepondicheese.com/assets/baby-swiss-package-BRqrM2EA.webp",
+      "contentUrl": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494767/lepondicheese.com/products/BABY_SWISS_Front_result_1792494763871_nhl0vz.webp",
       "caption": "Buy Baby Swiss Cheese - Le Pondicherry Cheese",
       "name": "Baby Swiss Cheese"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese#webpage",
-      "url": "https://www.lepondicheese.com/products/buy-baby-swiss-cheese",
-      "name": "Baby Swiss Cheese | Le Pondicherry Cheese",
-      "mainEntity": {
-        "@id": "https://www.lepondicheese.com/products/baby-swiss#product"
-      },
-      "potentialAction": [
-        {
-          "@type": "AddAction",
-          "name": "Add to Cart",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.lepondicheese.com/cart"
-          }
-        },
-        {
-          "@type": "BuyAction",
-          "name": "Buy Now",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.www.lepondicheese.com/checkout"
-          }
-        }
-      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -2501,7 +2312,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Shop",
-          "item": "https://www.lepondicheese.com/shop"
+          "item": "https://www.lepondicheese.com/buy-cheese-online"
         },
         {
           "@type": "ListItem",
@@ -2520,13 +2331,20 @@
 <!-- BABY SWISS END -->
 
 <!-- PANEER START -->
+
 <script type="application/ld+json">
 {
-  "@context": "https://www.schema.org",
+  "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://www.lepondicheese.com/products/buy-paneer-online#webpage",
+      "url": "https://www.lepondicheese.com/products/buy-paneer-online",
+      "name": "Buy Paneer Online | Le Pondicherry Cheese"
+    },
+    {
       "@type": "Product",
-      "@id": "https://www.lepondicheese.com/products/paneer#product",
+      "@id": "https://www.lepondicheese.com/products/buy-paneer-online#product",
       "name": "Paneer",
       "url": "https://www.lepondicheese.com/products/buy-paneer-online",
       "brand": {
@@ -2534,9 +2352,12 @@
         "name": "Le Pondicherry Cheese"
       },
       "category": "Paneer",
-      "description": "Enjoy the rich taste and creamy texture of premium Paneer from Le Pondicherry Cheese. Made for freshness and quality, our paneer is perfect for preparing delicious paneer butter masala, tikka, curries, sandwiches, and everyday meals. Looking to Buy Paneer Online, Explore Le Pondicherry Cheese, check the latest paneer price, and bring home fresh, delicious cottage cheese. Order online today!",
+      "description": "Enjoy the rich taste and creamy texture of premium Paneer from Le Pondicherry Cheese. Made for freshness and quality, our paneer is perfect for preparing delicious paneer butter masala, tikka, curries, sandwiches, and everyday meals. Looking to buy paneer online? Explore Le Pondicherry Cheese, check the latest paneer price, and bring home fresh, delicious cottage cheese. Order online today!",
       "image": [
-        "https://lepondicheese.com/assets/cottage-cheese-package-Dp2_vMXS.webp"
+        "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494136/lepondicheese.com/products/PANEER_Front_result_1792494133072_h1zcyf.webp",
+"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494137/lepondicheese.com/products/PANEER_Side_result_1792494137573_z08n1v.webp",
+"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494138/lepondicheese.com/products/PANEER_Bottom_result_1792494138414_q7df79.webp",
+"https://res.cloudinary.com/dn743e2bt/image/upload/v1792494139/lepondicheese.com/products/PANEER_Back_result_1792494139439_69ehrh.webp"
       ],
       "aggregateRating": {
         "@id": "https://www.lepondicheese.com/products/buy-paneer-online#rating"
@@ -2545,14 +2366,14 @@
         {
           "@type": "PropertyValue",
           "name": "Best Pairings",
-          "value": "Common ingredient in Indian cuisine, used raw or grilled with gravies or fried as finger food"
+          "value": "Indian curries, grilled paneer dishes, gravies and fried paneer snacks"
         },
         {
           "@type": "PropertyValue",
           "name": "Texture",
           "value": "Firm and crumbly"
         },
-          {
+        {
           "@type": "PropertyValue",
           "name": "Available Sizes",
           "value": "200g, 400g, 600g, 800g and 1kg"
@@ -2565,39 +2386,39 @@
           "url": "https://www.lepondicheese.com/products/buy-paneer-online",
           "price": "110",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Paneer 400g",
           "url": "https://www.lepondicheese.com/products/buy-paneer-online",
-          "price": "204",
+          "price": "220",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Paneer 600g",
           "url": "https://www.lepondicheese.com/products/buy-paneer-online",
-          "price": "292",
+          "price": "330",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Paneer 800g",
           "url": "https://www.lepondicheese.com/products/buy-paneer-online",
-          "price": "374",
+          "price": "440",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
           "name": "Paneer 1kg",
           "url": "https://www.lepondicheese.com/products/buy-paneer-online",
-          "price": "451",
+          "price": "550",
           "priceCurrency": "INR",
-          "itemCondition": "https://www.schema.org/NewCondition"
+          "itemCondition": "https://schema.org/NewCondition"
         }
       ]
     },
@@ -2615,36 +2436,9 @@
     {
       "@type": "ImageObject",
       "@id": "https://www.lepondicheese.com/products/buy-paneer-online#product-image",
-  "contentUrl":"https://lepondicheese.com/assets/cottage-cheese-package-Dp2_vMXS.webp",
+      "contentUrl": "https://res.cloudinary.com/dn743e2bt/image/upload/v1792494136/lepondicheese.com/products/PANEER_Front_result_1792494133072_h1zcyf.webp",
       "caption": "Buy Paneer Online | Le Pondicherry Cheese",
       "name": "Paneer"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.lepondicheese.com/products/buy-paneer-online#webpage",
-      "url": "https://www.lepondicheese.com/products/buy-paneer-online",
-      "name": "Buy Paneer Online | Le Pondicherry Cheese",
-      "mainEntity": {
-        "@id": "https://www.lepondicheese.com/products/buy-paneer-online#product"
-      },
-      "potentialAction": [
-        {
-          "@type": "AddAction",
-          "name": "Add to Cart",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.lepondicheese.com/cart"
-          }
-        },
-        {
-          "@type": "BuyAction",
-          "name": "Buy Now",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.www.lepondicheese.com/checkout"
-          }
-        }
-      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -2660,7 +2454,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Shop",
-          "item": "https://www.lepondicheese.com/shop"
+          "item": "https://www.lepondicheese.com/buy-cheese-online"
         },
         {
           "@type": "ListItem",
@@ -2673,10 +2467,6 @@
   ]
 }
 </script>
-
-
-
-
 
 
 

@@ -32,6 +32,7 @@ const OTHER_PUBLIC_ROUTES = [
   "/portfolio/facility",
   "/portfolio/gallery",
   "/portfolio/testimonials",
+  "/portfolio/achievements",
   "/privacy-policy",
   "/terms-of-service",
   "/refund-policy",

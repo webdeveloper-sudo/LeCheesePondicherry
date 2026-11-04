@@ -55,7 +55,26 @@ describe("seoConfig", () => {
     const graph = (seo.schema as { "@graph": { "@type": string; "@id": string; url?: string }[] })["@graph"];
     const product = graph.find((n) => n["@type"] === "Product")!;
     expect(product["@id"]).toBe(`https://www.lepondicheese.com${seo.path}#product`);
-    expect(JSON.stringify(schemas)).not.toMatch(/www\.www\.|www\.schema\.org|\.com\/shop["#]/);
+    expect(JSON.stringify(schemas)).not.toMatch(
+      /www\.www\.|www\.schema\.org|\.com\/shop["#]|https:https:|\.web"|"Image":|"url":""/,
+    );
+  });
+
+  it("every schema @id reference points at a node on the same page", () => {
+    for (const schema of Object.values(schemas)) {
+      const defined = new Set<string>();
+      const references: string[] = [];
+      const walk = (value: unknown) => {
+        if (Array.isArray(value)) return value.forEach(walk);
+        if (!value || typeof value !== "object") return;
+        const id = (value as { "@id"?: string })["@id"];
+        if (id && Object.keys(value).length === 1) references.push(id);
+        else if (id) defined.add(id);
+        Object.values(value).forEach(walk);
+      };
+      walk(schema);
+      expect(references.filter((id) => !defined.has(id))).toEqual([]);
+    }
   });
 });
 

@@ -119,7 +119,12 @@ export default function Header({ settings, isFlashSaleActive }: HeaderProps) {
     }
   };
 
-  const navLinks = [
+  const navLinks: {
+    href?: string;
+    label: string;
+    subItems?: { href: string; label: string }[];
+    isContest?: boolean;
+  }[] = [
     { href: "/buy-cheese-online", label: "Shop" },
     { href: "/about", label: "About Us" },
     {
@@ -128,6 +133,7 @@ export default function Header({ settings, isFlashSaleActive }: HeaderProps) {
         { href: "/portfolio/facility", label: "Our Facility" },
         { href: "/portfolio/gallery", label: "Gallery" },
         { href: "/portfolio/testimonials", label: "Testimonials" },
+        { href: "/portfolio/achievements", label: "Achievements" },
       ],
     },
     // { href: "/cheese-cooking-challenge", label: "Contest 🛵", isContest: true },

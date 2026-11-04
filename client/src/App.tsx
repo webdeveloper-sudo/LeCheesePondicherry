@@ -45,6 +45,7 @@ import ReturnPolicyPage from "./pages/ReturnPolicyPage";
 import OurFacilityPage from "./pages/portfolio/OurFacility";
 import GalleryPage from "./pages/portfolio/Gallery";
 import TestimonialsPage from "./pages/portfolio/TestimonialsPage";
+import AchievementsPage from "./pages/portfolio/Achievements";
 import CheeseCookingChallengePage from "@/pages/challenge/CheeseCookingChallengePage";
 import CookingChallengeLeaderboardPage from "@/pages/challenge/CookingChallengeLeaderboardPage";
 
@@ -150,6 +151,7 @@ export default function App() {
           <Route path="/portfolio/facility" element={<OurFacilityPage />} />
           <Route path="/portfolio/gallery" element={<GalleryPage />} />
           <Route path="/portfolio/testimonials" element={<TestimonialsPage />} />
+          <Route path="/portfolio/achievements" element={<AchievementsPage />} />
           <Route path="/user/login" element={<UserLoginPage />} />
           <Route path="/wholesale" element={<WholesalePage />} />
           <Route path="/user" element={<UserDashboardPage />} />

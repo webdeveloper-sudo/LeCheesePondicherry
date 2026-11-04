@@ -160,6 +160,19 @@ const MENU_PAGES: PageDefinition[] = [
     ],
   },
   {
+    pageKey: "/portfolio/achievements",
+    pageName: "Achievements",
+    defaultVariant: "BannerAndBreadCrumb",
+    defaultTitle: "Our Achievements",
+    defaultSlides: [
+      {
+        image: DEFAULT_BANNER.large,
+        mobileImage: DEFAULT_BANNER.mobile,
+        title: "Our Achievements",
+      },
+    ],
+  },
+  {
     pageKey: "/wholesale",
     pageName: "Wholesale",
     defaultVariant: "BannerAndBreadCrumb",

@@ -94,6 +94,7 @@ const BreadcrumbSlider: React.FC<BreadcrumbSliderProps> = ({
     "/portfolio/facility",
     "/portfolio/gallery",
     "/portfolio/testimonials",
+    "/portfolio/achievements",
     "/user",
     "/thank-you",
   ]);

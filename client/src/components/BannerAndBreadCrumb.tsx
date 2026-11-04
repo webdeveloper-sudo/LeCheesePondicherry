@@ -46,6 +46,7 @@ const BannerAndBreadCrumb = ({
     "/portfolio/facility",
     "/portfolio/gallery",
     "/portfolio/testimonials",
+    "/portfolio/achievements",
     "/user",
     "/thank-you",
   ]);
