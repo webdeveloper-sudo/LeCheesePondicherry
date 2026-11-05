@@ -234,6 +234,30 @@ export default function ThankYouPage() {
     pincode: "605001",
   };
 
+  // Real order ID only: displayOrderId falls back to a random value, which would defeat Google's de-duplication
+  const conversionOrderId =
+    queryOrderId || orderDetails?.orderId || orderDetails?._id || orderDetails?.cfOrderId;
+
+  // Google Ads: LPC Purchase conversion. In <head> only while this page is open.
+  useEffect(() => {
+    if (!isOrderConfirmation || !conversionOrderId) return;
+
+    const script = document.createElement("script");
+    // JSON.stringify because the order ID can come from the URL
+    script.text = `
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18528297971/LX6hCNKB47EdEPPH_YJF',
+      'transaction_id': ${JSON.stringify(String(conversionOrderId))}
+      // 'new_customer': true /* calculate dynamically, populate with true/false */,
+  });
+`;
+    document.head.appendChild(script);
+
+    return () => {
+      script.remove();
+    };
+  }, [isOrderConfirmation, conversionOrderId]);
+
   const hasTrackedPurchase = useRef(false);
 
   useEffect(() => {
