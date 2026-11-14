@@ -2,6 +2,10 @@ import { Link } from "react-router-dom";
 import logo from "@/assets/images/logo.webp";
 import { File, Mail, Map, Phone } from "lucide-react";
 import fssai from "@/assets/document/lpc-fssai-certifcation.pdf";
+import { FssaiLogo, HalalLogo } from "./CertLogos";
+
+const HALAL_CERT_URL =
+  "https://drive.google.com/file/d/1GWWCalfGQSH-8-eIE00gyp0EMEVkAwig/view?usp=sharing";
 export default function Footer() {
   return (
     <footer className="bg-brand-green-subtle text-white">
@@ -49,9 +53,30 @@ export default function Footer() {
                 rich dairy heritage meets refined European cheese-making
                 traditions—in the historic coastal town of Pondicherry
               </p>
-              <a href={fssai} target="_blank" rel="noopenner noreferrer" className="text-sm flex gap-2 items-center underline underline-offset-4 font-medium text-brand-gold-subtle bg-white/5 py-1 px-3 rounded-full">
-                FSSAI Certified <File size={15} />
-              </a>
+              <div className="flex flex-wrap justify-center md:justify-start gap-3">
+                <a
+                  href={fssai}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="View Le Pondicherry Cheese FSSAI Certification (PDF)"
+                  aria-label="View Le Pondicherry Cheese FSSAI Certification (PDF, opens in a new tab)"
+                  className="text-sm flex gap-2 items-center underline underline-offset-4 font-medium text-brand-gold-subtle bg-white/5 py-1 pl-1 pr-3 rounded-full"
+                >
+                  <FssaiLogo className="w-7 h-7" />
+                  FSSAI Certified <File size={15} />
+                </a>
+                <a
+                  href={HALAL_CERT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="View Le Pondicherry Cheese Halal Certification"
+                  aria-label="View Le Pondicherry Cheese Halal Certification (opens in a new tab)"
+                  className="text-sm flex gap-2 items-center underline underline-offset-4 font-medium text-brand-gold-subtle bg-white/5 py-1 pl-1 pr-3 rounded-full"
+                >
+                  <HalalLogo className="w-7 h-7" />
+                  Halal Certified <File size={15} />
+                </a>
+              </div>
             </div>
 
             {/* Quick Links */}

@@ -441,6 +441,15 @@
       "description": "FSSAI certification document for Le Pondicherry Cheese.",
       "url": "https://www.lepondicheese.com/assets/lpc-fssai-certifcation-BksdJ9fO.pdf",
       "encodingFormat": "application/pdf"
+    },
+
+    {
+      "@type": "DigitalDocument",
+      "@id": "https://www.lepondicheese.com/#halal-certification",
+      "name": "Le Pondicherry Cheese Halal Certification",
+      "description": "Halal certification document for Le Pondicherry Cheese.",
+      "url": "https://drive.google.com/file/d/1GWWCalfGQSH-8-eIE00gyp0EMEVkAwig/view?usp=sharing",
+      "about": { "@id": "https://www.lepondicheese.com/#localbusiness" }
     }
 
   ]
