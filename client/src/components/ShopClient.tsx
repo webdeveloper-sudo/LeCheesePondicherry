@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import EmptyState from "./ui/EmptyState";
+import Icon3D from "./ui/Icon3D";
 import ProductCard from "@/components/ProductCard";
 import {
   Search,
@@ -422,7 +424,7 @@ export default function ShopClient() {
               ======================================================== */}
           <div className="flex flex-col md:flex-row gap-8 items-start">
             {/* Left Vertical Sidebar */}
-            <aside className="hidden md:block w-72 flex-shrink-0 sticky top-28 bg-white rounded-2xl border border-[#051F44]/20 shadow-sm p-6 space-y-6">
+            <aside className="hidden md:block w-72 flex-shrink-0 sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto overscroll-contain soft-card p-6 space-y-6">
               {/* Sidebar Header & Clear All */}
               <div className="flex items-center justify-between pb-4 border-b border-gray-100">
                 <div className="flex items-center gap-2 text-text-primary font-bold text-base">
@@ -819,7 +821,7 @@ export default function ShopClient() {
               )}
 
               {/* Product Grid */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
                 {sortedProducts.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -837,27 +839,16 @@ export default function ShopClient() {
 
               {/* Empty State */}
               {sortedProducts.length === 0 && (
-                <div className="text-center py-16 bg-white rounded-2xl border border-gray-200/80 p-8 shadow-sm">
-                  <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-400">
-                    <Search size={28} />
-                  </div>
-                  <h3
-                    className="text-xl font-bold text-text-primary mb-2"
-                    style={{ fontFamily: "var(--font-heading)" }}
-                  >
-                    No matching cheeses found
-                  </h3>
-                  <p className="text-sm text-text-secondary max-w-md mx-auto mb-6">
-                    Try adjusting your search terms, changing the price range, or
-                    clearing filters to discover all our handcrafted cheeses.
-                  </p>
-                  <button
-                    onClick={handleClearAll}
-                    className="btn btn-primary bg-brand-green text-white hover:bg-brand-green-dark px-6 py-2.5 rounded-full text-sm font-semibold transition-all shadow"
-                  >
+                <EmptyState
+                  icon="search"
+                  title="No matching cheeses"
+                  text="Try another word, or clear the filters to see them all."
+                  className="soft-card py-14 px-6"
+                >
+                  <button onClick={handleClearAll} className="btn btn-primary">
                     Reset All Filters
                   </button>
-                </div>
+                </EmptyState>
               )}
             </main>
           </div>
@@ -867,6 +858,7 @@ export default function ShopClient() {
       {/* Wholesale Banner Section */}
       <section className="py-16 bg-yellow-gradient">
         <div className="container mx-auto px-4 text-center">
+          <Icon3D name="handshake" className="w-20 h-20 mx-auto mb-4 drop-shadow-lg" />
           <h2
             className="text-3xl md:text-4xl mb-4 font-bold text-text-primary"
             style={{ fontFamily: "var(--font-heading)" }}
@@ -881,7 +873,7 @@ export default function ShopClient() {
           <div className="flex justify-center">
             <Link
               to="/wholesale"
-              className="btn btn-primary bg-brand-green text-white hover:bg-brand-green-dark px-10 py-4 text-lg rounded-full font-bold shadow-xl transition-all hover:scale-105"
+              className="btn btn-accent"
             >
               Enquire for Wholesale
             </Link>

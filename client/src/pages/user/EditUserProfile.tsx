@@ -3,6 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { useUserStore } from "@/store/useUserStore";
 import { userAPI } from "@/lib/api";
 import { prepareImageUpload } from "@/lib/imageUpload";
+import { restrictedItemsMessage } from "@/lib/deliveryRules";
+import { useCart } from "@/context/CartContext";
+import { useToastStore } from "@/store/useToastStore";
 import {
   User as UserIcon,
   Phone,
@@ -19,6 +22,9 @@ import {
   Briefcase,
   MoreVertical,
 } from "lucide-react";
+import EmptyState from "@/components/ui/EmptyState";
+import Icon3D from "@/components/ui/Icon3D";
+import PageHeading from "@/components/ui/PageHeading";
 
 // Shared country data
 const countries = [
@@ -58,7 +64,10 @@ export default function EditUserProfile() {
     addresses,
     syncProfile,
     setUser,
+    setDeliveryAddressId,
   } = useUserStore();
+  const { items, deliveryAddress, isItemRestricted } = useCart();
+  const { addToast } = useToastStore();
 
   const [loading, setLoading] = useState(false);
   const [photoUploading, setPhotoUploading] = useState(false);
@@ -226,6 +235,20 @@ export default function EditUserProfile() {
           mobile: "",
           isDefault: false,
         });
+
+        // A new address becomes the delivery address. If it rules out something in the cart,
+        // the cart page explains what and why.
+        const saved: Address[] = (result.data as { addresses?: Address[] })?.addresses || [];
+        const savedAddress = editingAddressId
+          ? saved.find((a) => a._id === editingAddressId)
+          : saved[saved.length - 1];
+        if (savedAddress && (!editingAddressId || savedAddress._id === deliveryAddress?._id)) {
+          setDeliveryAddressId(savedAddress._id);
+          if (items.some((item) => isItemRestricted(item, savedAddress))) {
+            addToast(restrictedItemsMessage(savedAddress), "warning");
+            navigate("/cart");
+          }
+        }
       }
     } catch (error) {
       console.error(error);
@@ -247,7 +270,10 @@ export default function EditUserProfile() {
   const handleSetDefault = async (id: string) => {
     try {
       const result = await userAPI.setDefaultAddress(id);
-      if (result.success) await syncProfile();
+      if (result.success) {
+        setDeliveryAddressId(id);
+        await syncProfile();
+      }
     } catch (error) {
       console.error(error);
     }
@@ -269,14 +295,16 @@ export default function EditUserProfile() {
   };
 
   return (
-    <div className="min-h-screen bg-bg-cream-light py-12">
-      <div className="container mx-auto px-4 max-w-4xl">
+    <div className="min-h-screen bg-bg-cream-light py-10 md:py-14">
+      <div className="max-w-4xl mx-auto px-4">
         <button
           onClick={() => navigate("/user")}
-          className="flex items-center gap-2 text-brand-green font-semibold mb-8 hover:underline"
+          className="flex items-center gap-2 text-sm text-brand-green font-semibold mb-5 hover:underline"
         >
-          <ArrowLeft size={20} /> Back to Dashboard
+          <ArrowLeft size={16} /> Back to your account
         </button>
+
+        <PageHeading icon="pin" title="Profile & Addresses" subtitle="Keep your details and delivery addresses up to date" />
 
         <div className="">
           {/* Sidebar */}
@@ -303,20 +331,20 @@ export default function EditUserProfile() {
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-8">
             {/* Personal Details */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-              <h3 className="text-2xl font-bold text-text-primary mb-6">
+            <div className="soft-card p-5 sm:p-8">
+              <h2 className="text-2xl text-text-primary mb-6">
                 Personal Details
-              </h3>
+              </h2>
 
               {success && (
-                <div className="bg-green-50 text-green-600 p-4 rounded-xl mb-6 flex items-center gap-2">
-                  <Check size={20} /> {success}
+                <div className="bg-bg-cream-light text-brand-green font-medium p-4 rounded-xl mb-6 flex items-center gap-2">
+                  <Icon3D name="success" className="w-6 h-6" /> {success}
                 </div>
               )}
 
               <div className="space-y-6">
                 <div className="flex items-center gap-5">
-                  <div className="w-20 h-20 rounded-full bg-gray-100 overflow-hidden flex items-center justify-center shrink-0">
+                  <div className="w-20 h-20 rounded-full bg-bg-cream ring-4 ring-brand-gold/40 overflow-hidden flex items-center justify-center shrink-0">
                     {photoURL ? (
                       <img
                         src={photoURL}
@@ -330,7 +358,7 @@ export default function EditUserProfile() {
                   </div>
                   <div>
                     <label
-                      className={`inline-block cursor-pointer px-5 py-2 rounded-xl border border-brand-green text-brand-green font-bold hover:bg-brand-green hover:text-white transition-all ${
+                      className={`inline-block cursor-pointer px-5 py-2 rounded-full border border-brand-green text-brand-green font-bold hover:bg-brand-green hover:text-white transition-all ${
                         photoUploading ? "opacity-50 pointer-events-none" : ""
                       }`}
                     >
@@ -363,7 +391,7 @@ export default function EditUserProfile() {
                     />
                     <input
                       type="text"
-                      className={`w-full pl-12 pr-4 py-3 bg-gray-50 border rounded-xl outline-none transition-all ${
+                      className={`w-full pl-12 pr-4 py-3 bg-bg-cream-light border rounded-xl outline-none transition-all ${
                         errors.name
                           ? "border-red-300 ring-4 ring-red-50"
                           : "border-gray-100 focus:border-brand-green"
@@ -408,7 +436,7 @@ export default function EditUserProfile() {
                     <div className="w-24">
                       <div className="relative">
                         <select
-                          className="w-full pl-3 pr-8 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none appearance-none font-medium"
+                          className="w-full pl-3 pr-8 py-3 bg-bg-cream-light border border-gray-100 rounded-xl outline-none appearance-none font-medium"
                           value={personalInfo.countryCode}
                           onChange={(e) =>
                             setPersonalInfo({
@@ -437,7 +465,7 @@ export default function EditUserProfile() {
                         />
                         <input
                           type="tel"
-                          className={`w-full pl-12 pr-4 py-3 bg-gray-50 border rounded-xl outline-none transition-all ${
+                          className={`w-full pl-12 pr-4 py-3 bg-bg-cream-light border rounded-xl outline-none transition-all ${
                             errors.mobile
                               ? "border-red-300 ring-4 ring-red-50"
                               : "border-gray-100 focus:border-brand-green"
@@ -471,11 +499,11 @@ export default function EditUserProfile() {
             </div>
 
             {/* Address Management (Amazon-Style) */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+            <div className="soft-card p-5 sm:p-8">
               <div className="flex items-center justify-between mb-8">
-                <h3 className="text-2xl font-bold text-text-primary">
+                <h2 className="text-2xl text-text-primary">
                   Your Addresses
-                </h3>
+                </h2>
                 {!showAddressForm && (
                   <button
                     onClick={() => {
@@ -515,7 +543,7 @@ export default function EditUserProfile() {
                   </div>
 
                   <div className="space-y-4">
-                    <div className="flex gap-4 mb-4">
+                    <div className="flex flex-wrap gap-2 mb-4">
                       {["home", "work", "other"].map((type) => (
                         <button
                           key={type}
@@ -556,7 +584,7 @@ export default function EditUserProfile() {
                       />
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm font-bold text-gray-700 mb-2">
                           City
@@ -591,7 +619,7 @@ export default function EditUserProfile() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm font-bold text-gray-700 mb-2">
                           Pincode
@@ -674,12 +702,12 @@ export default function EditUserProfile() {
                       key={addr._id}
                       className={`relative p-6 rounded-2xl border transition-all ${
                         addr.isDefault
-                          ? "bg-white border-brand-green shadow-md ring-1 ring-brand-green"
-                          : "bg-gray-50 border-gray-100 hover:border-brand-green"
+                          ? "bg-white border-brand-gold ring-1 ring-brand-gold"
+                          : "bg-bg-cream-light border-bg-cream hover:border-brand-gold"
                       }`}
                     >
                       {addr.isDefault && (
-                        <div className="absolute top-0 right-6 translate-y-[-50%] bg-brand-green text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">
+                        <div className="absolute top-0 right-6 translate-y-[-50%] bg-brand-green text-white text-xs font-semibold px-3 py-1 rounded-full">
                           Default
                         </div>
                       )}
@@ -687,10 +715,10 @@ export default function EditUserProfile() {
                       <div className="flex items-start justify-between">
                         <div className="space-y-2">
                           <div className="flex items-center gap-2">
-                            <span className="p-1.5 bg-white rounded-lg border border-gray-100 text-brand-green">
-                              {addr.type === "home" && <Home size={14} />}
-                              {addr.type === "work" && <Briefcase size={14} />}
-                              {addr.type === "other" && <MapPin size={14} />}
+                            <span className="text-brand-green">
+                              {addr.type === "home" && <Icon3D name="home" className="w-7 h-7" />}
+                              {addr.type === "work" && <Briefcase size={18} />}
+                              {addr.type === "other" && <Icon3D name="pin" className="w-6 h-6" />}
                             </span>
                             <span className="font-bold text-text-primary capitalize">
                               {addr.type}
@@ -699,10 +727,10 @@ export default function EditUserProfile() {
                           <p className="text-gray-600 leading-relaxed font-medium">
                             {addr.addressLine1}
                           </p>
-                          <p className="text-xs text-gray-400 font-bold uppercase tracking-wide">
+                          <p className="text-sm text-gray-500">
                             {addr.city}, {addr.state}
                           </p>
-                          <div className="flex gap-4 text-sm text-gray-500">
+                          <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-500">
                             <span className="flex items-center gap-1 font-semibold">
                               <MapPin size={14} /> {addr.pincode}
                             </span>
@@ -716,12 +744,14 @@ export default function EditUserProfile() {
                         <div className="flex flex-col gap-2">
                           <button
                             onClick={() => openEditAddress(addr)}
+                            aria-label={`Edit ${addr.type} address`}
                             className="p-2 text-gray-400 hover:text-brand-green hover:bg-white rounded-lg transition-all"
                           >
                             <Edit2 size={18} />
                           </button>
                           <button
                             onClick={() => handleDeleteAddress(addr._id)}
+                            aria-label={`Delete ${addr.type} address`}
                             className="p-2 text-gray-400 hover:text-red-500 hover:bg-white rounded-lg transition-all"
                           >
                             <Trash2 size={18} />
@@ -732,7 +762,7 @@ export default function EditUserProfile() {
                       {!addr.isDefault && (
                         <button
                           onClick={() => handleSetDefault(addr._id)}
-                          className="mt-4 text-xs font-bold text-brand-gold-subtle hover:underline"
+                          className="mt-4 text-sm font-semibold text-brand-green hover:underline"
                         >
                           Set as default
                         </button>
@@ -740,9 +770,14 @@ export default function EditUserProfile() {
                     </div>
                   ))
                 ) : (
-                  <div className="text-center py-12 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
-                    <p className="text-gray-400">No addresses saved yet.</p>
-                  </div>
+                  !showAddressForm && (
+                    <EmptyState
+                      icon="pin"
+                      title="No addresses yet"
+                      text="Add one to see which cheeses we deliver to you."
+                      className="py-4"
+                    />
+                  )
                 )}
               </div>
             </div>

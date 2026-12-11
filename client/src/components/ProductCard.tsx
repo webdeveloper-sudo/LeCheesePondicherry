@@ -69,7 +69,7 @@ export default function ProductCard({
 
   return (
     <motion.div
-      className="product-card group bg-white rounded-lg overflow-hidden border border-gray-100 flex flex-col h-full relative"
+      className="product-card group flex flex-col h-full relative"
       variants={fadeUp}
       whileHover={{ y: -5, transition: { duration: 0.2 } }}
     >
@@ -108,7 +108,7 @@ export default function ProductCard({
           loading="lazy"
         />
         {/* Quick View Overlay */}
-        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
+        <div className="absolute inset-0 bg-black/0 group-hover:bg-brand-green/15 transition-colors duration-300 flex items-center justify-center">
           <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-brand-gold text-[#1A1A1A] px-5 py-2 rounded-full text-xs font-semibold shadow-lg">
             Quick View
           </span>
@@ -116,7 +116,7 @@ export default function ProductCard({
       </Link>
 
       {/* Content */}
-      <div className="p-4 flex flex-col flex-grow">
+      <div className="p-3 sm:p-4 flex flex-col flex-grow">
         {/* Product Name */}
         <Link to={productPath(id)} onClick={handleProductClick}>
           <h3
@@ -134,8 +134,8 @@ export default function ProductCard({
 
         {/* Rating */}
         {rating > 0 && (
-          <div className="flex items-center space-y-2 gap-1 mb-2">
-            <div className="flex text-brand-gold-subtle">
+          <div className="flex items-center gap-1 mb-2">
+            <div className="flex text-brand-gold">
               {[...Array(5)].map((_, i) => (
                 <svg
                   key={i}

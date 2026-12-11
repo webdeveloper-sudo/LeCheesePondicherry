@@ -9,6 +9,7 @@ import {
   MotionText,
 } from "@/components/ui/MotionPrimitives";
 import { fadeUp } from "@/animations/variants";
+import Icon3D, { type Icon3DName } from "@/components/ui/Icon3D";
 import DynamicPageBanner from "@/components/DynamicPageBanner";
 import Seo from "@/components/Seo";
 import CountryList from "country-list-with-dial-code-and-flag";
@@ -74,24 +75,24 @@ const steps = [
   "Move to recurring deliveries on a schedule that suits your kitchen.",
 ];
 
-const compliance = [
+const compliance: { icon: Icon3DName; title: string; text: string }[] = [
   {
-    icon: Snowflake,
+    icon: "snowflake",
     title: "Cold chain",
     text: "Every batch is dispatched to arrive at your kitchen between 2°C and 4°C.",
   },
   {
-    icon: Truck,
+    icon: "truck",
     title: "Delivery",
     text: "Across India. Our team confirms your delivery timeline and order cut-off when we share your price list.",
   },
   {
-    icon: ShieldCheck,
+    icon: "success",
     title: "Food safety",
     text: "FSSAI State Licence No. 12424031000219, valid until 16 March 2029.",
   },
   {
-    icon: Factory,
+    icon: "milk",
     title: "Made by",
     text: "Comatha Agro and Dairy Enterprises Pvt. Ltd., R.S. No. 16/3, Pondy to Vazhudavur Road, Perambai, Villupuram, Tamil Nadu 605109.",
   },
@@ -319,8 +320,7 @@ export default function WholesalePage() {
               </ul>
             </div>
             <div id="wholesale-form" className="scroll-mt-28">
-              <div className="bg-white p-8 md:p-10 rounded-sm shadow-xl border border-gray-200 relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-brand-gold-subtle to-transparent opacity-50"></div>
+              <div className="soft-card p-6 md:p-10">
   
                 <h3
                   className="text-3xl font-bold mb-2 text-brand-green"
@@ -343,7 +343,7 @@ export default function WholesalePage() {
                         name="businessName"
                         type="text"
                         required
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-gold-subtle/50 focus:border-brand-gold-subtle transition-all"
+                        className="w-full px-4 py-3 bg-bg-cream-light border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-gold-subtle/50 focus:border-brand-gold-subtle transition-all"
                         placeholder="Your business name"
                       />
                     </div>
@@ -353,7 +353,7 @@ export default function WholesalePage() {
                       </label>
                       <select
                         name="businessType"
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-gold-subtle/50 focus:border-brand-gold-subtle transition-all text-gray-700"
+                        className="w-full px-4 py-3 bg-bg-cream-light border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-gold-subtle/50 focus:border-brand-gold-subtle transition-all text-gray-700"
                       >
                         <option>Restaurant / Cafe</option>
                         <option>Hotel / Resort</option>
@@ -372,7 +372,7 @@ export default function WholesalePage() {
                       name="email"
                       type="email"
                       required
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-gold-subtle/50 focus:border-brand-gold-subtle transition-all"
+                      className="w-full px-4 py-3 bg-bg-cream-light border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-gold-subtle/50 focus:border-brand-gold-subtle transition-all"
                       placeholder="vp.expansions@hopemarket.in"
                     />
                   </div>
@@ -388,7 +388,7 @@ export default function WholesalePage() {
                         <button
                           type="button"
                           onClick={() => { setDropdownOpen(!dropdownOpen); setSearch(""); }}
-                          className="flex items-center gap-1.5 px-3 py-3 bg-gray-50 border border-gray-200 rounded-lg hover:border-brand-gold-subtle focus:outline-none focus:ring-2 focus:ring-brand-gold-subtle/50 transition-all text-sm h-full"
+                          className="flex items-center gap-1.5 px-3 py-3 bg-bg-cream-light border border-gray-200 rounded-xl hover:border-brand-gold-subtle focus:outline-none focus:ring-2 focus:ring-brand-gold-subtle/50 transition-all text-sm h-full"
                           style={{ minWidth: "92px" }}
                         >
                           <span className="text-xl leading-none">{selectedCountry?.flag}</span>
@@ -443,7 +443,7 @@ export default function WholesalePage() {
                         name="mobile"
                         type="tel"
                         maxLength={15}
-                        className="flex-1 px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-gold-subtle/50 focus:border-brand-gold-subtle transition-all"
+                        className="flex-1 min-w-0 px-4 py-3 bg-bg-cream-light border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-gold-subtle/50 focus:border-brand-gold-subtle transition-all"
                         placeholder="9876543210"
                         pattern="[0-9\s\-()]+"
                       />
@@ -459,7 +459,7 @@ export default function WholesalePage() {
                       name="volume"
                       type="text"
                       placeholder="e.g., 10kg – 25kg"
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-gold-subtle/50 focus:border-brand-gold-subtle transition-all"
+                      className="w-full px-4 py-3 bg-bg-cream-light border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-gold-subtle/50 focus:border-brand-gold-subtle transition-all"
                     />
                   </div>
   
@@ -489,7 +489,7 @@ export default function WholesalePage() {
       </section>
 
       {/* Intro */}
-      <section className="pb-20">
+      <section className="pb-16">
         <div className="container mx-auto px-4">
           <MotionContainer className="max-w-4xl mx-auto text-center" stagger>
             <MotionHeading
@@ -526,7 +526,7 @@ export default function WholesalePage() {
       </section>
 
       {/* Wholesale range */}
-      <section className="pb-20">
+      <section className="pb-16">
         <div className="container mx-auto px-4">
           <MotionContainer className="text-center mb-10" stagger>
             <MotionHeading
@@ -539,7 +539,7 @@ export default function WholesalePage() {
               Prices are shared with your price list.
             </MotionText>
           </MotionContainer>
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+          <div className="soft-card overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[560px] text-left text-sm">
                 <thead className="bg-brand-green text-white">
@@ -567,7 +567,7 @@ export default function WholesalePage() {
       </section>
 
       {/* Why kitchens choose */}
-      <section className="pb-20">
+      <section className="pb-16">
         <div className="container mx-auto px-4">
           <MotionHeading
             className="text-3xl md:text-4xl font-bold mb-10 text-text-primary text-center"
@@ -580,9 +580,9 @@ export default function WholesalePage() {
               <motion.div
                 key={reason.title}
                 variants={fadeUp}
-                className="flex items-start gap-3 border border-gray-200 p-6 bg-white rounded-lg shadow-sm"
+                className="flex items-start gap-3 soft-card p-6"
               >
-                <span className="text-brand-gold-subtle font-bold">✓</span>
+                <Icon3D name="success" className="w-7 h-7" />
                 <div>
                   <h3 className="font-bold mb-1 text-text-primary">{reason.title}</h3>
                   <p className="text-sm text-text-secondary">{reason.text}</p>
@@ -594,7 +594,7 @@ export default function WholesalePage() {
       </section>
 
       {/* How ordering works */}
-      <section className="pb-20">
+      <section className="pb-16">
         <div className="container mx-auto px-4">
           <MotionHeading
             className="text-3xl md:text-4xl font-bold mb-10 text-text-primary text-center"
@@ -613,7 +613,7 @@ export default function WholesalePage() {
               <motion.li
                 key={step}
                 variants={fadeUp}
-                className="text-center border border-gray-200 p-6 bg-white rounded-lg shadow-sm"
+                className="text-center soft-card p-6"
               >
                 <span
                   className="flex items-center justify-center w-12 h-12 mx-auto mb-4 rounded-full bg-brand-gold text-[#1A1A1A] text-xl font-bold"
@@ -629,7 +629,7 @@ export default function WholesalePage() {
       </section>
 
       {/* Delivery, quality and compliance */}
-      <section className="pb-20">
+      <section className="pb-16">
         <div className="container mx-auto px-4">
           <MotionHeading
             className="text-3xl md:text-4xl font-bold mb-10 text-text-primary text-center"
@@ -638,15 +638,13 @@ export default function WholesalePage() {
             Delivery, quality and compliance
           </MotionHeading>
           <MotionContainer className="grid grid-cols-1 md:grid-cols-2 gap-6" stagger>
-            {compliance.map(({ icon: Icon, title, text }) => (
+            {compliance.map(({ icon, title, text }) => (
               <motion.div
                 key={title}
                 variants={fadeUp}
-                className="flex items-start gap-4 border border-gray-200 p-6 bg-white rounded-lg shadow-sm"
+                className="flex items-start gap-4 soft-card p-6"
               >
-                <span className="shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-brand-gold-subtle/10 text-brand-gold-subtle">
-                  <Icon className="w-6 h-6" />
-                </span>
+                <Icon3D name={icon} className="w-12 h-12" />
                 <div>
                   <h3 className="font-bold mb-1 text-text-primary">{title}</h3>
                   <p className="text-sm text-text-secondary">{text}</p>
@@ -658,7 +656,7 @@ export default function WholesalePage() {
       </section>
 
       {/* FAQ */}
-      <section className="pb-20">
+      <section className="pb-16">
         <div className="container mx-auto px-4 max-w-4xl">
           <MotionHeading
             className="text-3xl md:text-4xl font-bold mb-10 text-text-primary text-center"
@@ -673,13 +671,13 @@ export default function WholesalePage() {
                 <motion.div
                   key={faq.q}
                   variants={fadeUp}
-                  className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300"
+                  className="soft-card overflow-hidden"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : i)}
                     aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                    className="w-full flex items-center justify-between !rounded-[20px] p-5 text-left hover:bg-bg-cream-light transition-colors"
                   >
                     <h3 className="font-semibold text-text-primary pr-8">{faq.q}</h3>
                     <svg
@@ -702,7 +700,7 @@ export default function WholesalePage() {
           </MotionContainer>
 
           {/* Closing contact line */}
-          <div className="mt-20 bg-brand-green rounded-2xl p-8 md:p-12 text-center text-white shadow-xl relative overflow-hidden">
+          <div className="mt-14 bg-brand-green rounded-3xl p-8 md:p-12 text-center text-white shadow-xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl" />
             <div className="relative z-10">
               <h3 className="text-2xl font-bold mb-4" style={headingFont}>

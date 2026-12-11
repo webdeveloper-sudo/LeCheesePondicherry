@@ -23,6 +23,7 @@ interface DynamicPageBannerProps {
   fallbackVariant?: "BreadcrumbSlider" | "BannerAndBreadCrumb";
   fallbackImages?: string[];
   fallbackImage?: any;
+  darkImage?: boolean;
 }
 
 export default function DynamicPageBanner({
@@ -31,6 +32,7 @@ export default function DynamicPageBanner({
   fallbackVariant = "BannerAndBreadCrumb",
   fallbackImages,
   fallbackImage,
+  darkImage,
 }: DynamicPageBannerProps) {
   const location = useLocation();
   const rawKey = propPageKey || location.pathname;
@@ -115,6 +117,7 @@ export default function DynamicPageBanner({
       tabletImg={slides[0]?.tabletImage}
       mobileImg={slides[0]?.mobileImage}
       title={title}
+      darkImage={darkImage}
       showTitle={Boolean(title && title.trim().length > 0)}
     />
   );

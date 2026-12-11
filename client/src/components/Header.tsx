@@ -155,7 +155,7 @@ export default function Header({ settings, isFlashSaleActive }: HeaderProps) {
           <div className="flex items-center justify-between h-16 md:h-20">
             <Link to="/" className="flex-shrink-0">
               <span
-                className="text-lg sm:text-xl lg:text-2xl font-semibold text-brand-green truncate"
+                className="text-xl min-[1440px]:text-2xl font-semibold text-brand-green whitespace-nowrap lg:hidden xl:inline"
                 style={{ fontFamily: "var(--font-heading)" }}
               >
                 Le Pondicherry Cheese
@@ -164,12 +164,12 @@ export default function Header({ settings, isFlashSaleActive }: HeaderProps) {
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center">
-              <ul className="flex items-center gap-6 xl:gap-8">
+              <ul className="flex items-center gap-5 min-[1440px]:gap-8">
                 {navLinks.slice(0, 3).map((link) => (
                   <li key={link.label} className="relative group">
                     {link.subItems ? (
                       <div className="flex flex-col items-center">
-                        <button className="nav-link text-xs xl:text-sm uppercase tracking-wider flex items-center gap-1 cursor-pointer">
+                        <button className="nav-link text-xs min-[1440px]:text-sm uppercase tracking-wider whitespace-nowrap flex items-center gap-1 cursor-pointer">
                           {link.label}
                           <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300" />
                         </button>
@@ -192,7 +192,7 @@ export default function Header({ settings, isFlashSaleActive }: HeaderProps) {
                     ) : (
                       <Link
                         to={link.href!}
-                        className="nav-link text-xs xl:text-sm uppercase tracking-wider"
+                        className="nav-link text-xs min-[1440px]:text-sm uppercase tracking-wider whitespace-nowrap"
                       >
                         {link.label}
                       </Link>
@@ -216,12 +216,12 @@ export default function Header({ settings, isFlashSaleActive }: HeaderProps) {
                   />
                 </motion.div>
               </Link>
-              <ul className="flex items-center gap-6 xl:gap-8">
+              <ul className="flex items-center gap-5 min-[1440px]:gap-8">
                 {navLinks.slice(3).map((link) => (
                   <li key={link.label}>
                     <Link
                       to={link.href!}
-                      className={`nav-link text-xs xl:text-sm uppercase tracking-wider ${
+                      className={`nav-link text-xs min-[1440px]:text-sm uppercase tracking-wider whitespace-nowrap ${
                         link.isContest ? "text-[#FAB519] font-bold" : ""
                       }`}
                     >
@@ -233,7 +233,7 @@ export default function Header({ settings, isFlashSaleActive }: HeaderProps) {
             </nav>
 
             {/* Right Icons */}
-            <div className="flex items-center gap-2 sm:gap-4">
+            <div className="flex items-center gap-1 min-[1440px]:gap-3 shrink-0">
               {/* Search */}
               <div className="relative" ref={searchRef}>
                 <button
@@ -384,7 +384,7 @@ export default function Header({ settings, isFlashSaleActive }: HeaderProps) {
                       <span>{userName.charAt(0).toUpperCase()}</span>
                     )}
                   </div>
-                  <span className="max-w-[7rem] truncate" title={name || userName}>
+                  <span className="max-w-[6rem] truncate lg:hidden min-[1440px]:inline" title={name || userName}>
                     {userName}
                   </span>
                 </Link>
@@ -394,7 +394,7 @@ export default function Header({ settings, isFlashSaleActive }: HeaderProps) {
                   className="p-1.5 sm:p-2 hover:text-brand-gold transition-colors flex items-center gap-1 text-sm font-medium"
                 >
                   <User size={18} className="sm:w-5 sm:h-5" />
-                  <span className="hidden sm:inline">Sign In</span>
+                  <span className="whitespace-nowrap">Sign In</span>
                 </Link>
               )}
 
@@ -570,7 +570,7 @@ export default function Header({ settings, isFlashSaleActive }: HeaderProps) {
                               />
                             </div>
                             <div>
-                              <p className="text-sm font-semibold text-[#1A1A1A] group-hover:text-[#2C5530]">
+                              <p className="text-sm font-semibold text-[#1A1A1A] group-hover:text-brand-green">
                                 {product.name}
                               </p>
                               <p className="text-[10px] text-[#6B6B6B] uppercase">

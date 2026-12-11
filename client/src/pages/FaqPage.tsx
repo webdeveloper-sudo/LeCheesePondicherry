@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import Icon3D from "@/components/ui/Icon3D";
 import DynamicPageBanner from "@/components/DynamicPageBanner";
 import {
   MotionContainer,
@@ -90,14 +91,15 @@ export default function FAQPage() {
         fallbackVariant="BannerAndBreadCrumb"
       />
 
-      <div className="container mx-auto px-4 max-w-4xl py-16">
-        <MotionContainer className="text-center mb-16" stagger>
+      <div className="max-w-4xl mx-auto px-4 py-14 md:py-16">
+        <MotionContainer className="text-center mb-10" stagger>
+          <Icon3D name="cheese" className="w-20 h-20 mx-auto mb-3 drop-shadow-lg" />
           <MotionHeading
-            as="h1"
-            className="text-4xl md:text-5xl font-bold text-text-primary mb-4"
+            as="h2"
+            className="text-3xl md:text-4xl text-text-primary mb-3"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            Frequently Asked Questions
+            How can we help?
           </MotionHeading>
           <MotionText className="text-text-secondary max-w-2xl mx-auto">
             Everything you need to know about our handcrafted cheese, shipping
@@ -109,8 +111,8 @@ export default function FAQPage() {
           {faqs.map((cat, catIdx) => (
             <MotionContainer key={catIdx} stagger>
               <MotionHeading
-                as="h2"
-                className="text-xl font-bold text-brand-green mb-6 border-b border-brand-green/10 pb-2 uppercase tracking-wider text-sm"
+                as="h3"
+                className="text-2xl text-brand-green mb-4"
               >
                 {cat.category}
               </MotionHeading>
@@ -122,17 +124,18 @@ export default function FAQPage() {
                     <motion.div
                       key={faqIdx}
                       variants={fadeUp}
-                      className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300"
+                      className="soft-card overflow-hidden"
                     >
                       <button
                         onClick={() => setOpenIndex(isOpen ? null : id)}
-                        className="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                        aria-expanded={isOpen}
+                        className="w-full flex items-center justify-between !rounded-[20px] p-5 text-left hover:bg-bg-cream-light transition-colors"
                       >
                         <span className="font-semibold text-text-primary pr-8">
                           {faq.q}
                         </span>
                         <svg
-                          className={`w-5 h-5 text-brand-gold-subtle transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                          className={`w-5 h-5 shrink-0 text-brand-gold transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -161,7 +164,7 @@ export default function FAQPage() {
         </div>
 
         {/* Still have questions? */}
-        <div className="mt-20 bg-brand-green rounded-2xl p-8 md:p-12 text-center text-white shadow-xl relative overflow-hidden">
+        <div className="mt-14 bg-brand-green rounded-3xl p-8 md:p-12 text-center text-white shadow-xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl" />
           <div className="relative z-10">
             <h3

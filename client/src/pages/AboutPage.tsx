@@ -77,7 +77,7 @@ export default function AboutPage() {
       />
 
       {/* ── Origin Story ─────────────────────────────────────────────────────── */}
-      <section className="py-24 bg-pattern">
+      <section className="py-16 md:py-24 bg-pattern">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row items-center gap-16 xl:gap-24">
             {/* Left — Decorative image block */}
@@ -319,7 +319,7 @@ export default function AboutPage() {
                 stagger
               >
                 <motion.div
-                  className="bg-white p-6 border-gray-200 border shadow-lg"
+                  className="soft-card p-4 md:p-6"
                   variants={scaleIn}
                 >
                   <div className="md:w-[clamp(6rem,20vw,8rem)] w-[clamp(6rem,20vw,8rem)] md:h-[clamp(6rem,20vw,8rem)] h-[clamp(6rem,20vw,8rem)] bg-brand-gold rounded-full flex items-center justify-center mx-auto mb-6 aspect-square">
@@ -333,7 +333,7 @@ export default function AboutPage() {
                   </p>
                 </motion.div>
                 <motion.div
-                  className="bg-white p-6 border-gray-200 border shadow-lg"
+                  className="soft-card p-4 md:p-6"
                   variants={scaleIn}
                 >
                   <div className="w-[clamp(6rem,20vw,8rem)] h-[clamp(6rem,20vw,8rem)] bg-brand-green rounded-full flex items-center justify-center mx-auto mb-3 aspect-square">
@@ -347,7 +347,7 @@ export default function AboutPage() {
                   </p>
                 </motion.div>
                 <motion.div
-                  className="bg-white p-6 border-gray-200 border shadow-lg"
+                  className="soft-card p-4 md:p-6"
                   variants={scaleIn}
                 >
                   <div className="w-[clamp(6rem,20vw,8rem)] h-[clamp(6rem,20vw,8rem)] bg-brand-gold rounded-full flex items-center justify-center mx-auto mb-3 aspect-square">
@@ -361,7 +361,7 @@ export default function AboutPage() {
                   </p>
                 </motion.div>
                 <motion.div
-                  className="bg-white p-6 border-gray-200 border shadow-lg"
+                  className="soft-card p-4 md:p-6"
                   variants={scaleIn}
                 >
                   <div className="w-[clamp(6rem,20vw,8rem)] h-[clamp(6rem,20vw,8rem)] bg-brand-green rounded-full flex items-center justify-center mx-auto mb-3 aspect-square">

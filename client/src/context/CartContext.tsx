@@ -13,6 +13,7 @@ import { cartAPI } from "@/lib/api";
 import { useUserStore } from "@/store/useUserStore";
 import { FETCH_MODE, API_BASE_URL } from "@/config";
 import { registerProductUrlSlugs } from "@/seo/seoConfig";
+import { canDeliver, DeliveryLocation } from "@/lib/deliveryRules";
 import axios from "axios";
 import { trackAddToCart, trackRemoveFromCart } from "@/lib/gtm";
 
@@ -33,6 +34,8 @@ interface CartContextType {
     price: number,
   ) => void;
   removeFromCart: (index: number) => void;
+  /** Removes these products in every pack size. */
+  removeProducts: (productIds: string[]) => Promise<void>;
   updateQuantity: (index: number, quantity: number) => void;
   updateWeight: (index: number, weight: string, price: number) => void;
   clearCart: () => void;
@@ -41,6 +44,14 @@ interface CartContextType {
   subtotal: number;
   totalWeight: number;
   loading: boolean;
+  /** True until a logged-in customer's cart has first arrived from the server. */
+  cartLoading: boolean;
+  /** Saved address used for delivery checks; undefined for guests and users without one. */
+  deliveryAddress: any | undefined;
+  /** True when the item cannot go to `location` (defaults to the delivery address). */
+  isItemRestricted: (item: CartItem, location?: DeliveryLocation) => boolean;
+  /** Items that go to checkout: ticked, and deliverable to the delivery address. */
+  selectedItems: CartItem[];
   toggleSelectItem: (index: number) => void;
   toggleSelectAll: (selected: boolean) => void;
   syncWithBackend: () => Promise<void>;
@@ -57,8 +68,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [mounted, setMounted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [cartFetched, setCartFetched] = useState(false);
   const [isServerDown, setIsServerDown] = useState(false);
-  const { uid, token, isAuthenticated, updateCartCount } = useUserStore();
+  const { uid, token, isAuthenticated, updateCartCount, addresses, deliveryAddressId } =
+    useUserStore();
 
   const [productsLoaded, setProductsLoaded] = useState(false);
 
@@ -68,7 +81,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // Authenticated users always get their cart from the backend (source of truth)
   useEffect(() => {
     setMounted(true);
-    const isCurrentlyAuth = !!(uid && token);
+    const isCurrentlyAuth = isAuthenticated();
     if (isCurrentlyAuth) {
       // Don't pre-load stale localStorage items for logged-in users.
       // syncWithBackend will populate after products load.
@@ -96,7 +109,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // Trigger backend sync AFTER products have loaded (so prices are correct)
   useEffect(() => {
     if (!mounted || !productsLoaded) return;
-    const isCurrentlyAuth = !!(uid && token);
+    const isCurrentlyAuth = isAuthenticated();
     if (isCurrentlyAuth && FETCH_MODE === "dynamic") {
       syncWithBackend();
     }
@@ -107,9 +120,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // to prevent stale ghost items from reappearing on next load.
   useEffect(() => {
     if (mounted) {
-      const isCurrentlyAuth = !!(uid && token);
+      const isCurrentlyAuth = isAuthenticated();
       if (!isCurrentlyAuth) {
         localStorage.setItem(CART_KEY, JSON.stringify(items));
+      } else {
+        // Already merged into the account at login; keeping it would merge it twice next time
+        localStorage.removeItem(CART_KEY);
       }
       // Use unique item count for the global badge
       const count = items.length;
@@ -249,6 +265,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     } catch (error) {
       console.error("Failed to sync cart with backend:", error);
     } finally {
+      setCartFetched(true);
       setLoading(false);
     }
   };
@@ -324,6 +341,28 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const removeProducts = async (productIds: string[]) => {
+    const removed = items.filter((item) => productIds.includes(item.productId));
+    setItems((prev) => prev.filter((item) => !productIds.includes(item.productId)));
+
+    for (const item of removed) {
+      const product = getProduct(item.productId);
+      trackRemoveFromCart({
+        item_id: item.productId,
+        item_name: product?.name || item.productId,
+        price: item.price || (product ? product.price : 0),
+        item_variant: item.weight,
+      }, item.quantity);
+    }
+
+    // One at a time: each call rewrites the whole cart on the server
+    if (isAuthenticated()) {
+      for (const productId of new Set(removed.map((item) => item.productId))) {
+        await cartAPI.removeFromCart(productId);
+      }
+    }
+  };
+
   const updateQuantity = async (index: number, quantity: number) => {
     if (quantity < 1) {
       removeFromCart(index);
@@ -388,7 +427,21 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setItems((prev) => prev.map((item) => ({ ...item, selected })));
   };
 
-  const selectedItems = items.filter((item) => item.selected !== false);
+  const savedAddresses = isAuthenticated() ? addresses || [] : [];
+  const deliveryAddress =
+    savedAddresses.find((a: any) => a._id === deliveryAddressId) ||
+    savedAddresses.find((a: any) => a.isDefault) ||
+    savedAddresses[0];
+
+  const isItemRestricted = (
+    item: CartItem,
+    location: DeliveryLocation | undefined = deliveryAddress,
+  ) => !!location && !canDeliver(getProduct(item.productId)?.id || item.productId, location);
+
+  // Restricted items stay in the cart but never count towards totals or checkout
+  const selectedItems = items.filter(
+    (item) => item.selected !== false && !isItemRestricted(item),
+  );
 
   const totalItemsForCheckout = selectedItems.length;
 
@@ -413,6 +466,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         items,
         addToCart,
         removeFromCart,
+        removeProducts,
         updateQuantity,
         updateWeight,
         clearCart,
@@ -421,6 +475,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
         subtotal,
         totalWeight,
         loading,
+        cartLoading: FETCH_MODE === "dynamic" && isAuthenticated() && !cartFetched,
+        deliveryAddress,
+        isItemRestricted,
+        selectedItems,
         toggleSelectItem,
         toggleSelectAll,
         syncWithBackend,

@@ -209,7 +209,7 @@ function TimelineItem({
         {/* Year Badge */}
         <div className="w-5/12 flex justify-center">
           <motion.div
-            className="text-6xl font-bold text-[#2C5530] opacity-100"
+            className="text-6xl font-bold text-brand-green opacity-100"
             style={{ fontFamily: "var(--font-heading)" }}
             whileHover={{ opacity: 0.4, scale: 1.1 }}
           >

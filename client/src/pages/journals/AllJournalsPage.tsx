@@ -71,7 +71,7 @@ export default function JournalPage() {
                     {story.date}
                   </p>
                   <h3
-                    className="text-xl font-bold mb-3 group-hover:text-[#2C5530] transition-colors"
+                    className="text-xl font-bold mb-3 group-hover:text-brand-green transition-colors"
                     style={{ fontFamily: "var(--font-heading)" }}
                   >
                     {story.title}
@@ -81,7 +81,7 @@ export default function JournalPage() {
                   </p>
                   <Link
                     to={`/stories/${story.id}`}
-                    className="text-sm font-bold text-[#2C5530] hover:underline"
+                    className="text-sm font-bold text-brand-green hover:underline"
                   >
                     Read Story →
                   </Link>

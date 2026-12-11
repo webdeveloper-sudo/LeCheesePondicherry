@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { wishlistAPI, cartAPI, browsingAPI } from "@/lib/api";
 import { FETCH_MODE } from "@/config";
+import { isTokenExpired } from "@/lib/session";
 
 const isDynamicId = (id: string) => /^[0-9a-fA-F]{24}$/.test(id);
 
@@ -17,6 +18,7 @@ interface UserState {
   mobile?: string;
   countryCode?: string;
   addresses: any[];
+  deliveryAddressId: string | null; // Address the cart and checkout deliver to
   permissions?: string[];
   isSuperAdmin?: boolean;
   preferences: any[]; // Current mode's list
@@ -48,6 +50,9 @@ interface UserState {
   // Cart actions
   updateCartCount: (count: number) => void;
 
+  // Delivery actions
+  setDeliveryAddressId: (id: string | null) => void;
+
   // Browsing actions
   trackProductView: (productId: string) => Promise<void>;
   getRecentlyViewedIds: () => string[];
@@ -66,6 +71,7 @@ export const useUserStore = create<UserState>()(
       mobile: "",
       countryCode: "+91",
       addresses: [],
+      deliveryAddressId: null,
       permissions: ["orders", "users", "products", "reviews", "blogs", "settings"],
       isSuperAdmin: false,
       preferences: [],
@@ -108,6 +114,8 @@ export const useUserStore = create<UserState>()(
           token: "",
           photoURL: "",
           mobile: "",
+          addresses: [],
+          deliveryAddressId: null,
           cartItemCount: 0,
           wishlistCount: FETCH_MODE === "static" ? get().wishlistCount : 0,
           wishlistIds: FETCH_MODE === "static" ? get().wishlistIds : [],
@@ -115,8 +123,8 @@ export const useUserStore = create<UserState>()(
           dynamicRecentlyViewed: [],
         }),
 
-      // Check if authenticated
-      isAuthenticated: () => !!get().token && !!get().uid,
+      // True for logged-in customers. Admin logins share this store but can't shop.
+      isAuthenticated: () => !!get().token && !!get().uid && get().role !== "admin",
 
       // Logout action
       logout: async () => {
@@ -265,6 +273,8 @@ export const useUserStore = create<UserState>()(
       // Update cart count
       updateCartCount: (count: number) => set({ cartItemCount: count }),
 
+      setDeliveryAddressId: (id) => set({ deliveryAddressId: id }),
+
       // Track product view
       trackProductView: async (productId: string) => {
         const state = get();
@@ -367,6 +377,9 @@ export const useUserStore = create<UserState>()(
           
           // 4. Force count to be based on CURRENT mode only
           state.wishlistCount = state.wishlistIds.length;
+
+          // 5. Start as a guest when the saved login has expired
+          if (state.role !== "admin" && isTokenExpired(state.token)) state.clearUser();
         }
       },
       partialize: (state) => ({
@@ -380,6 +393,7 @@ export const useUserStore = create<UserState>()(
         mobile: state.mobile,
         countryCode: state.countryCode,
         addresses: state.addresses,
+        deliveryAddressId: state.deliveryAddressId,
         preferences: state.preferences,
         staticPreferences: state.staticPreferences,
         dynamicPreferences: state.dynamicPreferences,

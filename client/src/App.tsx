@@ -173,7 +173,7 @@ export default function App() {
           <Footer />
         </>
       )}
-      <ToastContainer />
+      <ToastContainer top={isAdminPath ? 0 : headerHeight ?? 0} />
     </CartProvider>
   );
 }

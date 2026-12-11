@@ -184,7 +184,7 @@ export default function LeaderboardPreview() {
         <div className="mt-8 text-center">
           <Link
             to="/cheese-cooking-challenge/leaderboard"
-            className="inline-flex items-center gap-2 bg-[#051F44] hover:bg-[#1A3A20] text-white font-semibold text-xs sm:text-sm px-7 py-3 rounded-full transition-all shadow-md"
+            className="inline-flex items-center gap-2 bg-[#051F44] hover:bg-brand-green-dark text-white font-semibold text-xs sm:text-sm px-7 py-3 rounded-full transition-all shadow-md"
           >
             <Eye className="w-4 h-4 text-[#FAB519]" />
             <span>Check The Rankings (350+ Contestants) →</span>
@@ -266,7 +266,7 @@ export default function LeaderboardPreview() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-6 py-2.5 rounded-full bg-[#051F44] text-white text-xs font-semibold hover:bg-[#1A3A20]"
+                  className="px-6 py-2.5 rounded-full bg-[#051F44] text-white text-xs font-semibold hover:bg-brand-green-dark"
                 >
                   Close Leaderboard
                 </button>

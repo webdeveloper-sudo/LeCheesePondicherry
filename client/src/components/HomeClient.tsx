@@ -12,6 +12,7 @@ import heroVideo from "@/assets/videos/hero.mp4";
 import cheesemaker from "@/assets/images/cheesemaker.webp";
 import GiftsPage from "@/pages/GiftsPage";
 import { GiftItems } from "./GiftItems";
+import Icon3D from "./ui/Icon3D";
 import AllBlogs from "@/pages/blogs/AllBlogs";
 import { BlogsGrid } from "@/pages/blogs/components/BlogsGrid";
 import logo from "@/assets/images/logo.webp";
@@ -339,7 +340,7 @@ Action: Item added to cart for checkout.
 
         {/* Scroll indicator */}
         <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center gap-2"
           animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
         >
@@ -426,8 +427,7 @@ Action: Item added to cart for checkout.
                 Discover Our Signature Collection
               </h2>
               <p className="text-text-secondary max-w-2xl mx-auto">
-               Le Pondicherry Cheese
-Artisanal Excellence from Pondicherry
+                Artisanal excellence from Pondicherry
               </p>
             </div>
             <div className="w-full">
@@ -447,14 +447,13 @@ Artisanal Excellence from Pondicherry
                 >
                    Our Signature Collection
                 </h2>
-                <p className="text-GRAY-800 max-w-2xl mx-auto break-words">
-                 Le Pondicherry Cheese
-Artisanal Excellence from Pondicherry
+                <p className="text-text-secondary max-w-2xl mx-auto">
+                  Artisanal excellence from Pondicherry
                 </p>
               </div>
 
               {/* Product Grid - Fixed missing grid styles on mobile */}
-              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 justify-items-center gap-6 md:gap-8 w-full">
+              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 justify-items-center gap-3 sm:gap-6 md:gap-8 w-full">
                 {featuredProducts.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -547,7 +546,7 @@ Artisanal Excellence from Pondicherry
       <div className="bg-dark-cheese">
         <section className="py-12 md:py-20">
           <MotionContainer
-            className="container py-8 md:py-20 mx-auto px-6 md:px-8"
+            className="container mx-auto px-6 md:px-8"
             stagger
           >
             <div className="text-center">
@@ -573,53 +572,27 @@ Artisanal Excellence from Pondicherry
               {[
                 {
                   title: "Artisan Crafted",
+                  icon: "cheese" as const,
                   desc: "Every wheel aged to perfection by master cheesemakers",
-                  icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z",
-                  color: "var(--color-brand-gold)",
-                  iconColor: "var(--color-brand-green)",
-                  border: "border border-brand-gold",
                 },
                 {
                   title: "Local Ingredients",
+                  icon: "milk" as const,
                   desc: "Fresh milk from trusted local farms, supporting our community",
-                  icon: "M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064",
-                  color: "var(--color-brand-green)",
-                  iconColor: "var(--color-brand-gold)",
-                  border: "border border-brand-gold",
                 },
                 {
                   title: "French Tradition",
+                  icon: "scroll" as const,
                   desc: "Techniques passed through generations, perfected in Pondicherry",
-                  icon: "M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253",
-                  color: "var(--color-brand-gold)",
-                  iconColor: "var(--color-brand-green)",
-                  border: "border border-brand-gold",
                 },
               ].map((item, i) => (
                 <motion.div
                   key={i}
-                  className={`text-center p-8 bg-black/20 backdrop-blur-sm rounded-2xl ${item.border || ""}`}
+                  className={`text-center p-8 bg-black/20 backdrop-blur-sm rounded-2xl border border-brand-gold/40`}
                   variants={fadeUp}
                 >
-                  <motion.div
-                    className="w-20 h-20 md:w-24 md:h-24 rounded-full flex items-center justify-center mx-auto mb-6"
-                    style={{ backgroundColor: item.color }}
-                    variants={scaleIn}
-                  >
-                    <svg
-                      className="w-10 h-10 md:w-12 md:h-12"
-                      style={{ color: item.iconColor }}
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d={item.icon}
-                      />
-                    </svg>
+                  <motion.div className="mb-5" variants={scaleIn}>
+                    <Icon3D name={item.icon} className="w-20 h-20 md:w-24 md:h-24 mx-auto drop-shadow-xl" />
                   </motion.div>
                   <h3
                     className="text-xl md:text-2xl font-bold mb-3 text-white"
@@ -651,7 +624,7 @@ Artisanal Excellence from Pondicherry
               artisan cellars of Pondicherry.
             </MotionText>
 
-            <motion.div className="pb-16" variants={fadeUp}>
+            <motion.div variants={fadeUp}>
               <HomeBlogsGrid />
             </motion.div>
           </MotionContainer>
@@ -661,6 +634,7 @@ Artisanal Excellence from Pondicherry
 
       <section className="py-16 bg-yellow-gradient">
         <div className="container mx-auto px-4 text-center">
+          <Icon3D name="handshake" className="w-20 h-20 mx-auto mb-4 drop-shadow-lg" />
           <h2
             className="text-3xl md:text-4xl mb-4 font-bold text-text-primary"
             style={{ fontFamily: "var(--font-heading)" }}

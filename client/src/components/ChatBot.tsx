@@ -1,12 +1,14 @@
 'use client';
 
 import { useState, useRef, useEffect, useMemo } from 'react';
+import { useLocation } from "react-router-dom";
 import { findBestMatch } from '@/data/chatbot-knowledge';
 import { logChatInteraction, generateSessionId } from '@/utils/chatAnalytics';
 import { products } from '@/data/products';
 import { useToastStore } from '@/store/useToastStore';
 
 export default function ChatBot() {
+  const { pathname } = useLocation();
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<{ text: string, sender: 'user' | 'bot', suggestions?: string[] }[]>([
         {
@@ -165,7 +167,7 @@ Action Required: Please reply to ${text} as soon as possible.
     };
 
     return (
-        <div className="fixed bottom-6 right-6 z-90 ">
+        <div className={`fixed right-6 z-90 ${pathname === "/wholesale" ? "bottom-24 md:bottom-6" : "bottom-6"}`}>
             {/* Chat Window */}
             {isOpen && (
                 <div className="bg-white w-80 md:w-96 h-[500px]  rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300">

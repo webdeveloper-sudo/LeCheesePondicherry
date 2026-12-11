@@ -132,7 +132,8 @@ export default function TopHeader() {
         console.warn("Location permission denied or error:", error.code, error.message);
         setIsLocating(false);
         // If the user's browser blocked it previously, show the quick 1-click unlock guide
-        if (error.code === error.PERMISSION_DENIED) {
+        // (only after they pressed the button, never on page load)
+        if (clearPrevious && error.code === error.PERMISSION_DENIED) {
           setShowPermissionGuide(true);
         }
       },
@@ -150,7 +151,7 @@ export default function TopHeader() {
   }, []);
 
   return (
-    <div className="relative md:block hidden overflow-hidden bg-gradient-to-r from-[#FAB519] py-3 via-[#fadea0] to-[#FAB519] bg-[length:200%_100%] animate-shimmer shadow-sm text-text-primary">
+    <div className="relative z-20 md:block hidden bg-gradient-to-r from-[#FAB519] py-3 via-[#fadea0] to-[#FAB519] bg-[length:200%_100%] animate-shimmer shadow-sm text-text-primary">
       {/* Sparkle/Glitter Effects overlay */}
       <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.webp')] opacity-30 mix-blend-overlay pointer-events-none" />
 
@@ -227,7 +228,7 @@ export default function TopHeader() {
               <button
                 type="button"
                 onClick={() => detectLocation(true)}
-                className="w-full py-1 px-2.5 bg-brand-green text-white font-bold rounded-lg text-center hover:bg-brand-green-dark transition-all text-xs cursor-pointer"
+                className="w-full py-1 px-2.5 bg-brand-green text-white font-bold rounded-full text-center hover:bg-brand-green-dark transition-all text-xs cursor-pointer"
               >
                 Try Again
               </button>

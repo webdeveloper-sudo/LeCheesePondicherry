@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import cow from "@/assets/icons/process/cow.webp";
 import curd from "@/assets/icons/process/curd.webp";
+import chef from "@/assets/icons/chef.webp";
 import caves from "@/assets/icons/process/cave.webp";
 import quality from "@/assets/icons/process/badge.webp";
 import DynamicPageBanner from "@/components/DynamicPageBanner";
@@ -27,12 +28,12 @@ export default function ProcessPage() {
     {
       title: "Step 3: Curd Cutting & Hand Stirring",
       description: "Curds are cut and stirred manually for perfect consistency.",
-      icon: curd,
+      icon: chef,
     },
     {
       title: "Step 4: Shaping & Pressing",
       description: "Each cheese is shaped in small moulds to ensure quality.",
-      icon: curd,
+      icon: "/emoji-3d/cheese.webp",
     },
     {
       title: "Step 5: Natural Ageing",
@@ -53,21 +54,22 @@ export default function ProcessPage() {
         pageKey="/process"
         fallbackTitle="The Artisan Process"
         fallbackVariant="BannerAndBreadCrumb"
+        darkImage
       />
 
       <section className="py-20">
         <div className="container mx-auto px-4">
           <MotionContainer
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
             stagger
           >
             {steps.map((step, i) => (
               <motion.div
                 key={i}
                 variants={fadeUp}
-                className="bg-white p-8 rounded-lg shadow-lg border border-border-light text-center"
+                className="soft-card p-8 text-center"
               >
-                <img className="w-36 mx-auto h-36 mb-6" src={step.icon} alt={`${step.title} - artisan cheese making process`} />
+                <img className="w-32 mx-auto h-32 object-contain mb-5" src={step.icon} alt={`${step.title} - artisan cheese making process`} />
                 <h3
                   className="text-xl font-bold mb-4"
                   style={{ fontFamily: "var(--font-heading)" }}
@@ -79,7 +81,7 @@ export default function ProcessPage() {
             ))}
           </MotionContainer>
 
-          <div className="mt-20 text-center">
+          <div className="mt-14 text-center">
             <Link
               to="/buy-cheese-online"
               className="group inline-flex items-center gap-2 bg-brand-gold hover:bg-brand-gold-subtle text-[#1A1A1A] font-semibold text-sm px-8 py-3.5 rounded-full transition-all duration-300 shadow-xl hover:-translate-y-0.5"

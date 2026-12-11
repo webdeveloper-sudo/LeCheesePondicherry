@@ -4,13 +4,16 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
 import { useUserStore } from "@/store/useUserStore";
-import { Tag, Gift, Sparkles, X } from "lucide-react";
+import { Tag, Gift, Sparkles, X, MapPin } from "lucide-react";
 import { orderAPI } from "@/lib/api";
 import { useToastStore } from "@/store/useToastStore";
 import axios from "axios";
 import { API_BASE_URL } from "@/config";
 import { trackViewCart } from "@/lib/gtm";
 import { productDisplayName, productPath } from "@/seo/seoConfig";
+import { locationLabel } from "@/lib/deliveryRules";
+import EmptyCart from "@/components/EmptyCart";
+import RestrictedItemsNotice from "@/components/RestrictedItemsNotice";
 
 export default function CartPage() {
   const {
@@ -25,8 +28,11 @@ export default function CartPage() {
     toggleSelectAll,
     totalItems,
     isServerDown,
+    selectedItems,
+    deliveryAddress,
+    isItemRestricted,
   } = useCart();
-  const { isAuthenticated } = useUserStore();
+  const { isAuthenticated, addresses, syncProfile, setDeliveryAddressId } = useUserStore();
   const { addToast } = useToastStore();
   const [showTooltip, setShowTooltip] = useState(false);
 
@@ -51,6 +57,11 @@ export default function CartPage() {
       }
     };
     fetchSettings();
+  }, []);
+
+  // Delivery checks need the latest saved addresses
+  useEffect(() => {
+    if (isAuthenticated()) syncProfile();
   }, []);
 
   // Restore provisional coupon or active coupon from session
@@ -157,33 +168,16 @@ export default function CartPage() {
   const discount = isCouponApplied ? appliedDiscount : 0;
   const total = Math.max(0, subtotal - discount);
 
-  const selectedCount = items.filter((item) => item.selected !== false).length;
-  const isAllSelected = selectedCount === items.length;
+  // Deliverable items first, then restricted ones with the notice below them.
+  // Cart actions work on the original position, so each row keeps its index.
+  const rows = items.map((item, index) => ({ item, index, restricted: isItemRestricted(item) }));
+  const restrictedRows = rows.filter((row) => row.restricted);
+  const deliverableRows = rows.filter((row) => !row.restricted);
 
-  if (items.length === 0) {
-    return (
-      <div className="min-h-screen py-20">
-        <div className="container mx-auto px-4 text-center">
-          <div className="max-w-md mx-auto">
-            <div className="text-6xl mb-6">🧀</div>
-            <h1
-              className="text-3xl font-bold mb-4 text-text-primary"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              Your Cart is Empty
-            </h1>
-            <p className="text-text-secondary mb-8">
-              Looks like you haven't added any delicious cheeses yet. Explore
-              our collection and find your perfect match!
-            </p>
-            <Link to="/buy-cheese-online" className="btn btn-primary">
-              Start Shopping
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const selectedCount = selectedItems.length;
+  const isAllSelected = selectedCount > 0 && selectedCount === deliverableRows.length;
+
+  if (items.length === 0) return <EmptyCart />;
 
   return (
     <div className="min-h-screen py-12 bg-bg-cream-light">
@@ -207,7 +201,7 @@ export default function CartPage() {
             Shopping Cart ({totalItems} {totalItems === 1 ? "item" : "items"})
           </h1>
 
-          {items.length > 0 && (
+          {deliverableRows.length > 0 && (
             <div className="flex items-center gap-3 bg-white px-4 py-2 rounded-lg shadow-sm">
               <input
                 type="checkbox"
@@ -220,7 +214,7 @@ export default function CartPage() {
                 htmlFor="select-all"
                 className="text-sm font-semibold text-text-primary cursor-pointer"
               >
-                Select All ({items.length})
+                Select All ({deliverableRows.length})
               </label>
             </div>
           )}
@@ -229,7 +223,32 @@ export default function CartPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Cart Items */}
           <div className="lg:col-span-2 space-y-4">
-            {items.map((item, index) => {
+            {deliveryAddress && (
+              <div className="bg-white px-4 py-3 rounded-lg shadow-sm flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+                <label htmlFor="delivery-address" className="flex items-center gap-2 font-semibold text-text-primary">
+                  <MapPin size={16} className="text-brand-green" />
+                  Deliver to
+                </label>
+                <select
+                  id="delivery-address"
+                  value={deliveryAddress._id}
+                  onChange={(e) => setDeliveryAddressId(e.target.value)}
+                  className="flex-1 min-w-[10rem] px-3 py-2 border border-gray-200 rounded-lg bg-white text-text-primary"
+                >
+                  {addresses.map((addr: any) => (
+                    <option key={addr._id} value={addr._id}>
+                      {locationLabel(addr)}
+                      {addr.addressLine1 ? ` (${addr.addressLine1})` : ""}
+                    </option>
+                  ))}
+                </select>
+                <Link to="/user/editprofile" className="font-semibold text-brand-green hover:underline">
+                  Add address
+                </Link>
+              </div>
+            )}
+
+            {[...deliverableRows, ...restrictedRows].map(({ item, index, restricted }) => {
               const product = getProduct(item.productId);
 
               if (!product) {
@@ -328,16 +347,21 @@ export default function CartPage() {
                 <div
                   key={index}
                   className={`bg-white p-4 md:p-6 rounded-lg shadow-sm flex gap-4 transition-all ${
-                    item.selected === false ? "opacity-75 grayscale-[0.5]" : ""
+                    restricted
+                      ? "border-l-4 border-amber-400"
+                      : item.selected === false
+                        ? "opacity-75 grayscale-[0.5]"
+                        : ""
                   }`}
                 >
                   {/* Select Checkbox */}
                   <div className="flex items-center">
                     <input
                       type="checkbox"
-                      checked={item.selected !== false}
+                      checked={!restricted && item.selected !== false}
+                      disabled={restricted}
                       onChange={() => toggleSelectItem(index)}
-                      className="w-5 h-5 rounded border-gray-300 text-brand-green focus:ring-brand-green cursor-pointer"
+                      className="w-5 h-5 rounded border-gray-300 text-brand-green focus:ring-brand-green cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
                     />
                   </div>
 
@@ -361,6 +385,11 @@ export default function CartPage() {
                         >
                           {productDisplayName(product.id, product.name)}
                         </Link>
+                        {restricted && (
+                          <p className="mt-1 text-xs font-semibold text-amber-800">
+                            Not deliverable to {locationLabel(deliveryAddress)}
+                          </p>
+                        )}
                         <div className="mt-2">
                           <div className="flex flex-wrap gap-2">
                             {[
@@ -447,6 +476,10 @@ export default function CartPage() {
               );
             })}
 
+            {restrictedRows.length > 0 && (
+              <RestrictedItemsNotice items={restrictedRows.map((row) => row.item)} />
+            )}
+
             {/* Continue Shopping */}
             <Link
               to="/buy-cheese-online"
@@ -487,7 +520,7 @@ export default function CartPage() {
                   </p>
                   <div className="space-y-2 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
                     {items.map((item, idx) => {
-                      if (item.selected === false) return null;
+                      if (item.selected === false || isItemRestricted(item)) return null;
                       const product = getProduct(item.productId);
                       if (!product) return null;
                       return (
@@ -674,6 +707,7 @@ export default function CartPage() {
               {selectedCount > 0 ? (
                 <Link
                   to="/checkout"
+                  state={{ reviewedRestricted: restrictedRows.map((row) => row.item.productId) }}
                   className="w-full btn btn-primary text-lg py-4 mt-6 block text-center"
                 >
                   Proceed to Checkout ({selectedCount})

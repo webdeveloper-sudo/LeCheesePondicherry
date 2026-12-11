@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import GoogleSignInButton from "./GoogleSignInButton";
+import { restrictedItemsMessage } from "@/lib/deliveryRules";
 
 
 // Country data for the selector
@@ -65,8 +66,8 @@ export default function UserLogin() {
     return role === "admin" ? "/admin/dashboard" : "/buy-cheese-online";
   };
 
-  const { setUser, fetchWishlist, wishlistIds } = useUserStore();
-  const { isServerDown, items, syncWithBackend } = useCart();
+  const { setUser, fetchWishlist, wishlistIds, syncProfile } = useUserStore();
+  const { isServerDown, items, syncWithBackend, isItemRestricted } = useCart();
   const [step, setStep] = useState<
     | "email"
     | "otp"
@@ -368,6 +369,13 @@ export default function UserLogin() {
             mobile: formData.mobile,
             countryCode: formData.countryCode,
           });
+          await syncProfile(); // Load the saved address for the delivery checks
+
+          if (items.some((item) => isItemRestricted(item, formData))) {
+            addToast(restrictedItemsMessage(formData), "warning");
+            navigate("/cart");
+            return;
+          }
         }
       }
 
@@ -537,7 +545,7 @@ export default function UserLogin() {
                    <label className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="checkbox"
-                      className="w-4 h-4 rounded text-brand-green focus:ring-[#2C5530] border-gray-300"
+                      className="w-4 h-4 rounded text-brand-green focus:ring-brand-green border-gray-300"
                     />
                     <span className="text-gray-600">Remember me</span>
                   </label>
@@ -556,7 +564,7 @@ export default function UserLogin() {
                 <button
                   type="submit"
                   disabled={loading || isServerDown}
-                  className="w-full bg-brand-green text-white py-3.5 rounded-xl font-bold text-lg shadow-lg shadow-brand-green/20 hover:bg-[#1a3a20] hover:shadow-brand-green/40 transform hover:-translate-y-0.5 transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full bg-brand-green text-white py-3.5 rounded-xl font-bold text-lg shadow-lg shadow-brand-green/20 hover:bg-brand-green-dark hover:shadow-brand-green/40 transform hover:-translate-y-0.5 transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {loading ? "Logging in..." : "Sign In"}{" "}
                   <ArrowRight size={20} />
@@ -684,7 +692,7 @@ export default function UserLogin() {
                     loading ||
                     isServerDown
                   }
-                  className="w-full bg-brand-green text-white py-3.5 rounded-xl font-bold text-lg shadow-lg hover:bg-[#1a3a20] transition-all disabled:opacity-50"
+                  className="w-full bg-brand-green text-white py-3.5 rounded-xl font-bold text-lg shadow-lg hover:bg-brand-green-dark transition-all disabled:opacity-50"
                 >
                   {loading ? "Sending OTP..." : "Send OTP"}
                 </button>
@@ -754,7 +762,7 @@ export default function UserLogin() {
                 <button
                   onClick={handleVerifyOtp}
                   disabled={loading || formData.otp.length !== 6}
-                  className="w-full bg-brand-green text-white py-3.5 rounded-xl font-bold text-lg shadow-lg hover:bg-[#1a3a20] transition-all disabled:opacity-50"
+                  className="w-full bg-brand-green text-white py-3.5 rounded-xl font-bold text-lg shadow-lg hover:bg-brand-green-dark transition-all disabled:opacity-50"
                 >
                   {loading ? "Verifying..." : "Verify Code"}
                 </button>
@@ -848,7 +856,7 @@ export default function UserLogin() {
                     formData.password !== formData.confirmPassword ||
                     formData.password.length < 6
                   }
-                  className="w-full bg-brand-green text-white py-3.5 rounded-xl font-bold text-lg shadow-lg hover:bg-[#1a3a20] transition-all disabled:opacity-50"
+                  className="w-full bg-brand-green text-white py-3.5 rounded-xl font-bold text-lg shadow-lg hover:bg-brand-green-dark transition-all disabled:opacity-50"
                 >
                   {loading ? "Creating Account..." : "Set Password"}
                 </button>
@@ -895,7 +903,7 @@ export default function UserLogin() {
                 <button
                   onClick={() => handleSendOtp("reset-password")}
                   disabled={!formData.email || loading || isServerDown}
-                  className="w-full bg-brand-green text-white py-3.5 rounded-xl font-bold text-lg shadow-lg hover:bg-[#1a3a20] transition-all disabled:opacity-50"
+                  className="w-full bg-brand-green text-white py-3.5 rounded-xl font-bold text-lg shadow-lg hover:bg-brand-green-dark transition-all disabled:opacity-50"
                 >
                   {loading ? "Sending OTP..." : "Send Reset OTP"}
                 </button>
@@ -994,7 +1002,7 @@ export default function UserLogin() {
                     formData.password !== formData.confirmPassword ||
                     formData.password.length < 6
                   }
-                  className="w-full bg-brand-green text-white py-3.5 rounded-xl font-bold text-lg shadow-lg hover:bg-[#1a3a20] transition-all disabled:opacity-50"
+                  className="w-full bg-brand-green text-white py-3.5 rounded-xl font-bold text-lg shadow-lg hover:bg-brand-green-dark transition-all disabled:opacity-50"
                 >
                   {loading ? "Resetting Password..." : "Update Password"}
                 </button>
@@ -1217,7 +1225,7 @@ export default function UserLogin() {
                   <button
                     onClick={() => handleProfileSave(false)}
                     disabled={loading || !isProfileFormValid()}
-                    className="w-full bg-brand-green text-white py-4 rounded-lg font-bold hover:bg-[#1a3a20] transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm"
+                    className="w-full bg-brand-green text-white py-4 rounded-lg font-bold hover:bg-brand-green-dark transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm"
                   >
                     {loading ? "Saving Profile..." : "Complete Profile"}
                     {!loading && <Check size={18} />}

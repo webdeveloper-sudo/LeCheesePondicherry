@@ -173,7 +173,7 @@ export default function RecipeInspiration() {
           </p>
           <Link
             to="/buy-cheese-online"
-            className="inline-flex items-center gap-2 bg-[#051F44] hover:bg-[#1A3A20] text-white font-semibold text-sm px-8 py-3.5 rounded-full transition-all shadow-md"
+            className="inline-flex items-center gap-2 bg-[#051F44] hover:bg-brand-green-dark text-white font-semibold text-sm px-8 py-3.5 rounded-full transition-all shadow-md"
           >
             <span>Explore All Cheeses In Shop</span>
             <ArrowRight className="w-4 h-4" />

@@ -56,7 +56,7 @@ export const GiftItems = () => {
               <motion.div
                 key={gift.id}
                 variants={fadeUp}
-                className="bg-white rounded-lg overflow-hidden shadow-sm border border-gray-100 flex flex-col"
+                className="soft-card soft-card-hover overflow-hidden flex flex-col"
               >
                 <div className="aspect-square relative bg-white group ">
                   <img
@@ -76,7 +76,7 @@ export const GiftItems = () => {
                     {gift.description}
                   </p>
                   <div className="flex justify-between items-center mt-auto">
-                    <span className="text-lg font-bold text-[#2C5530]">
+                    <span className="text-lg font-bold text-brand-green">
                       ₹{gift.price.toLocaleString()}
                     </span>
                     <button
@@ -85,7 +85,7 @@ export const GiftItems = () => {
                       }
                       className={`btn ${
                         addedId === gift.id
-                          ? "bg-green-600 text-white"
+                          ? "bg-brand-green text-white"
                           : "btn-primary"
                       } text-xs py-2 px-4 transition-colors`}
                     >

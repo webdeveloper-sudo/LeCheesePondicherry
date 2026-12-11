@@ -9,7 +9,7 @@ import { registerProductUrlSlugs } from "@/seo/seoConfig";
 import axios from "axios";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Star, ShoppingBag, Heart } from "lucide-react";
+import Icon3D from "./ui/Icon3D";
 
 import { MotionContainer } from "./ui/MotionPrimitives";
 
@@ -17,6 +17,68 @@ interface YourPicksProps {
   title?: string;
   showAllRows?: boolean;
 }
+
+// Kept outside the component so its cards don't remount and replay their animation on every render
+const Section = ({
+  title,
+  icon,
+  items,
+  emptyText,
+  linkTo,
+  linkText,
+}: any) => (
+  <div className="mb-12">
+    <div className="flex items-center justify-between mb-6">
+      <div className="flex items-center gap-3">
+        <Icon3D name={icon} className="w-9 h-9" />
+        <h2 className="text-2xl font-bold text-[#1A1A1A] font-heading">
+          {title}
+        </h2>
+      </div>
+      {items.length > 0 && linkTo && (
+        <Link
+          to={linkTo}
+          className="text-brand-green font-semibold hover:underline text-sm whitespace-nowrap"
+        >
+          {linkText}
+        </Link>
+      )}
+    </div>
+
+    {items.length > 0 ? (
+      <MotionContainer
+        className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"
+        stagger
+      >
+        {items.map((product: any) => (
+          <ProductCard
+            key={product.id}
+            id={product.id}
+            name={product.name}
+            description={product.shortDescription}
+            price={product.price}
+            originalPrice={product.originalPrice}
+            image={product.image}
+            rating={product.rating}
+            reviewCount={product.reviewCount}
+          />
+        ))}
+      </MotionContainer>
+    ) : (
+      <div className="text-center py-12 bg-white rounded-2xl border border-dashed border-gray-200">
+        <p className="text-gray-400">{emptyText}</p>
+        {linkTo && (
+          <Link
+            to={linkTo}
+            className="inline-block mt-4 btn btn-secondary py-2 px-6 text-sm"
+          >
+            {linkText}
+          </Link>
+        )}
+      </div>
+    )}
+  </div>
+);
 
 export default function YourPicks({
   title,
@@ -88,70 +150,8 @@ export default function YourPicks({
     .filter(Boolean)
     .slice(0, 4);
 
-  const combinedProducts = [...cartProducts, ...wishlistProducts];
-
-  const Section = ({
-    title,
-    icon: Icon,
-    items,
-    emptyText,
-    linkTo,
-    linkText,
-  }: any) => (
-    <div className="mb-12">
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-[#F5E6D3] rounded-lg text-[#2C5530]">
-            <Icon size={20} />
-          </div>
-          <h2 className="text-2xl font-bold text-[#1A1A1A] font-heading">
-            {title}
-          </h2>
-        </div>
-        {items.length > 0 && linkTo && (
-          <Link
-            to={linkTo}
-            className="text-[#2C5530] font-semibold hover:underline text-sm"
-          >
-            {linkText}
-          </Link>
-        )}
-      </div>
-
-      {items.length > 0 ? (
-        <MotionContainer
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-          stagger
-        >
-          {items.map((product: any) => (
-            <ProductCard
-              key={product.id}
-              id={product.id}
-              name={product.name}
-              description={product.shortDescription}
-              price={product.price}
-              originalPrice={product.originalPrice}
-              image={product.image}
-              rating={product.rating}
-              reviewCount={product.reviewCount}
-            />
-          ))}
-        </MotionContainer>
-      ) : (
-        <div className="text-center py-12 bg-white rounded-2xl border border-dashed border-gray-200">
-          <p className="text-gray-400">{emptyText}</p>
-          {linkTo && (
-            <Link
-              to={linkTo}
-              className="inline-block mt-4 btn btn-secondary py-2 px-6 text-sm"
-            >
-              {linkText}
-            </Link>
-          )}
-        </div>
-      )}
-    </div>
-  );
+  // The same cheese can be in both lists
+  const combinedProducts = [...new Set([...cartProducts, ...wishlistProducts])];
 
   return (
     <section className="py-12 ">
@@ -167,7 +167,7 @@ export default function YourPicks({
         recommendedProducts.length > 3 && (
           <Section
           title="Top Picks for You"
-          icon={Star}
+          icon="cheese"
           items={recommendedProducts}
           emptyText={FETCH_MODE === "dynamic" ? "Update your preferences by browsing products to see personalized matches." : "Browse products in static mode to see your top picks."}
           linkTo="/buy-cheese-online"
@@ -182,7 +182,7 @@ export default function YourPicks({
             {cartProducts.length > 3 && (
               <Section
                 title="From Your Cart"
-                icon={ShoppingBag}
+                icon="cart"
                 items={cartProducts}
                 emptyText="Your cart is waiting for some delicious cheese."
                 linkTo="/cart"
@@ -194,7 +194,7 @@ export default function YourPicks({
             {wishlistProducts.length > 3 && (
               <Section
                 title="Your Wishlist"
-                icon={Heart}
+                icon="heart"
                 items={wishlistProducts}
                 emptyText="Save your favorites here for later."
                 linkTo="/wishlist"
@@ -206,8 +206,8 @@ export default function YourPicks({
               cartProducts.length <= 3 &&
               wishlistProducts.length <= 3 && (
                 <Section
-                  title="More from Your Cart and Wishlist"
-                  icon={Heart}
+                  title="In Your Cart and Wishlist"
+                  icon="heart"
                   items={combinedProducts}
                   emptyText="Save your favorites here for later."
                   linkTo="/cart"

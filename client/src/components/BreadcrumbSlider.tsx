@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { useLocation, Link } from "react-router-dom";
+import Breadcrumbs from "./Breadcrumbs";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import heroCheeseBoard from "@/assets/images/hero-cheese-board.webp";
 import ResponsiveBannerImage, { bannerAspectClass } from "./ResponsiveBannerImage";
@@ -52,7 +52,6 @@ const BreadcrumbSlider: React.FC<BreadcrumbSliderProps> = ({
   autoPlayInterval = 5000,
   showTitle = true,
 }) => {
-  const location = useLocation();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -69,38 +68,6 @@ const BreadcrumbSlider: React.FC<BreadcrumbSliderProps> = ({
 
   const slides = normalizedSlides;
   const hasTitle = Boolean(title && title.trim().length > 0);
-
-  const validRoutes = new Set([
-    "/",
-    "/about",
-    "/shop",
-    "/buy-cheese-online",
-    "/cart",
-    "/checkout",
-    "/contact",
-    "/faq",
-    "/gifts",
-    "/privacy-policy",
-    "/return-policy",
-    "/process",
-    "/refund-policy",
-    "/shipping-policy",
-    "/stories",
-    "/terms-of-service",
-    "/wholesale",
-    "/wishlist",
-    "/orders",
-    "/portfolio",
-    "/portfolio/facility",
-    "/portfolio/gallery",
-    "/portfolio/testimonials",
-    "/portfolio/achievements",
-    "/user",
-    "/thank-you",
-  ]);
-
-  const pathnames = location.pathname.split("/").filter(Boolean);
-  const isValidRoute = (routePath: string) => validRoutes.has(routePath);
 
   const nextSlide = useCallback(() => {
     setCurrentIndex((prevIndex) => (prevIndex + 1) % slides.length);
@@ -140,6 +107,7 @@ const BreadcrumbSlider: React.FC<BreadcrumbSliderProps> = ({
   };
 
   return (
+    <>
     <section
       className={`w-full ${bannerAspectClass()} relative overflow-hidden select-none bg-black touch-pan-y`}
       onMouseEnter={() => setIsPaused(true)}
@@ -170,7 +138,7 @@ const BreadcrumbSlider: React.FC<BreadcrumbSliderProps> = ({
               loading={index === 0 ? "eager" : "lazy"}
             />
 
-            {/* Black/35 overlay with slight gradient when title is applied, or subtle base overlay */}
+            {/* Black/35 overlay with slight gradient when title is applied, nothing over plain artwork */}
             {slideHasTitle ? (
               <div
                 className="absolute inset-0"
@@ -179,9 +147,7 @@ const BreadcrumbSlider: React.FC<BreadcrumbSliderProps> = ({
                     "linear-gradient(to bottom, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.50) 100%)",
                 }}
               />
-            ) : (
-              <div className="absolute inset-0 bg-black/15" />
-            )}
+            ) : null}
 
             {/* Title in Center if applied */}
             {slideHasTitle && showTitle && index === currentIndex && (
@@ -202,47 +168,6 @@ const BreadcrumbSlider: React.FC<BreadcrumbSliderProps> = ({
           </div>
         );
       })}
-
-      {/* Breadcrumb: top-right on mobile, top-left from tab up */}
-      <div
-        className="
-          absolute top-0 right-0 sm:top-5 sm:right-6 md:top-6 md:right-auto md:left-10 lg:left-16
-          max-w-[calc(100%-2rem)] justify-end md:justify-start
-          text-[10px] sm:text-sm md:text-base font-medium text-white
-          flex flex-wrap items-center gap-1.5 sm:gap-2 z-20
-          bg-black/25 backdrop-blur-xs px-3.5 py-1.5 rounded-full border border-white/20 shadow-sm
-        "
-      >
-        <Link to="/" className="hover:underline hover:text-brand-gold transition-colors">
-          Home
-        </Link>
-
-        {pathnames.length > 0 && <span className="text-white/60">/</span>}
-
-        {pathnames.map((name, index) => {
-          const isLast = index === pathnames.length - 1;
-          const routePath = "/" + pathnames.slice(0, index + 1).join("/");
-
-          return isLast ? (
-            <span key={name} className="capitalize text-white font-semibold">
-              {name.replace(/-/g, " ")}
-            </span>
-          ) : (
-            <span key={name} className="flex items-center gap-1.5 sm:gap-2">
-              {isValidRoute(routePath) ? (
-                <Link to={routePath} className="capitalize hover:underline hover:text-brand-gold transition-colors">
-                  {name.replace(/-/g, " ")}
-                </Link>
-              ) : (
-                <span className="capitalize text-white/70 pointer-events-none">
-                  {name.replace(/-/g, " ")}
-                </span>
-              )}
-              <span className="text-white/60">/</span>
-            </span>
-          );
-        })}
-      </div>
 
       {/* Left Navigation Arrow Button with White Shade BG */}
       {slides.length > 1 && (
@@ -300,6 +225,8 @@ const BreadcrumbSlider: React.FC<BreadcrumbSliderProps> = ({
         </div>
       )}
     </section>
+    <Breadcrumbs />
+    </>
   );
 };
 

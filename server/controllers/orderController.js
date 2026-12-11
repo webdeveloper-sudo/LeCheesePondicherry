@@ -7,6 +7,27 @@ const {
   sendOrderDeliveredEmail,
 } = require("../utils/emailService");
 const Setting = require("../models/Setting");
+const Product = require("../models/Product");
+const { canDeliver } = require("../utils/deliveryRules");
+
+/** Names of the ordered items that cannot be delivered to this address. */
+const findUndeliverableItems = async (items, address) => {
+  // Older carts may hold the product's _id instead of its slug
+  const objectIds = items
+    .map((item) => String(item.productId))
+    .filter((id) => /^[0-9a-fA-F]{24}$/.test(id));
+  const products = objectIds.length
+    ? await Product.find({ _id: { $in: objectIds } }).select("slug")
+    : [];
+  const slugById = new Map(products.map((p) => [p._id.toString(), p.slug]));
+
+  return items
+    .filter((item) => {
+      const id = String(item.productId);
+      return !canDeliver(slugById.get(id.toLowerCase()) || id, address);
+    })
+    .map((item) => item.productName || item.productId);
+};
 
 /**
  * @desc    Initiate payment session (WITHOUT creating order in DB)
@@ -15,7 +36,7 @@ const Setting = require("../models/Setting");
  */
 const createPaymentSession = async (req, res) => {
   try {
-    const { finalAmount, shippingAddress, discount, orderAmount, deliveryCharge, taxAmount, couponName } = req.body;
+    const { items, finalAmount, shippingAddress, discount, orderAmount, deliveryCharge, taxAmount, couponName } = req.body;
 
     if (!finalAmount || isNaN(finalAmount)) {
       return res.status(400).json({
@@ -30,6 +51,21 @@ const createPaymentSession = async (req, res) => {
         success: false,
         message: "Shipping address or phone is missing",
         error: "Phone number is required for payment",
+      });
+    }
+
+    // Perishable products are only delivered to selected locations
+    if (!Array.isArray(items) || items.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Your order has no items",
+      });
+    }
+    const undeliverable = await findUndeliverableItems(items, shippingAddress);
+    if (undeliverable.length > 0) {
+      return res.status(400).json({
+        success: false,
+        message: `Sorry! We don't deliver ${undeliverable.join(", ")} to your location yet. Please remove it from your order or choose another address.`,
       });
     }
 

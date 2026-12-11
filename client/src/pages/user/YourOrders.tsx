@@ -1,21 +1,11 @@
-import React from 'react'
-import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { useUserStore } from "@/store/useUserStore";
-import { LogOut, Settings, MapPin, Star, ShoppingBag } from "lucide-react";
-import { orderAPI } from "@/lib/api";
-import YourPicks from "../../components/YourPicks";
-import OrderHistory from '@/components/OrderHistory';
+import OrderHistory from "@/components/OrderHistory";
 
-const YourOrders = () => {
-  return (
-    <div className=' container'>
-        <OrderHistory/>
+const YourOrders = () => (
+  <div className="min-h-screen bg-bg-cream-light">
+    <div className="max-w-5xl mx-auto px-4">
+      <OrderHistory />
     </div>
-  )
-}
+  </div>
+);
 
 export default YourOrders;
-
-
- 

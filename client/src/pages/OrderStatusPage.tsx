@@ -3,6 +3,13 @@ import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import { orderAPI } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import { useUserStore } from "@/store/useUserStore";
+import Icon3D, { type Icon3DName } from "@/components/ui/Icon3D";
+
+const StatusIcon = ({ name, className = "" }: { name: Icon3DName; className?: string }) => (
+  <div className="w-36 h-36 mx-auto rounded-full bg-gradient-to-b from-brand-gold/50 to-bg-cream flex items-center justify-center">
+    <Icon3D name={name} className={`w-24 h-24 drop-shadow-xl ${className}`} />
+  </div>
+);
 
 export default function OrderStatusPage() {
   const [searchParams] = useSearchParams();
@@ -108,11 +115,11 @@ export default function OrderStatusPage() {
 
   return (
     <div className="min-h-screen bg-bg-cream-light py-20 flex items-center justify-center px-4">
-      <div className="max-w-md w-full bg-white rounded-3xl shadow-xl p-8 text-center border border-gray-100">
+      <div className="max-w-md w-full soft-card p-8 text-center">
         {status === "loading" && (
           <div className="space-y-6">
-            <div className="w-20 h-20 border-4 border-brand-gold-subtle border-t-transparent rounded-full animate-spin mx-auto"></div>
-            <h2 className="text-2xl font-bold text-text-primary">
+            <StatusIcon name="hourglass" className="animate-pulse" />
+            <h2 className="text-3xl text-text-primary">
               Verifying Payment...
             </h2>
             <p className="text-gray-500">
@@ -129,22 +136,8 @@ export default function OrderStatusPage() {
 
         {status === "success" && (
           <div className="space-y-6 animate-fade-in">
-            <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto">
-              <svg
-                className="w-10 h-10 text-green-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={3}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-            </div>
-            <h2 className="text-3xl font-black text-text-primary">
+            <StatusIcon name="party" />
+            <h2 className="text-3xl text-text-primary">
               Payment Successful!
             </h2>
             <p className="text-gray-600 leading-relaxed">
@@ -192,22 +185,8 @@ export default function OrderStatusPage() {
 
         {status === "pending" && (
           <div className="space-y-6 animate-fade-in">
-            <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto">
-              <svg
-                className="w-10 h-10 text-amber-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={3}
-                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-            </div>
-            <h2 className="text-3xl font-black text-text-primary">
+            <StatusIcon name="hourglass" />
+            <h2 className="text-3xl text-text-primary">
               Payment Pending
             </h2>
             <p className="text-gray-600 leading-relaxed text-sm">
@@ -234,22 +213,8 @@ export default function OrderStatusPage() {
 
         {status === "failed" && (
           <div className="space-y-6 animate-fade-in">
-            <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto">
-              <svg
-                className="w-10 h-10 text-red-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={3}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </div>
-            <h2 className="text-3xl font-black text-text-primary">
+            <StatusIcon name="warning" />
+            <h2 className="text-3xl text-text-primary">
               Payment Failed
             </h2>
             <div className="bg-red-50 p-4 rounded-xl border border-red-100">

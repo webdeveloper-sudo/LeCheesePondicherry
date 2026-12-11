@@ -32,6 +32,7 @@ import ProductCard from "@/components/ProductCard";
 
 import { orderAPI } from "@/lib/api";
 import { trackPurchase } from "@/lib/gtm";
+import Icon3D from "@/components/ui/Icon3D";
 
 export default function ThankYouPage() {
   const [searchParams] = useSearchParams();
@@ -142,13 +143,11 @@ export default function ThankYouPage() {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="bg-white rounded-3xl shadow-xl border border-amber-100/70 overflow-hidden text-center p-8 sm:p-12"
+            className="soft-card text-center p-8 sm:p-12"
           >
-            <div className="h-2 -mt-8 sm:-mt-12 -mx-8 sm:-mx-12 mb-8 bg-gradient-to-r from-brand-green via-brand-gold to-brand-gold-subtle" />
-
             {/* Simple Clean Thank You Icon */}
-            <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto mb-6 shadow-sm">
-              <CheckCircle2 className="w-10 h-10 sm:w-11 sm:h-11 text-emerald-600" />
+            <div className="w-36 h-36 rounded-full bg-gradient-to-b from-brand-gold/50 to-bg-cream flex items-center justify-center mx-auto mb-6">
+              <Icon3D name="envelope" className="w-24 h-24 drop-shadow-xl" />
             </div>
 
             <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-brand-gold/15 text-brand-green font-bold text-xs sm:text-sm mb-3">
@@ -167,7 +166,7 @@ export default function ThankYouPage() {
             </p>
 
             {/* Direct Contact Support Box */}
-            <div className="bg-bg-cream-light/60 p-5 rounded-2xl border border-amber-100/70 mb-8 text-sm text-text-secondary">
+            <div className="bg-bg-cream-light/60 p-5 rounded-2xl border border-bg-cream mb-8 text-sm text-text-secondary">
               <p className="font-semibold text-text-primary mb-1">Have an urgent question or need immediate assistance?</p>
               <p>
                 Reach our concierge at{" "}
@@ -289,10 +288,9 @@ export default function ThankYouPage() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="bg-white rounded-3xl shadow-xl border border-amber-100/60 overflow-hidden mb-10"
+          className="soft-card overflow-hidden mb-10"
         >
           {/* Top Gold Accent Bar */}
-          <div className="h-2 bg-gradient-to-r from-brand-green via-brand-gold to-brand-gold-subtle" />
 
           <div className="p-6 sm:p-10 md:p-12 text-center">
             {/* Animated Celebration Icon */}
@@ -305,17 +303,11 @@ export default function ThankYouPage() {
                 damping: 20,
                 delay: 0.1,
               }}
-              className="relative inline-block mb-6"
+              className="relative w-fit mx-auto mb-5"
             >
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-amber-100 to-emerald-50 flex items-center justify-center shadow-inner border border-amber-200">
-                <CheckCircle2 className="w-14 h-14 sm:w-16 sm:h-16 text-emerald-600" strokeWidth={2} />
+              <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-gradient-to-b from-brand-gold/50 to-bg-cream flex items-center justify-center">
+                <Icon3D name="party" className="w-20 h-20 sm:w-28 sm:h-28 drop-shadow-xl" />
               </div>
-              <span className="absolute -top-1 -right-1 flex h-6 w-6">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-gold opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-6 w-6 bg-brand-gold items-center justify-center text-xs text-brand-green font-bold">
-                  ✨
-                </span>
-              </span>
             </motion.div>
 
             {/* Sub-badge */}
@@ -352,7 +344,7 @@ export default function ThankYouPage() {
                     title="Copy Order ID"
                   >
                     {copied ? (
-                      <Check className="w-4 h-4 text-emerald-600" />
+                      <Check className="w-4 h-4 text-brand-green" />
                     ) : (
                       <Copy className="w-4 h-4" />
                     )}
@@ -378,8 +370,8 @@ export default function ThankYouPage() {
                 <span className="text-[11px] font-black uppercase tracking-wider text-text-secondary block">
                   Delivery Method
                 </span>
-                <span className="font-semibold text-sm sm:text-base text-emerald-700 mt-0.5 block flex items-center gap-1.5">
-                  <Truck className="w-3.5 h-3.5 text-emerald-600" />
+                <span className="font-semibold text-sm sm:text-base text-brand-green mt-0.5 block flex items-center gap-1.5">
+                  <Truck className="w-3.5 h-3.5 text-brand-green" />
                   Insulated Express (24-48 hrs)
                 </span>
               </div>
@@ -395,7 +387,7 @@ export default function ThankYouPage() {
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 relative">
                 {/* Step 1 */}
                 <div className="flex sm:flex-col items-center sm:items-start gap-4 sm:gap-2">
-                  <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-md shadow-emerald-600/20">
+                  <div className="w-10 h-10 rounded-full bg-brand-green text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-md shadow-brand-green/20">
                     <Check className="w-5 h-5" />
                   </div>
                   <div>
@@ -505,7 +497,7 @@ export default function ThankYouPage() {
                         <p className="text-xs text-text-secondary mt-0.5">
                           Variant: <span className="font-semibold text-text-primary">{item.weight || "Standard"}</span> • Qty: <span className="font-semibold text-text-primary">{item.quantity}</span>
                         </p>
-                        <p className="text-xs text-emerald-700 font-semibold mt-1 flex items-center gap-1">
+                        <p className="text-xs text-brand-green font-semibold mt-1 flex items-center gap-1">
                           <ShieldCheck className="w-3.5 h-3.5" /> Handcrafted artisan batch
                         </p>
                       </div>
@@ -531,7 +523,7 @@ export default function ThankYouPage() {
                   </span>
                 </div>
                 {discount > 0 && (
-                  <div className="flex justify-between text-sm text-emerald-600 font-bold">
+                  <div className="flex justify-between text-sm text-brand-green font-bold">
                     <span>Discount Applied</span>
                     <span>-₹{discount.toLocaleString("en-IN")}</span>
                   </div>
@@ -579,7 +571,7 @@ export default function ThankYouPage() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
-                <div className="bg-white p-4 rounded-2xl border border-amber-100/80 shadow-2xs">
+                <div className="bg-white p-4 rounded-2xl border border-bg-cream shadow-2xs">
                   <div className="flex items-center gap-2 font-bold text-xs text-text-primary mb-1">
                     <Thermometer className="w-4 h-4 text-brand-gold" />
                     <span>Serving Temp</span>
@@ -589,7 +581,7 @@ export default function ThankYouPage() {
                   </p>
                 </div>
 
-                <div className="bg-white p-4 rounded-2xl border border-amber-100/80 shadow-2xs">
+                <div className="bg-white p-4 rounded-2xl border border-bg-cream shadow-2xs">
                   <div className="flex items-center gap-2 font-bold text-xs text-text-primary mb-1">
                     <ShieldCheck className="w-4 h-4 text-brand-gold" />
                     <span>Storage</span>
@@ -599,7 +591,7 @@ export default function ThankYouPage() {
                   </p>
                 </div>
 
-                <div className="bg-white p-4 rounded-2xl border border-amber-100/80 shadow-2xs">
+                <div className="bg-white p-4 rounded-2xl border border-bg-cream shadow-2xs">
                   <div className="flex items-center gap-2 font-bold text-xs text-text-primary mb-1">
                     <Sparkles className="w-4 h-4 text-brand-gold" />
                     <span>Pairings</span>
@@ -675,16 +667,16 @@ export default function ThankYouPage() {
                 className="text-lg font-bold text-text-primary mb-3 flex items-center gap-2"
                 style={{ fontFamily: "var(--font-heading)" }}
               >
-                <CreditCard className="w-5 h-5 text-emerald-600" />
+                <CreditCard className="w-5 h-5 text-brand-green" />
                 Payment Confirmation
               </h3>
-              <div className="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-4 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <div className="bg-bg-cream-light border border-bg-cream rounded-2xl p-4 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-brand-gold/25 text-brand-green flex items-center justify-center shrink-0">
                   <Check className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-emerald-900">Payment Completed</p>
-                  <p className="text-[11px] text-emerald-700">Processed securely via Cashfree Payments</p>
+                  <p className="text-xs font-bold text-brand-green">Payment Completed</p>
+                  <p className="text-[11px] text-brand-green">Processed securely via Cashfree Payments</p>
                 </div>
               </div>
             </div>
@@ -707,7 +699,7 @@ export default function ThankYouPage() {
                   href="https://wa.me/919443212345?text=Hello%20Le%20Pondicherry%20Cheese,%20I%20have%20an%20inquiry%20regarding%20my%20order"
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-2.5 px-4 rounded-xl bg-bg-cream-light hover:bg-bg-cream text-brand-green text-xs font-bold flex items-center justify-center gap-2 transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   Chat on WhatsApp

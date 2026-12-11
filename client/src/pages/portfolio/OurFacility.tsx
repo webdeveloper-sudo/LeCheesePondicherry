@@ -400,7 +400,7 @@ const OurFacility: React.FC = () => {
       {/* ── CTA ──────────────────────────────────────────────────────────────── */}
       <section className="py-20 bg-yellow-gradient text-green text-center">
         <MotionContainer className="container mx-auto px-4 max-w-2xl" stagger>
-          <MotionText className="text-brand-gold uppercase tracking-widest text-sm font-semibold mb-4">
+          <MotionText className="text-brand-green uppercase tracking-widest text-sm font-semibold mb-4">
             Visit Us
           </MotionText>
           <MotionHeading
@@ -410,7 +410,7 @@ const OurFacility: React.FC = () => {
           >
             Experience the Le Pondy Difference
           </MotionHeading>
-          <MotionText className="text-brand-green-400 mb-10 leading-relaxed">
+          <MotionText className="text-text-secondary mb-10 leading-relaxed">
             Visit our tasting room in Pondicherry or order online to taste the
             passion and craftsmanship in every wheel we make.
           </MotionText>
@@ -429,7 +429,7 @@ const OurFacility: React.FC = () => {
             </Link>
             <Link
               to="/contact"
-              className="group inline-flex items-center justify-center gap-2 border border-white/40 text-white hover:border-brand-gold hover:text-brand-gold font-semibold text-sm px-8 py-3.5 rounded-full transition-all duration-300 backdrop-blur-sm hover:-translate-y-0.5"
+              className="group inline-flex items-center justify-center gap-2 border border-brand-green/40 text-brand-green hover:bg-brand-green hover:text-white font-semibold text-sm px-8 py-3.5 rounded-full transition-all duration-300 backdrop-blur-sm hover:-translate-y-0.5"
             >
               Get in Touch
               <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">

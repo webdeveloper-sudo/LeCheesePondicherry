@@ -142,7 +142,7 @@ export default function Footer() {
                 <li>
                   <Link
                     to="/cheese-cooking-challenge"
-                    className="text-[#FAB519] font-bold hover:text-white transition-colors flex items-center gap-1.5"
+                    className="text-[#FAB519] font-bold hover:text-white transition-colors inline-flex items-center gap-1.5"
                   >
                     <span>Cooking Challenge</span>
                     <span className="px-1.5 py-0.2 bg-[#FAB519] text-[#051F44] text-[10px] font-extrabold rounded">WIN 🛵</span>

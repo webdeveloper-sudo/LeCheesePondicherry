@@ -7,6 +7,7 @@ import { useCart } from "@/context/CartContext";
 import { useUserStore } from "@/store/useUserStore";
 import { useToastStore } from "@/store/useToastStore";
 import { BookOpenText, Check, CookingPot, Heart, ShoppingCart, UtensilsCrossed, X, Zap } from "lucide-react";
+import { defaultPackWeight } from "@/lib/productWeight";
 import ProductCard from "./ProductCard";
 import ProductImageGallery from "./ProductImageGallery";
 import ProductReviewsSection from "./reviews/ProductReviewsSection";
@@ -33,11 +34,7 @@ export default function ProductDetailClient({
     product.id?.toLowerCase().includes("bocconcini") ||
     product.name?.toLowerCase().includes("bocconcini");
 
-  const defaultWeight = isBurrata
-    ? "150g"
-    : isBocconcini
-    ? "100g"
-    : product.weight || "200g";
+  const defaultWeight = defaultPackWeight(product);
 
   const [quantity, setQuantity] = useState(1);
   const [selectedWeight, setSelectedWeight] = useState(defaultWeight);
@@ -259,7 +256,7 @@ export default function ProductDetailClient({
               <div className="space-y-6 mb-8 border-t border-gray-100">
                 {product.pairings && (
                   <div>
-                    <p className="text-sm font-medium text-gray-900  mb-2 flex gap-2">
+                    <p className="text-sm font-medium text-gray-900  mt-6 mb-2 flex gap-2">
                       <CookingPot size={18} /> <span>Best Pairings</span>
                     </p>
                     <p className="text-text-secondary ms-7 leading-relaxed text-sm">
@@ -308,10 +305,10 @@ export default function ProductDetailClient({
                     <button
                       key={option.label}
                       onClick={() => setSelectedWeight(option.label)}
-                      className={`px-4 py-2 rounded-md border-2 text-sm font-bold transition-all ${
+                      className={`px-5 py-2 border-2 text-sm font-semibold transition-all ${
                         selectedWeight === option.label
                           ? "border-brand-green bg-brand-green text-white"
-                          : "border-brand-green bg-white text-brand-green hover:bg-green-50"
+                          : "border-brand-green bg-white text-brand-green hover:bg-bg-cream-light"
                       }`}
                     >
                       {option.label}
@@ -328,7 +325,7 @@ export default function ProductDetailClient({
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="w-10 h-10 rounded-md border border-gray-300 flex items-center justify-center hover:border-brand-gold-subtle text-xl"
+                    className="w-10 h-10 border border-gray-300 bg-white flex items-center justify-center hover:border-brand-gold hover:bg-bg-cream-light text-xl transition-colors"
                   >
                     −
                   </button>
@@ -337,7 +334,7 @@ export default function ProductDetailClient({
                   </span>
                   <button
                     onClick={() => setQuantity(quantity + 1)}
-                    className="w-10 h-10 rounded-md border border-gray-300 flex items-center justify-center hover:border-brand-gold-subtle text-xl"
+                    className="w-10 h-10 border border-gray-300 bg-white flex items-center justify-center hover:border-brand-gold hover:bg-bg-cream-light text-xl transition-colors"
                   >
                     +
                   </button>
@@ -350,8 +347,8 @@ export default function ProductDetailClient({
                   onClick={handleAddToCart}
                   className={`flex-1 btn ${
                     addedToCart
-                      ? "bg-green-600 hover:bg-green-700 text-white border-green-600"
-                      : "border-2 border-brand-green bg-white text-brand-green hover:bg-brand-green hover:text-white"
+                      ? "!border-2 !border-brand-green bg-brand-green text-white"
+                      : "!border-2 !border-brand-green bg-white text-brand-green hover:bg-brand-green hover:text-white"
                   } text-base md:text-lg py-3.5 px-6 font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-2 shadow-sm`}
                 >
                   {addedToCart ? (
@@ -478,7 +475,7 @@ export default function ProductDetailClient({
       </section> */}
 
       {/* Related Products */}
-      <section className="py-12 bg-gray-200">
+      <section className="py-14 bg-bg-cream-light">
         <div className="container mx-auto px-4">
           <h2
             className="text-2xl md:text-3xl mb-8"
@@ -486,7 +483,7 @@ export default function ProductDetailClient({
           >
             You May Also Like
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {relatedProducts.map((product) => (
               <ProductCard
                 key={product.id}
@@ -518,7 +515,7 @@ export default function ProductDetailClient({
                 <div 
                   key={i} 
                   onClick={() => setSelectedDish(dish)}
-                  className="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl transition-all group cursor-pointer"
+                  className="soft-card soft-card-hover overflow-hidden group cursor-pointer"
                 >
                   <div className="aspect-[16/10] overflow-hidden relative">
                     <img 

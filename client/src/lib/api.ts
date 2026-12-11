@@ -16,6 +16,22 @@ const getAuthHeaders = (): HeadersInit => {
   return { "Content-Type": "application/json" };
 };
 
+// A 401 from these means wrong credentials, not a rejected login session
+const SIGN_IN_ENDPOINT = /^\/api\/(auth\/(login|set-password|google)|admin\/login)/;
+
+/**
+ * Signs the customer out when the server rejects their stored token (expired, or issued by
+ * another server), so the site stops treating them as logged in. Returns true if it did.
+ */
+const endRejectedSession = async (sentAuth?: string): Promise<boolean> => {
+  const { useUserStore } = await import("@/store/useUserStore");
+  const { token, role, clearUser } = useUserStore.getState();
+  // Admin pages handle their own sessions; a different token means the user has logged in again
+  if (!token || role === "admin" || sentAuth !== `Bearer ${token}`) return false;
+  clearUser();
+  return true;
+};
+
 // Generic API request function
 async function apiRequest<T>(
   endpoint: string,
@@ -28,15 +44,28 @@ async function apiRequest<T>(
   isNetworkError?: boolean;
 }> {
   try {
+    const authHeaders = getAuthHeaders() as Record<string, string>;
     const response = await fetch(`${API_BASE_URL}${endpoint}`, {
       ...options,
       headers: {
-        ...getAuthHeaders(),
+        ...authHeaders,
         ...options.headers,
       },
     });
 
     const data = await response.json();
+
+    if (
+      response.status === 401 &&
+      !SIGN_IN_ENDPOINT.test(endpoint) &&
+      (await endRejectedSession(authHeaders.Authorization))
+    ) {
+      return {
+        success: false,
+        message: "Your session has expired. Please login again.",
+        error: "Session expired",
+      };
+    }
 
     if (!response.ok) {
       return {

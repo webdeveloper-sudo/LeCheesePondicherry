@@ -27,7 +27,7 @@ export const BlogsGrid = () => {
   if (loading) {
     return (
       <div className="flex justify-center items-center py-20">
-        <Loader className="animate-spin text-yellow-500" size={40} />
+        <Loader className="animate-spin text-brand-gold" size={40} />
       </div>
     );
   }
@@ -44,14 +44,14 @@ export const BlogsGrid = () => {
     <section>
       <div className="container mx-auto p-4">
         <MotionContainer
-          className="grid grid-cols-1 md:grid-cols-3 gap-10"
+          className="grid grid-cols-1 md:grid-cols-3 gap-6"
           stagger
         >
           {blogs.map((story: any) => (
             <motion.div key={story._id} variants={fadeUp}>
               <Link
                 to={`/stories/${story.slug}`}
-                className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-300 group hover:shadow-xl transition-all duration-500 h-full flex flex-col"
+                className="soft-card overflow-hidden group h-full flex flex-col"
               >
                 <div className="aspect-[16/10] relative overflow-hidden bg-gray-200">
                   <img
@@ -62,17 +62,17 @@ export const BlogsGrid = () => {
                     loading="lazy"
                   />
                   <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full shadow-sm">
-                    <p className="text-[10px] font-bold text-[#2C5530] uppercase tracking-widest">
+                    <p className="text-[10px] font-bold text-brand-green uppercase tracking-widest">
                       {story.category}
                     </p>
                   </div>
                 </div>
-                <div className="p-8 flex-1 flex flex-col">
+                <div className="p-6 flex-1 flex flex-col">
                   <p className="text-[#C9A961] text-[10px] font-bold uppercase tracking-[0.2em] mb-3">
                     {story.date}
                   </p>
                   <h3
-                    className="text-xl font-bold mb-4 group-hover:text-[#2C5530] transition-colors leading-tight"
+                    className="text-xl font-bold mb-4 group-hover:text-brand-green transition-colors leading-tight"
                     style={{ fontFamily: "var(--font-heading)" }}
                   >
                     {story.title}
@@ -81,7 +81,7 @@ export const BlogsGrid = () => {
                     {story.excerpt}
                   </p>
                   <div className="mt-auto flex items-center justify-between pt-4 border-t border-gray-50">
-                    <span className="text-xs font-bold text-[#2C5530] flex items-center gap-1 group-hover:gap-2 transition-all">
+                    <span className="text-xs font-bold text-brand-green flex items-center gap-1 group-hover:gap-2 transition-all">
                       Read Story <span className="text-lg">→</span>
                     </span>
                     <span className="text-[10px] text-gray-400 font-medium">

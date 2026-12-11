@@ -137,7 +137,7 @@ export default function ProductPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-pattern">
-        <Loader className="animate-spin text-[#2C5530]" size={48} />
+        <Loader className="animate-spin text-brand-green" size={48} />
       </div>
     );
   }

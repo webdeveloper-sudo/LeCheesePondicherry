@@ -5,8 +5,12 @@ import { Link } from "react-router-dom";
 import { useUserStore } from "@/store/useUserStore";
 import { wishlistAPI } from "@/lib/api";
 import { products as staticProducts, Product } from "@/data/products";
-import { Heart, ShoppingCart, Trash2, ArrowRight } from "lucide-react";
+import { ShoppingCart, Trash2 } from "lucide-react";
+import EmptyState from "@/components/ui/EmptyState";
+import Icon3D from "@/components/ui/Icon3D";
+import PageHeading from "@/components/ui/PageHeading";
 import { useCart } from "@/context/CartContext";
+import { canDeliver } from "@/lib/deliveryRules";
 import { FETCH_MODE, API_BASE_URL } from "@/config";
 import axios from "axios";
 import { MotionContainer } from "@/components/ui/MotionPrimitives";
@@ -22,7 +26,7 @@ interface WishlistItem {
 export default function WishlistPage() {
   const { isAuthenticated, wishlistIds, toggleWishlist, fetchWishlist } =
     useUserStore();
-  const { addToCart } = useCart();
+  const { addToCart, deliveryAddress } = useCart();
   const [wishlistProducts, setWishlistProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [movingToCart, setMovingToCart] = useState<string | null>(null);
@@ -122,44 +126,26 @@ export default function WishlistPage() {
 
   return (
     <div className="min-h-screen bg-bg-cream-light">
-      {/* Header */}
-      <div className="bg-white py-10">
-        <div className="container mx-auto px-4 py-8">
-          <h1
-            className="text-3xl font-bold text-brand-green"
-            style={{ fontFamily: "var(--font-heading)" }}
-          >
-            My Wishlist
-          </h1>
-          <p className="text-gray-600 mt-2">
-            {wishlistProducts.length} items saved
-          </p>
-        </div>
-      </div>
+      <div className="container mx-auto px-4 py-10 md:py-14">
+        {wishlistProducts.length > 0 && (
+          <PageHeading
+            icon="heart"
+            title="My Wishlist"
+            subtitle={`${wishlistProducts.length} ${wishlistProducts.length === 1 ? "cheese" : "cheeses"} saved`}
+          />
+        )}
 
-      <div className="container mx-auto px-4 py-8">
         {wishlistProducts.length === 0 ? (
-          // Empty State
-          <div className="text-center py-16">
-            <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Heart size={48} className="text-gray-400" />
-            </div>
-            <h2 className="text-2xl font-semibold text-gray-800 mb-2">
-              Your wishlist is empty
-            </h2>
-            <p className="text-gray-600 mb-8 max-w-md mx-auto">
-              Start exploring our artisan cheeses and save your favorites!
-            </p>
-            <Link
-              to="/buy-cheese-online"
-              className="group inline-flex items-center gap-2 bg-brand-gold hover:bg-brand-gold-subtle text-[#1A1A1A] font-semibold text-sm px-8 py-3.5 rounded-full transition-all duration-300 shadow-xl hover:-translate-y-0.5"
-            >
+          <EmptyState
+            as="h1"
+            icon="heart"
+            title="Your wishlist is empty"
+            text="Tap the heart on any cheese you like to save it here."
+          >
+            <Link to="/buy-cheese-online" className="btn btn-primary">
               Explore Shop
-              <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
             </Link>
-          </div>
+          </EmptyState>
         ) : (
           // Wishlist Grid
           <MotionContainer
@@ -170,7 +156,7 @@ export default function WishlistPage() {
               <motion.div
                 key={product.id}
                 variants={fadeUp}
-                className="bg-white rounded-lg overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+                className="product-card flex flex-col"
               >
                 {/* Product Image */}
                 <Link
@@ -185,7 +171,7 @@ export default function WishlistPage() {
                 </Link>
 
                 {/* Product Info */}
-                <div className="p-4">
+                <div className="p-4 flex flex-col flex-1">
                   <Link to={productPath(product.id)}>
                     <h3
                       className="text-lg font-medium text-text-primary mb-1 hover:text-brand-gold-subtle transition-colors"
@@ -198,6 +184,13 @@ export default function WishlistPage() {
                   <p className="text-sm text-gray-600 line-clamp-2 mb-3">
                     {product.shortDescription}
                   </p>
+
+                  {deliveryAddress && !canDeliver(product.id, deliveryAddress) && (
+                    <p className="mb-3 flex items-center gap-1.5 text-xs font-medium text-text-secondary">
+                      <Icon3D name="truck" className="w-5 h-5" />
+                      Not delivered to {deliveryAddress.city || "your area"} yet
+                    </p>
+                  )}
 
                   {/* Price */}
                   <div className="flex items-center gap-2 mb-4">
@@ -212,7 +205,7 @@ export default function WishlistPage() {
                   </div>
 
                   {/* Actions */}
-                  <div className="flex gap-2">
+                  <div className="mt-auto flex gap-2">
                     <button
                       onClick={() => handleMoveToCart(product.id)}
                       disabled={movingToCart === product.id}
@@ -229,8 +222,9 @@ export default function WishlistPage() {
                     </button>
                     <button
                       onClick={() => handleRemoveFromWishlist(product.id)}
-                      className="p-2.5 rounded-lg border border-gray-200 text-gray-500 hover:border-red-300 hover:text-red-500 hover:bg-red-50 transition-colors"
+                      className="p-2.5 border border-bg-cream text-gray-500 hover:border-red-300 hover:text-red-500 hover:bg-red-50 transition-colors"
                       title="Remove from wishlist"
+                      aria-label={`Remove ${productDisplayName(product.id, product.name)} from wishlist`}
                     >
                       <Trash2 size={18} />
                     </button>

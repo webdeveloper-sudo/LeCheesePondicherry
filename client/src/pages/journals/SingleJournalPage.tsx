@@ -41,7 +41,7 @@ export default function StoryDetail() {
         <div className="container mx-auto px-4 max-w-3xl">
           <Link
             to="/stories"
-            className="text-[#2C5530] font-bold mb-8 inline-block hover:underline"
+            className="text-brand-green font-bold mb-8 inline-block hover:underline"
           >
             ← Back to Journal
           </Link>

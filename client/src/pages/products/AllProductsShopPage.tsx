@@ -7,7 +7,7 @@ export default function ShopPage() {
     return (
         <>
             <Seo {...SHOP_SEO} />
-            <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-[#2C5530] font-semibold">Loading Cheeses...</div>}>
+            <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-brand-green font-semibold">Loading Cheeses...</div>}>
                 <ShopClient />
             </Suspense>
         </>

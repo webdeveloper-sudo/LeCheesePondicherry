@@ -66,7 +66,7 @@ export default function SingleBlogDetails() {
   if (!blog) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#FAF7F2]">
-        <h1 className="text-4xl font-bold text-[#2C5530] mb-4">
+        <h1 className="text-4xl font-bold text-brand-green mb-4">
           Story Not Found
         </h1>
         <Link
@@ -92,7 +92,7 @@ export default function SingleBlogDetails() {
 
       <div className="relative z-10 min-h-screen">
         {/* Header / Hero Area - Clean background, sits above pattern */}
-        <section className="relative py-24 bg-[#2C5530] overflow-hidden">
+        <section className="relative py-24 bg-brand-green overflow-hidden">
           <div className="container mx-auto px-4 relative z-10 text-center">
             <div className="inline-block px-4 py-1.5 bg-[#FAB519] text-[#1D161A] text-[10px] font-bold uppercase tracking-widest rounded-full mb-6">
               {blog.category}
@@ -197,7 +197,7 @@ export default function SingleBlogDetails() {
                         a: ({ href, children }) => (
                           <a
                             href={href}
-                            className="text-[#2C5530] underline hover:text-[#C9A961] transition-colors"
+                            className="text-brand-green underline hover:text-[#C9A961] transition-colors"
                           >
                             {children}
                           </a>
@@ -254,7 +254,7 @@ export default function SingleBlogDetails() {
                           <Link
                             key={tag}
                             to="/stories"
-                            className="px-3 py-1.5 bg-gray-50 text-gray-500 text-[12px] border border-gray-300 rounded hover:bg-[#2C5530] hover:text-white transition-all"
+                            className="px-3 py-1.5 bg-gray-50 text-gray-500 text-[12px] border border-gray-300 rounded hover:bg-brand-green hover:text-white transition-all"
                           >
                             {tag}
                           </Link>
@@ -327,26 +327,26 @@ export default function SingleBlogDetails() {
                       <input
                         type="text"
                         placeholder="Name*"
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-lg focus:border-[#2C5530] outline-none"
+                        className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-lg focus:border-brand-green outline-none"
                         required
                       />
                       <input
                         type="email"
                         placeholder="Email*"
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-lg focus:border-[#2C5530] outline-none"
+                        className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-lg focus:border-brand-green outline-none"
                         required
                       />
                     </div>
                     <input
                       type="url"
                       placeholder="Website"
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-lg focus:border-[#2C5530] outline-none"
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-lg focus:border-brand-green outline-none"
                     />
                     <div className="flex items-start gap-3">
                       <input
                         type="checkbox"
                         id="save-info"
-                        className="mt-1 w-4 h-4 rounded border-gray-200 text-[#2C5530] focus:ring-[#2C5530]"
+                        className="mt-1 w-4 h-4 rounded border-gray-200 text-brand-green focus:ring-brand-green"
                       />
                       <label
                         htmlFor="save-info"
@@ -359,7 +359,7 @@ export default function SingleBlogDetails() {
                     <textarea
                       rows={6}
                       placeholder="Your Comment..."
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-lg focus:border-[#2C5530] outline-none resize-none"
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-lg focus:border-brand-green outline-none resize-none"
                       required
                     ></textarea>
                     <button className="bg-[#FAB519] text-[#1D161A] px-10 py-4 rounded-lg font-bold uppercase text-xs tracking-widest hover:bg-[#FAB519] transition-all shadow-md active:scale-95">
@@ -395,13 +395,13 @@ export default function SingleBlogDetails() {
             <div className="flex items-center justify-center gap-4">
               <Link
                 to="/buy-cheese-online"
-                className="px-8 py-3 bg-white text-[#2C5530] rounded-lg font-bold hover:bg-[#F5E6D3] transition-all"
+                className="px-8 py-3 bg-white text-brand-green rounded-lg font-bold hover:bg-[#F5E6D3] transition-all"
               >
                 Shop Now
               </Link>
               <Link
                 to="/wholesale"
-                className="px-8 py-3 border-2 border-white text-white rounded-lg font-bold hover:bg-white hover:text-[#2C5530] transition-all"
+                className="px-8 py-3 border-2 border-white text-white rounded-lg font-bold hover:bg-white hover:text-brand-green transition-all"
               >
                 Wholesale Inquiry
               </Link>

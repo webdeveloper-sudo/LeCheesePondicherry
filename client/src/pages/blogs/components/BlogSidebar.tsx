@@ -30,9 +30,9 @@ export default function BlogSidebar({ blogs = [] }: BlogSidebarProps) {
         <input
           type="text"
           placeholder="Search..."
-          className="w-full pl-4 pr-12 py-3 bg-white border border-gray-100 rounded-lg shadow-sm outline-none focus:border-[#2C5530] transition-all"
+          className="w-full pl-4 pr-12 py-3 bg-white border border-gray-100 rounded-lg shadow-sm outline-none focus:border-brand-green transition-all"
         />
-        <button className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#2C5530]">
+        <button className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-green">
           <Search size={18} />
         </button>
       </div>
@@ -47,13 +47,13 @@ export default function BlogSidebar({ blogs = [] }: BlogSidebarProps) {
             <li key={category}>
               <Link
                 to="/stories"
-                className="flex items-center justify-between group text-gray-600 hover:text-[#2C5530] transition-all"
+                className="flex items-center justify-between group text-gray-600 hover:text-brand-green transition-all"
               >
                 <span className="flex items-center gap-2">
                   <ChevronRight size={14} className="text-[#C9A961]" />
                   {category}
                 </span>
-                <span className="w-6 h-6 flex items-center justify-center bg-[#F5E6D3] text-[#2C5530] text-[10px] font-bold rounded-md group-hover:bg-[#2C5530] group-hover:text-white transition-all">
+                <span className="w-6 h-6 flex items-center justify-center bg-[#F5E6D3] text-brand-green text-[10px] font-bold rounded-md group-hover:bg-brand-green group-hover:text-white transition-all">
                   {blogs.filter((b) => b.category === category).length}
                 </span>
               </Link>
@@ -72,7 +72,7 @@ export default function BlogSidebar({ blogs = [] }: BlogSidebarProps) {
             <li key={archive}>
               <Link
                 to="/stories"
-                className="flex items-center gap-2 text-gray-600 hover:text-[#2C5530] transition-all"
+                className="flex items-center gap-2 text-gray-600 hover:text-brand-green transition-all"
               >
                 <ChevronRight size={14} className="text-[#C9A961]" />
                 {archive}
@@ -104,7 +104,7 @@ export default function BlogSidebar({ blogs = [] }: BlogSidebarProps) {
                 />
               </div>
               <div className="flex-1">
-                <h4 className="font-bold text-sm text-[#1A1A1A] line-clamp-2 group-hover:text-[#2C5530] transition-all mb-1">
+                <h4 className="font-bold text-sm text-[#1A1A1A] line-clamp-2 group-hover:text-brand-green transition-all mb-1">
                   {post.title}
                 </h4>
                 <p className="text-[11px] text-[#C9A961] flex items-center gap-1 font-bold uppercase tracking-wider">
@@ -149,7 +149,7 @@ export default function BlogSidebar({ blogs = [] }: BlogSidebarProps) {
             <Link
               key={tag}
               to="/stories"
-              className="px-4 py-1.5 bg-white border border-gray-100 text-gray-500 hover:bg-[#2C5530] hover:text-white hover:border-[#2C5530] text-xs font-bold rounded-md transition-all shadow-sm"
+              className="px-4 py-1.5 bg-white border border-gray-100 text-gray-500 hover:bg-brand-green hover:text-white hover:border-brand-green text-xs font-bold rounded-md transition-all shadow-sm"
             >
               {tag}
             </Link>

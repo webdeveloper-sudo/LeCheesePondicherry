@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
 import { useUserStore } from "@/store/useUserStore";
 import { orderAPI, userAPI } from "@/lib/api";
@@ -24,7 +24,9 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useToastStore } from "@/store/useToastStore";
+import EmptyCart from "@/components/EmptyCart";
 import { calculateShipping } from "@/lib/shippingUtils";
+import { restrictedItemsMessage } from "@/lib/deliveryRules";
 import axios from "axios";
 import { API_BASE_URL } from "@/config";
 import { trackBeginCheckout } from "@/lib/gtm";
@@ -38,8 +40,17 @@ declare global {
 }
 
 export default function CheckoutPage() {
-  const { items, getProduct, subtotal, totalWeight, clearCart, isServerDown } = useCart();
-  const selectedItems = items.filter((item) => item.selected !== false);
+  const {
+    items,
+    getProduct,
+    subtotal,
+    totalWeight,
+    clearCart,
+    isServerDown,
+    selectedItems,
+    deliveryAddress,
+    isItemRestricted,
+  } = useCart();
   const {
     isAuthenticated,
     name: userName,
@@ -48,8 +59,11 @@ export default function CheckoutPage() {
     token,
     addresses,
     syncProfile,
+    setDeliveryAddressId,
   } = useUserStore();
+  const loggedIn = isAuthenticated();
   const navigate = useNavigate();
+  const { state: routeState } = useLocation();
   const [searchParams] = useSearchParams();
 
   const [step, setStep] = useState<"shipping" | "payment" | "confirmation">(
@@ -244,8 +258,7 @@ export default function CheckoutPage() {
       addresses.length > 0 &&
       !selectedAddressId
     ) {
-      const defaultAddr =
-        addresses.find((a: any) => a.isDefault) || addresses[0];
+      const defaultAddr = deliveryAddress || addresses[0];
       setSelectedAddressId(defaultAddr._id);
       setShipping({
         name: userName || "",
@@ -261,10 +274,10 @@ export default function CheckoutPage() {
     }
   }, [addresses, isAuthenticated, userName, userMobile, selectedAddressId]);
 
-  // Redirect to login if not authenticated
+  // Redirect to login if not authenticated, also when the session ends on this page
   useEffect(() => {
-    if (!isAuthenticated()) {
-      navigate("/user/login?redirect=checkout");
+    if (!loggedIn) {
+      navigate("/user/login?redirect=checkout", { replace: true });
       addToast("Please login to continue", "error")
     } else {
       // Pre-fill user data name
@@ -276,10 +289,29 @@ export default function CheckoutPage() {
 
       fetchAddressesAndSetDefault();
     }
-  }, [isAuthenticated, userName, userMobile, navigate]);
+  }, [loggedIn, userName, userMobile, navigate]);
+
+  // Items that can't go to the chosen address are explained on the cart page. The cart passes
+  // the ones already shown there, so only newly restricted items send the customer back.
+  const reviewedRestricted: string[] = routeState?.reviewedRestricted || [];
+  const needsCartReview =
+    !searchParams.get("order_id") &&
+    items.some(
+      (item) =>
+        item.selected !== false &&
+        isItemRestricted(item) &&
+        !reviewedRestricted.includes(item.productId),
+    );
+
+  useEffect(() => {
+    if (!needsCartReview) return;
+    addToast(restrictedItemsMessage(deliveryAddress), "warning");
+    navigate("/cart", { replace: true });
+  }, [needsCartReview]);
 
   const handleAddressSelect = (addr: any) => {
     setSelectedAddressId(addr._id);
+    setDeliveryAddressId(addr._id);
     setShipping({
       name: userName || "",
       phone: addr.mobile || userMobile || "",
@@ -290,6 +322,14 @@ export default function CheckoutPage() {
     });
     setIsAddingNew(false);
     setEditingAddressId(null);
+  };
+
+  // Drop unsaved form values, so the order ships to the selected address
+  const handleCancelAddressForm = () => {
+    setIsAddingNew(false);
+    setEditingAddressId(null);
+    const selectedAddr = addresses?.find((a: any) => a._id === selectedAddressId);
+    if (selectedAddr) handleAddressSelect(selectedAddr);
   };
 
   const handleEditAddress = (addr: any) => {
@@ -373,13 +413,13 @@ export default function CheckoutPage() {
         setEditingAddressId(null);
 
         // Auto-select newly saved address
-        if (res.addresses && res.addresses.length > 0) {
-          const savedAddr = editingAddressId
-            ? res.addresses.find((a: any) => a._id === editingAddressId)
-            : res.addresses[res.addresses.length - 1];
-          if (savedAddr && savedAddr._id) {
-            setSelectedAddressId(savedAddr._id);
-          }
+        const savedAddresses = res.data?.addresses || [];
+        const savedAddr = editingAddressId
+          ? savedAddresses.find((a: any) => a._id === editingAddressId)
+          : savedAddresses[savedAddresses.length - 1];
+        if (savedAddr?._id) {
+          setSelectedAddressId(savedAddr._id);
+          setDeliveryAddressId(savedAddr._id);
         }
 
         addToast(
@@ -504,21 +544,14 @@ export default function CheckoutPage() {
     }
   };
 
+  if (!loggedIn) return null; // Redirecting to login
+
   if (
     selectedItems.length === 0 &&
     step !== "confirmation" &&
     !searchParams.get("order_id")
   ) {
-    return (
-      <div className="min-h-screen py-20 flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-3xl font-bold mb-4">Your cart is empty</h1>
-          <Link to="/buy-cheese-online" className="btn btn-primary">
-            Continue Shopping
-          </Link>
-        </div>
-      </div>
-    );
+    return <EmptyCart />;
   }
 
   return (
@@ -743,10 +776,7 @@ export default function CheckoutPage() {
                         </p>
                       </div>
                       <button
-                        onClick={() => {
-                          setIsAddingNew(false);
-                          setEditingAddressId(null);
-                        }}
+                        onClick={handleCancelAddressForm}
                         className="p-2 hover:bg-red-50 text-gray-400 hover:text-red-500 rounded-full transition-all"
                       >
                         <X className="w-5 h-5" />
@@ -771,7 +801,7 @@ export default function CheckoutPage() {
                               onClick={() => setAddressLabel(type.id)}
                               className={`flex items-center gap-2 px-6 py-3 rounded-xl border-2 font-bold transition-all ${
                                 addressLabel === type.id
-                                  ? "border-[#2C5530] bg-brand-green text-white shadow-lg shadow-brand-green/10"
+                                  ? "border-brand-green bg-brand-green text-white shadow-lg shadow-brand-green/10"
                                   : "border-gray-100 bg-bg-cream-light text-gray-500 hover:border-gray-200"
                               }`}
                             >
@@ -948,10 +978,7 @@ export default function CheckoutPage() {
 
                         <button
                           type="button"
-                          onClick={() => {
-                            setIsAddingNew(false);
-                            setEditingAddressId(null);
-                          }}
+                          onClick={handleCancelAddressForm}
                           className="w-full py-2 text-sm font-bold text-gray-400 hover:text-gray-600 transition-colors"
                         >
                           Cancel and Go Back
@@ -1018,7 +1045,7 @@ export default function CheckoutPage() {
                     className={`w-full py-4 rounded-xl text-lg font-bold transition-all flex items-center justify-center gap-3 ${
                       isProcessing || isServerDown
                         ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-                        : "bg-brand-green text-white hover:bg-[#1a3a20] shadow-lg shadow-brand-green/10"
+                        : "bg-brand-green text-white hover:bg-brand-green-dark shadow-lg shadow-brand-green/10"
                     }`}
                   >
                     {isProcessing
@@ -1151,7 +1178,7 @@ export default function CheckoutPage() {
                         <button
                           onMouseEnter={() => setShowTooltip(!showTooltip)}
                           onMouseLeave={() => setShowTooltip(!showTooltip)}
-                          className="w-4 h-4 rounded-full border border-gray-300 flex items-center justify-center text-[10px] text-gray-500 hover:border-[#2C5530] hover:text-brand-green transition-colors"
+                          className="w-4 h-4 rounded-full border border-gray-300 flex items-center justify-center text-[10px] text-gray-500 hover:border-brand-green hover:text-brand-green transition-colors"
                           title="Click for info"
                         >
                           i
@@ -1179,7 +1206,7 @@ export default function CheckoutPage() {
                         <button
                           onMouseEnter={() => setShowTooltipTax(!showTooltipTax)}
                           onMouseLeave={() => setShowTooltipTax(!showTooltipTax)}
-                          className="w-4 h-4 rounded-full border border-gray-300 flex items-center justify-center text-[10px] text-gray-500 hover:border-[#2C5530] hover:text-brand-green transition-colors"
+                          className="w-4 h-4 rounded-full border border-gray-300 flex items-center justify-center text-[10px] text-gray-500 hover:border-brand-green hover:text-brand-green transition-colors"
                           title="Click for info"
                         >
                           i
