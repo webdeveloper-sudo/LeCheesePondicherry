@@ -104,8 +104,9 @@ export default function FreshCheesePopup() {
                 : `Fresh cheese can't reach ${noticePlace} yet`}
             </h2>
             <p id="fresh-notice-text" className="mt-2 text-sm leading-relaxed text-text-secondary">
-              Fresh cheeses need a short, chilled trip, so they stay close to home. Our aged cheeses
-              travel well and ship to your PIN code.
+              Fresh cheese is highly perishable and must reach you within{" "}
+              <strong className="text-text-primary">2–3 days</strong>, so we deliver it only to selected
+              PIN codes for now. Our aged cheeses are better suited to longer-distance delivery.
             </p>
 
             <a

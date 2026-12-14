@@ -71,7 +71,7 @@ vi.mock("@/lib/api", () => ({
   },
 }));
 
-const heading = /^Sorry, we can't deliver/;
+const heading = /is outside our fresh cheese delivery range$/;
 
 const renderAt = (path: string) =>
   render(

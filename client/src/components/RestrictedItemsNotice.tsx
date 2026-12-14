@@ -4,7 +4,9 @@ import { useUserStore } from "@/store/useUserStore";
 import { useToastStore } from "@/store/useToastStore";
 import { categories } from "@/data/products";
 import { canDeliver } from "@/lib/deliveryRules";
+import { Link } from "react-router-dom";
 import QuickAddCard from "./QuickAddCard";
+import { AGED_CHEESE_PATH } from "./FreshCheesePopup";
 
 /** Explains why cart items can't be delivered, and offers the wishlist and alternatives. */
 export default function RestrictedItemsNotice({ items }: { items: CartItem[] }) {
@@ -18,7 +20,7 @@ export default function RestrictedItemsNotice({ items }: { items: CartItem[] }) 
     const dbId = getProduct(id)?._id;
     return ids.includes(id) || (!!dbId && ids.includes(dbId));
   };
-  const city = deliveryAddress?.city?.trim() || "your location";
+  const city = deliveryAddress?.city?.trim() || "Your location";
 
   const moveToWishlist = async () => {
     setSaving(true);
@@ -65,10 +67,12 @@ export default function RestrictedItemsNotice({ items }: { items: CartItem[] }) 
             className="text-lg md:text-xl font-semibold text-text-primary"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            Sorry, we can't deliver {productIds.length === 1 ? "this" : "these"} to {city} yet
+            {city} is outside our fresh cheese delivery range
           </h2>
           <p className="mt-1 text-sm text-text-secondary">
-            Fresh cheese loses its quality on a 2–3 day journey.
+            Fresh cheese is highly perishable and must reach you within{" "}
+            <strong className="text-text-primary">2–3 days</strong> to stay fresh, so we deliver it
+            only to selected PIN codes for now.
           </p>
         </div>
       </div>
@@ -90,10 +94,19 @@ export default function RestrictedItemsNotice({ items }: { items: CartItem[] }) 
 
       {groups.length > 0 && (
         <div className="mt-5 space-y-4">
-          <h3 className="flex items-center gap-2 font-semibold text-text-primary">
-            <img src="/emoji-3d/cheese.webp" alt="" width={32} height={32} className="w-8 h-8" />
-            These can reach you
-          </h3>
+          <div className="flex items-center gap-2">
+            <img src="/emoji-3d/cheese.webp" alt="" width={32} height={32} className="w-8 h-8 shrink-0" />
+            <div>
+              <h3 className="font-semibold text-text-primary">These can reach you</h3>
+              <p className="text-sm text-text-secondary">
+                Our{" "}
+                <Link to={AGED_CHEESE_PATH} className="font-semibold text-brand-green hover:underline">
+                  aged cheese collection
+                </Link>{" "}
+                is better suited to longer-distance delivery.
+              </p>
+            </div>
+          </div>
           {groups.map((group) => (
             <div key={group.id}>
               <h4 className="text-sm font-semibold text-text-secondary mb-2">{group.name}</h4>
