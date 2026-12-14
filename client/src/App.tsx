@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollToTop from "@/components/ScrollToTop";
 import ChatBot from "@/components/ChatBot";
+import FreshCheesePopup from "@/components/FreshCheesePopup";
 import DecorativeWrapper from "@/components/DecorativeWrapper";
 import LoaderComponent from "@/components/Loader";
 import ToastContainer from "@/components/ToastContainer";
@@ -170,6 +171,7 @@ export default function App() {
       {!isAdminPath && (
         <>
           <ChatBot />
+          <FreshCheesePopup />
           <Footer />
         </>
       )}

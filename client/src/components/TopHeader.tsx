@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { LOCATION_EVENT } from "@/lib/customerLocation";
 import { Mail, Phone, MapPin, Navigation, Loader2, RotateCw, AlertCircle, X } from "lucide-react";
 
 interface UserLocation {
@@ -121,6 +122,7 @@ export default function TopHeader() {
           if (realLoc) {
             setLocation(realLoc);
             localStorage.setItem("lepondy_real_location", JSON.stringify(realLoc));
+            window.dispatchEvent(new Event(LOCATION_EVENT));
           }
         } catch (err) {
           console.error("Error fetching real location:", err);

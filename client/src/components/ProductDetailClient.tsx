@@ -8,6 +8,10 @@ import { useUserStore } from "@/store/useUserStore";
 import { useToastStore } from "@/store/useToastStore";
 import { BookOpenText, Check, CookingPot, Heart, ShoppingCart, UtensilsCrossed, X, Zap } from "lucide-react";
 import { defaultPackWeight } from "@/lib/productWeight";
+import { canDeliver, locationLabel } from "@/lib/deliveryRules";
+import { useCustomerLocation } from "@/lib/customerLocation";
+import { useFreshNoticeStore } from "@/store/useFreshNoticeStore";
+import { AGED_CHEESE_PATH } from "./FreshCheesePopup";
 import ProductCard from "./ProductCard";
 import ProductImageGallery from "./ProductImageGallery";
 import ProductReviewsSection from "./reviews/ProductReviewsSection";
@@ -99,7 +103,21 @@ export default function ProductDetailClient({
     ? Math.round(product.originalPrice * selectedMultiplier)
     : undefined;
 
-  const handleAddToCart = () => {
+  // Fresh cheeses only reach some PIN codes; ask before adding one that can't reach this one
+  const customerLocation = useCustomerLocation();
+  const showFreshNotice = useFreshNoticeStore((s) => s.show);
+  const outOfReach = !!customerLocation && !canDeliver(product.id, customerLocation);
+  const checkReach = (proceed: () => void) => {
+    if (!outOfReach) return proceed();
+    showFreshNotice({
+      location: customerLocation,
+      productName: product.name,
+      // A GPS guess may not be where the order is going
+      onContinue: customerLocation.source === "gps" ? proceed : undefined,
+    });
+  };
+
+  const handleAddToCart = () => checkReach(() => {
     addToCart(product.id, quantity, selectedWeight, selectedPrice);
     addToast(`${quantity}x ${product.name} added to cart!`, "success", {
       label: "View Cart",
@@ -107,13 +125,13 @@ export default function ProductDetailClient({
     });
     setAddedToCart(true);
     setTimeout(() => setAddedToCart(false), 2000);
-  };
+  });
 
-  const handleBuyNow = () => {
+  const handleBuyNow = () => checkReach(() => {
     addToCart(product.id, quantity, selectedWeight, selectedPrice);
     addToast(`${quantity}x ${product.name} added to cart!`, "success");
     navigate("/cart");
-  };
+  });
 
   const handleWishlistToggle = async () => {
     if (isTogglingWishlist) return;
@@ -371,6 +389,18 @@ export default function ProductDetailClient({
                   Buy Now
                 </button>
               </div>
+
+              {outOfReach && (
+                <p className="-mt-4 mb-8 flex items-center gap-2 rounded-2xl bg-bg-cream-light px-4 py-3 text-sm text-text-secondary">
+                  <img src="/emoji-3d/truck.webp" alt="" className="h-7 w-7 shrink-0" />
+                  <span>
+                    Not delivered to {locationLabel(customerLocation)} yet.{" "}
+                    <Link to={AGED_CHEESE_PATH} className="font-semibold text-brand-green hover:underline">
+                      See aged cheeses
+                    </Link>
+                  </span>
+                </p>
+              )}
 
               {/* Trust Badges */}
               {/* <div className="flex flex-wrap gap-4 text-sm text-text-secondary">
