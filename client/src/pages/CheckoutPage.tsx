@@ -33,6 +33,15 @@ import { trackBeginCheckout } from "@/lib/gtm";
 import { productDisplayName } from "@/seo/seoConfig";
 
 
+// Delivery numbers are 10-digit Indian mobiles; older ones may carry +91 or a leading 0
+const toTenDigits = (value?: string | null) => {
+  let digits = String(value || "").replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+  if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+  return digits;
+};
+const isTenDigitMobile = (value?: string | null) => /^\d{10}$/.test(toTenDigits(value));
+
 declare global {
   interface Window {
     Cashfree: any;
@@ -50,6 +59,7 @@ export default function CheckoutPage() {
     selectedItems,
     deliveryAddress,
     isItemRestricted,
+    cartLoading,
   } = useCart();
   const {
     isAuthenticated,
@@ -96,6 +106,15 @@ export default function CheckoutPage() {
   });
   const [gpsCoords, setGpsCoords] = useState<string>("Not detected");
 
+  // Numbers already used on this profile, offered when adding or editing an address
+  const savedNumbers = Array.from(
+    new Set(
+      [userMobile, ...(addresses || []).map((a: any) => a.mobile)]
+        .map(toTenDigits)
+        .filter((n) => /^\d{10}$/.test(n)),
+    ),
+  );
+
   // Coupon & Settings State
   const [settings, setSettings] = useState<any>(null);
   const [couponCode, setCouponCode] = useState("");
@@ -106,27 +125,27 @@ export default function CheckoutPage() {
   const [validatingCoupon, setValidatingCoupon] = useState(false);
   const hasTrackedCheckout = useRef(false);
 
-  // Track begin_checkout event on CheckoutPage
+  // Track begin_checkout once, after the customer's cart has fully loaded (a partly
+  // loaded cart would report the wrong items and value)
   useEffect(() => {
-    if (selectedItems.length > 0 && !hasTrackedCheckout.current) {
-      hasTrackedCheckout.current = true;
-      trackBeginCheckout(
-        selectedItems.map((item) => {
-          const prod = getProduct(item.productId);
-          return {
-            item_id: item.productId,
-            item_name: prod?.name || item.productId,
-            price: Number(item.price || (prod ? prod.price : 0)),
-            quantity: Number(item.quantity || 1),
-            item_variant: item.weight,
-            item_category: prod?.category || "Artisanal Cheese",
-          };
-        }),
-        subtotal,
-        appliedCoupon || undefined
-      );
-    }
-  }, [selectedItems.length, subtotal, appliedCoupon]);
+    if (cartLoading || selectedItems.length === 0 || hasTrackedCheckout.current) return;
+    hasTrackedCheckout.current = true;
+    trackBeginCheckout(
+      selectedItems.map((item) => {
+        const prod = getProduct(item.productId);
+        return {
+          item_id: item.productId,
+          item_name: prod?.name || item.productId,
+          price: Number(item.price || (prod ? prod.price : 0)),
+          quantity: Number(item.quantity || 1),
+          item_variant: item.weight || undefined,
+          item_category: prod?.category || undefined,
+        };
+      }),
+      subtotal,
+      appliedCoupon || undefined
+    );
+  }, [cartLoading, selectedItems.length, subtotal, appliedCoupon]);
 
   useEffect(() => {
     const fetchSettings = async () => {
@@ -262,7 +281,7 @@ export default function CheckoutPage() {
       setSelectedAddressId(defaultAddr._id);
       setShipping({
         name: userName || "",
-        phone: defaultAddr.mobile || userMobile || "",
+        phone: toTenDigits(defaultAddr.mobile || userMobile),
         address: defaultAddr.addressLine1 || "",
         city: defaultAddr.city || "",
         state: defaultAddr.state || "",
@@ -284,7 +303,7 @@ export default function CheckoutPage() {
       setShipping((prev) => ({
         ...prev,
         name: userName || "",
-        phone: userMobile || prev.phone,
+        phone: toTenDigits(userMobile) || prev.phone,
       }));
 
       fetchAddressesAndSetDefault();
@@ -314,7 +333,7 @@ export default function CheckoutPage() {
     setDeliveryAddressId(addr._id);
     setShipping({
       name: userName || "",
-      phone: addr.mobile || userMobile || "",
+      phone: toTenDigits(addr.mobile || userMobile),
       address: addr.addressLine1 || "",
       city: addr.city || "",
       state: addr.state || "",
@@ -340,7 +359,7 @@ export default function CheckoutPage() {
     );
     setShipping({
       name: userName || "",
-      phone: addr.mobile || "",
+      phone: toTenDigits(addr.mobile),
       address: addr.addressLine1 || "",
       city: addr.city || "",
       state: addr.state || "",
@@ -437,8 +456,19 @@ export default function CheckoutPage() {
     }
   };
 
+  // Orders can't go ahead without a mobile number for the delivery address
+  const ensureDeliveryPhone = () => {
+    if (isTenDigitMobile(shipping.phone)) return true;
+    addToast("Please add a mobile number for this delivery address.", "error");
+    const selectedAddr = addresses?.find((a: any) => a._id === selectedAddressId);
+    if (selectedAddr) handleEditAddress(selectedAddr);
+    setStep("shipping");
+    return false;
+  };
+
   const handleShippingSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!ensureDeliveryPhone()) return;
     setStep("payment");
   };
 
@@ -482,6 +512,7 @@ export default function CheckoutPage() {
 
   const handleOnlinePayment = async () => {
     if (isProcessing) return;
+    if (!ensureDeliveryPhone()) return;
     setIsProcessing(true);
 
     try {
@@ -511,7 +542,7 @@ export default function CheckoutPage() {
           city: shipping.city || selectedAddr?.city || "",
           state: shipping.state || selectedAddr?.state || "",
           pincode: shipping.pincode || selectedAddr?.pincode || "",
-          mobile: shipping.phone || selectedAddr?.mobile || userMobile || "",
+          mobile: toTenDigits(shipping.phone || selectedAddr?.mobile),
           country: selectedAddr?.country || "India",
         },
       };
@@ -685,10 +716,17 @@ export default function CheckoutPage() {
                               <p className="text-[11px] font-bold text-gray-400 uppercase tracking-tight">
                                 {addr.city}, {addr.state} - {addr.pincode}
                               </p>
-                              <p className="text-sm font-black text-brand-green mt-3 flex items-center gap-2">
-                                <Phone className="w-3 h-3" />
-                                {addr.mobile || userMobile}
-                              </p>
+                              {isTenDigitMobile(addr.mobile) ? (
+                                <p className="text-sm font-black text-brand-green mt-3 flex items-center gap-2">
+                                  <Phone className="w-3 h-3" />
+                                  +91 {toTenDigits(addr.mobile)}
+                                </p>
+                              ) : (
+                                <p className="text-xs font-bold text-red-500 mt-3 flex items-center gap-2">
+                                  <Phone className="w-3 h-3" />
+                                  Mobile number missing. Edit to add one.
+                                </p>
+                              )}
                             </div>
                           </div>
                         ))
@@ -714,7 +752,7 @@ export default function CheckoutPage() {
                             setEditingAddressId(null);
                             setShipping({
                               name: userName || "",
-                              phone: userMobile || "",
+                              phone: toTenDigits(userMobile),
                               address: "",
                               city: "",
                               state: "",
@@ -743,6 +781,7 @@ export default function CheckoutPage() {
                               addToast("Please select a delivery address.", "error");
                               return;
                             }
+                            if (!ensureDeliveryPhone()) return;
                             setStep("payment");
                           }}
                           className={`w-full py-4 text-lg flex items-center justify-center gap-2 group rounded-xl font-bold transition-all ${
@@ -865,6 +904,30 @@ export default function CheckoutPage() {
                               placeholder="9876543210"
                             />
                           </div>
+                          {savedNumbers.length > 0 && (
+                            <div className="mt-2">
+                              <p className="text-[10px] font-bold text-gray-400 mb-1.5">
+                                Saved numbers. Or type a new one, e.g. when ordering for someone else.
+                              </p>
+                              <div className="flex flex-wrap gap-2">
+                                {savedNumbers.map((num) => (
+                                  <button
+                                    key={num}
+                                    type="button"
+                                    onClick={() => setShipping({ ...shipping, phone: num })}
+                                    className={`px-3 py-1 rounded-full text-xs font-bold border transition-all ${
+                                      shipping.phone === num
+                                        ? "bg-brand-green text-white border-brand-green"
+                                        : "bg-white text-gray-600 border-gray-200 hover:border-brand-gold"
+                                    }`}
+                                  >
+                                    +91 {num}
+                                    {num === toTenDigits(userMobile) ? " (you)" : ""}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          )}
                         </div>
 
                         <div>

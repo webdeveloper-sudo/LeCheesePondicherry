@@ -3,6 +3,7 @@ import FlashSaleBanner from "@/components/FlashSaleBanner";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollToTop from "@/components/ScrollToTop";
+import RouteTracker from "@/components/RouteTracker";
 import ChatBot from "@/components/ChatBot";
 import FreshCheesePopup from "@/components/FreshCheesePopup";
 import DecorativeWrapper from "@/components/DecorativeWrapper";
@@ -168,6 +169,7 @@ export default function App() {
           {/* Gifts landing and other legacy routes can be mapped here if needed */}
         </Routes>
       </main>
+      <RouteTracker />
       {!isAdminPath && (
         <>
           <ChatBot />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
 import { useUserStore } from "@/store/useUserStore";
@@ -31,6 +31,7 @@ export default function CartPage() {
     selectedItems,
     deliveryAddress,
     isItemRestricted,
+    cartLoading,
   } = useCart();
   const { isAuthenticated, addresses, syncProfile, setDeliveryAddressId } = useUserStore();
   const { addToast } = useToastStore();
@@ -78,25 +79,27 @@ export default function CartPage() {
     }
   }, [subtotal]);
 
-  // Track view_cart event on CartPage view
+  // Track view_cart once per visit, after the customer's cart has fully loaded
+  // (removing an item afterwards is remove_from_cart, not another cart view)
+  const hasTrackedViewCart = useRef(false);
   useEffect(() => {
-    if (items.length > 0) {
-      trackViewCart(
-        items.map((item) => {
-          const prod = getProduct(item.productId);
-          return {
-            item_id: item.productId,
-            item_name: prod?.name || item.productId,
-            price: Number(item.price || (prod ? prod.price : 0)),
-            quantity: Number(item.quantity || 1),
-            item_variant: item.weight,
-            item_category: prod?.category || "Artisanal Cheese",
-          };
-        }),
-        subtotal
-      );
-    }
-  }, [items.length]);
+    if (cartLoading || items.length === 0 || hasTrackedViewCart.current) return;
+    hasTrackedViewCart.current = true;
+    trackViewCart(
+      items.map((item) => {
+        const prod = getProduct(item.productId);
+        return {
+          item_id: item.productId,
+          item_name: prod?.name || item.productId,
+          price: Number(item.price || (prod ? prod.price : 0)),
+          quantity: Number(item.quantity || 1),
+          item_variant: item.weight || undefined,
+          item_category: prod?.category || undefined,
+        };
+      }),
+      subtotal
+    );
+  }, [cartLoading, items.length]);
 
   const executeApplyCoupon = async (codeToApply: string, showToast = true) => {
     const trimmed = codeToApply.trim().toUpperCase();

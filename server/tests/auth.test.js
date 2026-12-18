@@ -44,7 +44,7 @@ describe('Auth API Integration Tests', () => {
     // 4. Set Password (Creates the user)
     const setPassRes = await request(app)
       .post('/api/auth/set-password')
-      .send({ email, password, tempToken });
+      .send({ email, password, tempToken, mobile: '9876543210' });
     
     expect(setPassRes.statusCode).toEqual(201);
     expect(setPassRes.body.success).toBe(true);
@@ -54,5 +54,6 @@ describe('Auth API Integration Tests', () => {
     const user = await User.findOne({ email });
     expect(user).toBeDefined();
     expect(user.isEmailVerified).toBe(true);
+    expect(user.mobile).toBe('9876543210');
   });
 });

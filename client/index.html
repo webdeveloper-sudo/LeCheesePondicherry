@@ -52,6 +52,9 @@
       s.parentNode.insertBefore(t, s)
     }(window, document, 'script',
       'https://connect.facebook.net/en_US/fbevents.js');
+    // The app sends PageView itself on each route change (src/components/RouteTracker.tsx);
+    // turn off the pixel's own history tracking so a page is never counted twice.
+    fbq.disablePushState = true;
     fbq('init', '1331119815418577');
     fbq('track', 'PageView');
   </script>

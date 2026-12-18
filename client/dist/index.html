@@ -43,6 +43,9 @@
       s.parentNode.insertBefore(t, s)
     }(window, document, 'script',
       'https://connect.facebook.net/en_US/fbevents.js');
+    // The app sends PageView itself on each route change (src/components/RouteTracker.tsx);
+    // turn off the pixel's own history tracking so a page is never counted twice.
+    fbq.disablePushState = true;
     fbq('init', '1331119815418577');
     fbq('track', 'PageView');
   </script>
@@ -51,8 +54,8 @@
   <!-- Google Merchant Tag Start -->
   <meta name="google-site-verification" content="Gikmdva-I30MpBnyQarw96S-HTJXEk6yMipmuQtwwt8" />
   <!-- Google Merchant Tag End -->
-  <script type="module" crossorigin src="/assets/index-CPYDKBJr.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-BnNoNiqM.css">
+  <script type="module" crossorigin src="/assets/index-BAl9fkK5.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CxciyIGN.css">
   <title>Premium Artisanal Cheese in India | Le Pondicherry Cheese</title>
   <meta name="description" content="Premium artisan cheese made with quality ingredients and rich flavours. One of the best cheese brands in India, bringing delicious taste to every meal." />
   <meta name="keywords" content="Best cheese brand in India, Best cheese company in India, Premium cheese brand, Artisanal cheese, Mozzarella cheese, Halloumi cheese" />

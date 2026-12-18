@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -38,14 +38,14 @@ export default function ThankYouPage() {
   const [searchParams] = useSearchParams();
   const location = useLocation();
   const { name: userName, email: userEmail, mobile: userMobile, isAuthenticated } = useUserStore();
-  const { allProducts } = useCart();
+  const { allProducts, getProduct } = useCart();
 
   const [copied, setCopied] = useState(false);
   const [orderDetails, setOrderDetails] = useState<any>(null);
+  const [orderLookupDone, setOrderLookupDone] = useState(false);
 
   // Extract query params or state
   const queryOrderId = searchParams.get("order_id");
-  const queryType = searchParams.get("type") || "order"; // 'order' | 'enquiry' | 'subscription'
 
   // Only show order details if user came via order redirection with an order_id or location.state.order
   const isOrderConfirmation = Boolean(
@@ -63,49 +63,133 @@ export default function ThankYouPage() {
     // Only fetch / load order details if this is actually an order confirmation
     if (!isOrderConfirmation) return;
 
-    // 1. Try to get order from location state if passed from checkout
-    if (location.state && location.state.order) {
+    // An order only counts if it is the one in the URL, so an older saved order is never shown or tracked
+    const isThisOrder = (o: any) =>
+      Boolean(o) &&
+      (!queryOrderId ||
+        [o.orderId, o.cfOrderId, o._id].some((id) => id && String(id) === queryOrderId));
+
+    // 1. Order passed from the payment status page
+    if (location.state && isThisOrder(location.state.order)) {
       setOrderDetails(location.state.order);
+      setOrderLookupDone(true);
       return;
     }
 
-    // 2. Try to get order from localStorage
-    const savedOrder = localStorage.getItem("lepondy_pending_order") || localStorage.getItem("lepondy_last_order");
-    if (savedOrder) {
-      try {
-        const parsed = JSON.parse(savedOrder);
+    // 2. Completed order saved by the payment status page (e.g. after a reload)
+    try {
+      const savedOrder = localStorage.getItem("lepondy_last_order");
+      const parsed = savedOrder ? JSON.parse(savedOrder) : null;
+      if (isThisOrder(parsed)) {
         setOrderDetails(parsed);
-      } catch (e) {
-        console.error("Error parsing saved order", e);
+        setOrderLookupDone(true);
+        return;
       }
+    } catch (e) {
+      console.error("Error parsing saved order", e);
     }
 
-    // 3. If queryOrderId is present and user is logged in, try to fetch order details from API
+    // 3. Look the order up in the customer's account
     if (queryOrderId && isAuthenticated()) {
+      let active = true;
       orderAPI.getMyOrders().then((res) => {
+        if (!active) return;
         if (res.success && Array.isArray(res.data)) {
-          const found = res.data.find(
-            (o: any) =>
-              o.orderId === queryOrderId ||
-              o.cfOrderId === queryOrderId ||
-              o._id === queryOrderId
-          );
-          if (found) {
-            setOrderDetails(found);
-          }
+          const found = res.data.find(isThisOrder);
+          if (found) setOrderDetails(found);
         }
       }).catch((err) => {
         console.error("Failed to fetch order details", err);
+      }).finally(() => {
+        if (active) setOrderLookupDone(true);
       });
+      return () => {
+        active = false;
+      };
     }
+
+    setOrderLookupDone(true);
   }, [location.state, queryOrderId, isOrderConfirmation, isAuthenticated]);
 
-  const displayOrderId =
-    queryOrderId ||
-    orderDetails?.orderId ||
-    orderDetails?._id ||
-    orderDetails?.cfOrderId ||
-    "LPC-" + Math.floor(100000 + Math.random() * 900000);
+  // The real order's items, with the field names the order is stored with (productName, productImage)
+  const orderItems: any[] = useMemo(
+    () =>
+      (Array.isArray(orderDetails?.items) ? orderDetails.items : []).map((item: any) => {
+        const product = item.productId ? getProduct(String(item.productId)) : undefined;
+        return {
+          productId: item.productId,
+          name: item.productName || item.name || product?.name || String(item.productId || ""),
+          image: item.productImage || item.image || product?.image,
+          category: product?.category,
+          weight: item.weight,
+          quantity: Number(item.quantity) || 1,
+          price: Number(item.price) || 0,
+        };
+      }),
+    // getProduct changes identity each render; the products list is what it reads
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [orderDetails, allProducts],
+  );
+
+  const subtotal = Number(
+    orderDetails?.orderAmount ??
+    orderDetails?.subtotal ??
+    orderItems.reduce((acc, item) => acc + item.price * item.quantity, 0),
+  );
+  const deliveryCharge = Number(orderDetails?.deliveryCharge ?? 0);
+  const taxAmount = Number(orderDetails?.taxAmount ?? 0);
+  const discount = Number(orderDetails?.discount ?? 0);
+  const finalAmount = Number(
+    orderDetails?.finalAmount ?? subtotal + deliveryCharge + taxAmount - discount,
+  );
+
+  // Real order ID only, never a made-up one
+  const conversionOrderId =
+    queryOrderId || orderDetails?.orderId || orderDetails?.cfOrderId || orderDetails?._id || "";
+
+  // purchase (GTM + Meta) and the Google Ads conversion: once, only for the real loaded order.
+  // trackPurchase refuses a transaction it has already sent, so reloads and remounts do not repeat it.
+  useEffect(() => {
+    if (!isOrderConfirmation || !orderDetails || !conversionOrderId || orderItems.length === 0) return;
+
+    const sent = trackPurchase({
+      transactionId: String(conversionOrderId),
+      value: finalAmount,
+      tax: taxAmount,
+      shipping: deliveryCharge,
+      coupon: orderDetails.couponName || orderDetails.couponCode || undefined,
+      items: orderItems.map((item) => ({
+        item_id: String(item.productId),
+        item_name: item.name,
+        price: item.price,
+        quantity: item.quantity,
+        item_variant: item.weight || undefined,
+        item_category: item.category || undefined,
+      })),
+    });
+    if (!sent) return;
+
+    // Google Ads: LPC Purchase conversion, in <head> only while this page is open.
+    // JSON.stringify because the order ID can come from the URL.
+    const script = document.createElement("script");
+    script.text = `
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18528297971/LX6hCNKB47EdEPPH_YJF',
+      'value': ${JSON.stringify(finalAmount)},
+      'currency': 'INR',
+      'transaction_id': ${JSON.stringify(String(conversionOrderId))}
+  });
+`;
+    document.head.appendChild(script);
+
+    return () => {
+      script.remove();
+    };
+    // orderItems and the amounts are derived from orderDetails
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOrderConfirmation, orderDetails, conversionOrderId, orderItems]);
+
+  const displayOrderId = String(conversionOrderId);
 
   const displayDate = orderDetails?.createdAt
     ? new Date(orderDetails.createdAt).toLocaleDateString("en-IN", {
@@ -204,80 +288,20 @@ export default function ThankYouPage() {
   }
 
   // 2. Order Placed Confirmation (When order_id is present)
-  // Actual order items
-  const orderItems: any[] = orderDetails?.items && orderDetails.items.length > 0
-    ? orderDetails.items
-    : [
-        {
-          productId: dynamicSource[0]?.id || "baby-swiss",
-          name: dynamicSource[0]?.name || "Artisanal Baby Swiss",
-          weight: dynamicSource[0]?.weight || "200g",
-          quantity: 1,
-          price: dynamicSource[0]?.price || 420,
-          image: dynamicSource[0]?.image || staticProducts[0]?.image,
-        },
-      ];
-
-  const subtotal = orderDetails?.subtotal || orderItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
-  const deliveryCharge = orderDetails?.deliveryCharge ?? 80;
-  const taxAmount = orderDetails?.taxAmount ?? 0;
-  const discount = orderDetails?.discount ?? 0;
-  const finalAmount = orderDetails?.finalAmount || (subtotal + deliveryCharge + taxAmount - discount);
-
-  const shippingInfo = orderDetails?.shippingAddress || {
-    name: userName || "Valued Connoisseur",
-    phone: userMobile || "+91 84388 92532",
-    address: "White Town",
-    city: "Pondicherry",
-    state: "Puducherry",
-    pincode: "605001",
+  // Delivery address as saved with the order (deliveryAddress in the DB, shippingAddress before saving)
+  const savedAddress = orderDetails?.deliveryAddress || orderDetails?.shippingAddress || {};
+  const shippingInfo = {
+    name: savedAddress.name || userName || "",
+    phone: savedAddress.mobile || savedAddress.phone || userMobile || "",
+    address:
+      [savedAddress.addressLine1, savedAddress.addressLine2, savedAddress.landmark]
+        .filter(Boolean)
+        .join(", ") || savedAddress.address || "",
+    city: savedAddress.city || "",
+    state: savedAddress.state || "",
+    pincode: savedAddress.pincode || "",
   };
-
-  // Real order ID only: displayOrderId falls back to a random value, which would defeat Google's de-duplication
-  const conversionOrderId =
-    queryOrderId || orderDetails?.orderId || orderDetails?._id || orderDetails?.cfOrderId;
-
-  // Google Ads: LPC Purchase conversion. In <head> only while this page is open.
-  useEffect(() => {
-    if (!isOrderConfirmation || !conversionOrderId) return;
-
-    const script = document.createElement("script");
-    // JSON.stringify because the order ID can come from the URL
-    script.text = `
-  gtag('event', 'conversion', {
-      'send_to': 'AW-18528297971/LX6hCNKB47EdEPPH_YJF',
-      'transaction_id': ${JSON.stringify(String(conversionOrderId))}
-      // 'new_customer': true /* calculate dynamically, populate with true/false */,
-  });
-`;
-    document.head.appendChild(script);
-
-    return () => {
-      script.remove();
-    };
-  }, [isOrderConfirmation, conversionOrderId]);
-
-  const hasTrackedPurchase = useRef(false);
-
-  useEffect(() => {
-    if (isOrderConfirmation && displayOrderId && !hasTrackedPurchase.current) {
-      hasTrackedPurchase.current = true;
-      trackPurchase({
-        transactionId: String(displayOrderId),
-        value: Number(finalAmount),
-        tax: Number(taxAmount),
-        shipping: Number(deliveryCharge),
-        coupon: orderDetails?.couponCode || undefined,
-        items: orderItems.map((item) => ({
-          item_id: String(item.productId || item.id || "cheese"),
-          item_name: String(item.name || "Artisanal Cheese"),
-          price: Number(item.price || 0),
-          quantity: Number(item.quantity || 1),
-          item_variant: item.weight || "200g",
-        })),
-      });
-    }
-  }, [isOrderConfirmation, displayOrderId, finalAmount, taxAmount, deliveryCharge, orderDetails, orderItems]);
+  const isLoadingOrder = !orderDetails && !orderLookupDone;
 
   return (
     <div className="min-h-screen bg-pattern py-12 sm:py-16">
@@ -336,7 +360,7 @@ export default function ThankYouPage() {
                 </span>
                 <div className="flex items-center gap-2 mt-0.5">
                   <span className="font-mono font-bold text-base sm:text-lg text-brand-green">
-                    #{displayOrderId}
+                    {displayOrderId ? `#${displayOrderId}` : "—"}
                   </span>
                   <button
                     onClick={handleCopyOrderId}
@@ -477,9 +501,16 @@ export default function ThankYouPage() {
               </h2>
 
               <div className="divide-y divide-gray-100">
+                {orderItems.length === 0 && (
+                  <p className="py-4 text-sm text-text-secondary">
+                    {isLoadingOrder
+                      ? "Loading your order details…"
+                      : "Your order details will appear in My Orders shortly."}
+                  </p>
+                )}
                 {orderItems.map((item, index) => {
                   const product = staticProducts.find((p) => p.id === item.productId || p.name === item.name);
-                  const displayImg = item.image || product?.image || staticProducts[0]?.image;
+                  const displayImg = item.image || product?.image;
 
                   return (
                     <div key={index} className="py-4 first:pt-0 last:pb-0 flex items-center gap-4">

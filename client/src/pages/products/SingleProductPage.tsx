@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { products as staticProducts, Product } from "@/data/products";
 import ProductDetailClient from "@/components/ProductDetailClient";
@@ -116,16 +116,20 @@ export default function ProductPage() {
     }
   }, [urlSlug]);
 
+  // view_item once per product opened (the product object can be replaced after a refetch)
+  const trackedViewItemId = useRef<string | null>(null);
   useEffect(() => {
-    if (product) {
-      trackViewItem({
-        item_id: String(product.id || product.slug || slug),
-        item_name: product.name,
-        price: Number(product.price),
-        item_category: product.category || "Artisanal Cheese",
-        item_variant: product.weight || "200g",
-      });
-    }
+    if (!product) return;
+    const itemId = String(product.id || product.slug || slug);
+    if (trackedViewItemId.current === itemId) return;
+    trackedViewItemId.current = itemId;
+    trackViewItem({
+      item_id: itemId,
+      item_name: product.name,
+      price: Number(product.price),
+      item_category: product.category || undefined,
+      item_variant: product.weight || undefined,
+    });
   }, [product?.id, product?.name]);
 
   // Send old/alias URLs to the product's current endpoint

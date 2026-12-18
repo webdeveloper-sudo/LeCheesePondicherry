@@ -304,6 +304,7 @@ export default function UserLogin() {
         tempToken,
         otpPurpose !== "reset-password" ? items : undefined,
         otpPurpose !== "reset-password" ? wishlistIds : undefined,
+        otpPurpose !== "reset-password" ? formData.mobile : undefined,
       );
 
       if (result.success && result.data) {
@@ -320,6 +321,7 @@ export default function UserLogin() {
           uid: user.id,
           email: user.email,
           name: user.name || "",
+          mobile: formData.mobile,
           role: user.role,
           token: token,
         });

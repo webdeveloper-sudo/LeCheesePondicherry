@@ -9,6 +9,7 @@ const {
 const Setting = require("../models/Setting");
 const Product = require("../models/Product");
 const { canDeliver } = require("../utils/deliveryRules");
+const { isValidMobile } = require("../utils/phone");
 
 /** Names of the ordered items that cannot be delivered to this address. */
 const findUndeliverableItems = async (items, address) => {
@@ -46,7 +47,7 @@ const createPaymentSession = async (req, res) => {
       });
     }
 
-    if (!shippingAddress || !shippingAddress.mobile) {
+    if (!shippingAddress || !isValidMobile(shippingAddress.mobile)) {
       return res.status(400).json({
         success: false,
         message: "Shipping address or phone is missing",

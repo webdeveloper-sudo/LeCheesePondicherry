@@ -120,7 +120,8 @@ export const authAPI = {
     password: string,
     tempToken: string,
     guestCart?: any[],
-    guestWishlist?: string[]
+    guestWishlist?: string[],
+    mobile?: string
   ) => {
     return apiRequest<{
       token: string;
@@ -132,7 +133,7 @@ export const authAPI = {
       };
     }>("/api/auth/set-password", {
       method: "POST",
-      body: JSON.stringify({ email, password, tempToken, guestCart, guestWishlist }),
+      body: JSON.stringify({ email, password, tempToken, guestCart, guestWishlist, mobile }),
     });
   },
 

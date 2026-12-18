@@ -5,7 +5,8 @@
 export function exportToCSV(
   filename: string,
   headers: string[],
-  rows: (string | number | boolean | null | undefined)[][]
+  rows: (string | number | boolean | null | undefined)[][],
+  { bom = true }: { bom?: boolean } = {}
 ) {
   const escapeCell = (cell: any): string => {
     if (cell === null || cell === undefined) return '""';
@@ -17,7 +18,7 @@ export function exportToCSV(
   const headerRow = headers.map(escapeCell).join(",");
   const dataRows = rows.map((row) => row.map(escapeCell).join(","));
 
-  const csvContent = "\uFEFF" + [headerRow, ...dataRows].join("\n");
+  const csvContent = (bom ? "\uFEFF" : "") + [headerRow, ...dataRows].join("\n");
   const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
 
   const url = URL.createObjectURL(blob);

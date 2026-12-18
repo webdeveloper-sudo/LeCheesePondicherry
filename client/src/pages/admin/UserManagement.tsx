@@ -3,6 +3,26 @@ import { useAdminStore } from "@/store/useAdminStore";
 import { Download, Users } from "lucide-react";
 import { exportToCSV } from "@/utils/exportCsv";
 
+// Country names as stored on addresses -> ISO codes used in the export
+const COUNTRY_CODES: Record<string, string> = { india: "in" };
+
+const countryCode = (country?: string) => {
+  const c = (country || "India").trim();
+  return COUNTRY_CODES[c.toLowerCase()] || c.toLowerCase();
+};
+
+// Phone with country code, e.g. +91 98765 43210 -> +919876543210
+const phoneWithCountry = (mobile?: string) => {
+  const digits = String(mobile || "").replace(/\D/g, "");
+  if (!digits) return "";
+  return digits.length === 10 ? `+91${digits}` : `+${digits}`;
+};
+
+const splitName = (name?: string) => {
+  const parts = (name || "").trim().split(/\s+/).filter(Boolean);
+  return { first: parts[0] || "", last: parts.slice(1).join(" ") };
+};
+
 const UserManagement: React.FC = () => {
   const { users, fetchUsers, isLoading } = useAdminStore();
 
@@ -13,30 +33,23 @@ const UserManagement: React.FC = () => {
   const handleExportCSV = () => {
     if (!users || users.length === 0) return;
 
-    const headers = [
-      "User ID",
-      "Name",
-      "Email",
-      "Mobile",
-      "Role",
-      "Orders Count",
-      "Joined Date",
-      "Status",
-    ];
+    // Format: Email, Phone, First name, Last name, Zip, Country
+    const headers = ["Email", "Phone", "First name", "Last name", "Zip", "Country"];
 
-    const rows = users.map((u) => [
-      u._id,
-      u.name || "N/A",
-      u.email || "N/A",
-      u.mobile || "N/A",
-      u.role || "user",
-      u.orders?.length || 0,
-      u.createdAt ? new Date(u.createdAt).toLocaleString("en-IN") : "N/A",
-      u.isActive ? "Active" : "Inactive",
-    ]);
+    const rows = users.map((u) => {
+      const { first, last } = splitName(u.name);
+      return [
+        u.email || "",
+        phoneWithCountry(u.mobile),
+        first,
+        last,
+        u.pincode || "",
+        countryCode(u.country),
+      ];
+    });
 
     const filename = `users_export_${new Date().toISOString().split("T")[0]}.csv`;
-    exportToCSV(filename, headers, rows);
+    exportToCSV(filename, headers, rows, { bom: false });
   };
 
   if (isLoading && users.length === 0)
@@ -53,7 +66,8 @@ const UserManagement: React.FC = () => {
             </span>
           </h2>
           <p className="text-xs text-gray-500 mt-1">
-            Manage registered accounts, order histories & export data.
+            Manage registered accounts, order histories & export data. Accounts
+            without a mobile number and no orders yet are not listed.
           </p>
         </div>
 
@@ -76,6 +90,9 @@ const UserManagement: React.FC = () => {
               </th>
               <th className="px-6 py-3.5 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
                 Email
+              </th>
+              <th className="px-6 py-3.5 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
+                Mobile
               </th>
               <th className="px-6 py-3.5 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
                 Role
@@ -103,14 +120,14 @@ const UserManagement: React.FC = () => {
                       <div className="text-sm font-bold text-gray-900">
                         {user.name || "N/A"}
                       </div>
-                      <div className="text-xs text-gray-500 font-medium">
-                        {user.mobile || "No phone"}
-                      </div>
                     </div>
                   </div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600 font-medium">
                   {user.email}
+                </td>
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-bold">
+                  {phoneWithCountry(user.mobile)}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-xs font-bold uppercase tracking-wider text-gray-500">
                   <span className="px-2.5 py-1 bg-gray-100 rounded-md border border-gray-200">
@@ -118,7 +135,7 @@ const UserManagement: React.FC = () => {
                   </span>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-bold">
-                  {user.orders?.length || 0}
+                  {user.orderCount ?? user.orders?.length ?? 0}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-xs text-gray-500 font-medium">
                   {new Date(user.createdAt).toLocaleDateString("en-IN")}

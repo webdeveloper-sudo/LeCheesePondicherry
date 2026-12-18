@@ -311,8 +311,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       item_id: productId,
       item_name: product?.name || productId,
       price: price || (product ? product.price : 0),
-      item_category: product?.category || "Artisanal Cheese",
-      item_variant: weight,
+      item_category: product?.category || undefined,
+      item_variant: weight || undefined,
     }, quantity);
   };
 

@@ -1,6 +1,8 @@
 const User = require("../models/User");
 const mongoose = require("mongoose");
 const { uploadFile } = require("../utils/imageUpload");
+const Order = require("../models/Order");
+const { normalizeMobile, isValidMobile } = require("../utils/phone");
 
 /**
  * @desc    Get user profile
@@ -143,7 +145,17 @@ const addAddress = async (req, res) => {
       isDefault,
     } = req.body;
 
+    if (!isValidMobile(mobile)) {
+      return res.status(400).json({
+        success: false,
+        message: "A valid mobile number is required for every address",
+      });
+    }
+
     const user = await User.findById(req.user._id);
+
+    // Google sign-ups have no profile number yet: keep the first one they give
+    if (!user.mobile) user.mobile = normalizeMobile(mobile);
 
     // If this is the first address or isDefault is true, make it default
     const shouldBeDefault = isDefault || user.addresses.length === 0;
@@ -166,7 +178,7 @@ const addAddress = async (req, res) => {
       pincode,
       country: country || "India",
       countryCode: countryCode || "+91",
-      mobile: mobile,
+      mobile: normalizeMobile(mobile),
       isDefault: shouldBeDefault,
     });
 
@@ -209,6 +221,13 @@ const updateAddress = async (req, res) => {
       isDefault,
     } = req.body;
 
+    if (mobile !== undefined && !isValidMobile(mobile)) {
+      return res.status(400).json({
+        success: false,
+        message: "A valid mobile number is required for every address",
+      });
+    }
+
     const user = await User.findById(req.user._id);
 
     const address = user.addresses.id(addressId);
@@ -238,17 +257,9 @@ const updateAddress = async (req, res) => {
     if (pincode !== undefined) address.pincode = pincode;
     if (country !== undefined) address.country = country;
     if (countryCode !== undefined) address.countryCode = countryCode;
-    if (mobile !== undefined) address.mobile = mobile;
+    if (mobile !== undefined) address.mobile = normalizeMobile(mobile);
     if (isDefault !== undefined) address.isDefault = isDefault;
-    if (addressLine2 !== undefined) address.addressLine2 = addressLine2;
-    if (landmark !== undefined) address.landmark = landmark;
-    if (city !== undefined) address.city = city;
-    if (state !== undefined) address.state = state;
-    if (pincode !== undefined) address.pincode = pincode;
-    if (country !== undefined) address.country = country;
-    if (countryCode !== undefined) address.countryCode = countryCode;
-    if (mobile !== undefined) address.mobile = mobile;
-    if (isDefault !== undefined) address.isDefault = isDefault;
+    if (!user.mobile && address.mobile) user.mobile = address.mobile;
 
     await user.save();
 
@@ -431,12 +442,50 @@ const getAllUsers = async (req, res) => {
   try {
     const users = await User.find({})
       .select("-hashedPassword")
-      .sort({ createdAt: -1 });
+      .sort({ createdAt: -1 })
+      .lean();
+
+    // Phone numbers given at checkout, for users whose profile has none
+    const orderInfo = new Map(
+      (
+        await Order.aggregate([
+          { $sort: { createdAt: -1 } },
+          {
+            $group: {
+              _id: "$user",
+              mobile: { $first: "$deliveryAddress.mobile" },
+              pincode: { $first: "$deliveryAddress.pincode" },
+              count: { $sum: 1 },
+            },
+          },
+        ])
+      ).map((o) => [String(o._id), o]),
+    );
+
+    const result = users
+      .map((u) => {
+        const addresses = u.addresses || [];
+        const fromOrders = orderInfo.get(String(u._id));
+        const defaultAddr = addresses.find((a) => a.isDefault) || addresses[0];
+        const anyAddressPhone = addresses.find((a) => a.mobile)?.mobile;
+        return {
+          ...u,
+          mobile: normalizeMobile(
+            u.mobile || defaultAddr?.mobile || anyAddressPhone || fromOrders?.mobile,
+          ),
+          pincode: defaultAddr?.pincode || fromOrders?.pincode || "",
+          country: defaultAddr?.country || "India",
+          orderCount: Math.max(u.orders?.length || 0, fromOrders?.count || 0),
+        };
+      })
+      // Every listed user has a phone number. Only accounts that signed in
+      // without one and have not placed an order yet are left out.
+      .filter((u) => u.mobile);
 
     res.status(200).json({
       success: true,
-      count: users.length,
-      users,
+      count: result.length,
+      users: result,
     });
   } catch (error) {
     console.error("Get all users error:", error);

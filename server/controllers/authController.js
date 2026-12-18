@@ -4,6 +4,7 @@ const OTP = require("../models/OTP");
 const { generateToken } = require("../utils/generateToken");
 const { sendOTPEmail, sendWelcomeEmail } = require("../utils/emailService");
 const { OAuth2Client } = require("google-auth-library");
+const { normalizeMobile, isValidMobile } = require("../utils/phone");
 
 
 /**
@@ -158,7 +159,8 @@ const verifyOTP = async (req, res) => {
  */
 const setPassword = async (req, res) => {
   try {
-    const { email, password, tempToken, guestCart, guestWishlist } = req.body;
+    const { email, password, tempToken, guestCart, guestWishlist, mobile } =
+      req.body;
 
     // Verify temp token
     const jwt = require("jsonwebtoken");
@@ -191,7 +193,13 @@ const setPassword = async (req, res) => {
       user.hashedPassword = hashedPassword;
       user.isEmailVerified = true;
     } else {
-      // Create new user
+      // A mobile number is mandatory when creating an account with email
+      if (!isValidMobile(mobile)) {
+        return res.status(400).json({
+          success: false,
+          message: "A valid mobile number is required to create an account",
+        });
+      }
       user = new User({
         email: email.toLowerCase(),
         hashedPassword,
@@ -199,6 +207,10 @@ const setPassword = async (req, res) => {
         cart: [],
         wishlist: [],
       });
+    }
+
+    if (isValidMobile(mobile) && (decoded.purpose !== "reset-password" || !user.mobile)) {
+      user.mobile = normalizeMobile(mobile);
     }
 
     // Merge guest cart items
