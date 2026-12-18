@@ -1,6 +1,6 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useAdminStore } from "@/store/useAdminStore";
-import { Download, Users } from "lucide-react";
+import { Download, Search, X } from "lucide-react";
 import { exportToCSV } from "@/utils/exportCsv";
 
 // Country names as stored on addresses -> ISO codes used in the export
@@ -23,20 +23,70 @@ const splitName = (name?: string) => {
   return { first: parts[0] || "", last: parts.slice(1).join(" ") };
 };
 
+type SortKey = "newest" | "oldest" | "name-asc" | "name-desc" | "orders-desc" | "orders-asc";
+
+const orderCountOf = (u: any) => u.orderCount ?? u.orders?.length ?? 0;
+
 const UserManagement: React.FC = () => {
   const { users, fetchUsers, isLoading } = useAdminStore();
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"all" | "active" | "inactive">("all");
+  const [ordersFilter, setOrdersFilter] = useState<"all" | "with" | "without">("all");
+  const [roleFilter, setRoleFilter] = useState<"all" | "user" | "admin">("all");
+  const [sortBy, setSortBy] = useState<SortKey>("newest");
+
+  const visibleUsers = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const qDigits = q.replace(/\D/g, "");
+    const list = users.filter((u: any) => {
+      if (q) {
+        const textMatch = [u.name, u.email, u.pincode]
+          .some((v) => String(v || "").toLowerCase().includes(q));
+        const phoneMatch = qDigits.length > 0 && String(u.mobile || "").includes(qDigits);
+        if (!textMatch && !phoneMatch) return false;
+      }
+      if (statusFilter === "active" && !u.isActive) return false;
+      if (statusFilter === "inactive" && u.isActive) return false;
+      if (ordersFilter === "with" && orderCountOf(u) === 0) return false;
+      if (ordersFilter === "without" && orderCountOf(u) > 0) return false;
+      if (roleFilter !== "all" && (u.role || "user") !== roleFilter) return false;
+      return true;
+    });
+    const time = (u: any) => new Date(u.createdAt || 0).getTime();
+    const name = (u: any) => (u.name || u.email || "").toLowerCase();
+    return [...list].sort((a: any, b: any) => {
+      switch (sortBy) {
+        case "oldest": return time(a) - time(b);
+        case "name-asc": return name(a).localeCompare(name(b));
+        case "name-desc": return name(b).localeCompare(name(a));
+        case "orders-desc": return orderCountOf(b) - orderCountOf(a);
+        case "orders-asc": return orderCountOf(a) - orderCountOf(b);
+        default: return time(b) - time(a);
+      }
+    });
+  }, [users, search, statusFilter, ordersFilter, roleFilter, sortBy]);
+
+  const filtersActive =
+    search !== "" || statusFilter !== "all" || ordersFilter !== "all" || roleFilter !== "all";
+
+  const clearFilters = () => {
+    setSearch("");
+    setStatusFilter("all");
+    setOrdersFilter("all");
+    setRoleFilter("all");
+  };
 
   useEffect(() => {
     fetchUsers();
   }, [fetchUsers]);
 
   const handleExportCSV = () => {
-    if (!users || users.length === 0) return;
+    if (visibleUsers.length === 0) return;
 
     // Format: Email, Phone, First name, Last name, Zip, Country
     const headers = ["Email", "Phone", "First name", "Last name", "Zip", "Country"];
 
-    const rows = users.map((u) => {
+    const rows = visibleUsers.map((u: any) => {
       const { first, last } = splitName(u.name);
       return [
         u.email || "",
@@ -62,7 +112,7 @@ const UserManagement: React.FC = () => {
           <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-3">
             User Management
             <span className="bg-yellow-100 text-yellow-800 text-xs font-extrabold px-2.5 py-1 rounded-full border border-yellow-200">
-              {users.length} Users
+              {filtersActive ? `${visibleUsers.length} of ${users.length}` : users.length} Users
             </span>
           </h2>
           <p className="text-xs text-gray-500 mt-1">
@@ -73,12 +123,57 @@ const UserManagement: React.FC = () => {
 
         <button
           onClick={handleExportCSV}
-          disabled={users.length === 0}
+          disabled={visibleUsers.length === 0}
           className="bg-[#2C5530] hover:bg-[#1a3a20] text-white px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 shadow-sm hover:shadow-md transition-all disabled:opacity-50"
         >
           <Download size={16} />
           Export CSV
         </button>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3 mb-4">
+        <div className="relative flex-1 min-w-[220px]">
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search name, email, mobile or pincode"
+            className="w-full pl-9 pr-3 py-2.5 border border-gray-200 rounded-xl text-sm outline-none focus:border-[#2C5530]"
+          />
+        </div>
+        <select aria-label="Status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as any)} className="border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-bold text-gray-700 bg-white outline-none focus:border-[#2C5530]">
+          <option value="all">All statuses</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+        <select aria-label="Orders" value={ordersFilter} onChange={(e) => setOrdersFilter(e.target.value as any)} className="border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-bold text-gray-700 bg-white outline-none focus:border-[#2C5530]">
+          <option value="all">All customers</option>
+          <option value="with">With orders</option>
+          <option value="without">No orders yet</option>
+        </select>
+        <select aria-label="Role" value={roleFilter} onChange={(e) => setRoleFilter(e.target.value as any)} className="border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-bold text-gray-700 bg-white outline-none focus:border-[#2C5530]">
+          <option value="all">All roles</option>
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+        <select aria-label="Sort by" value={sortBy} onChange={(e) => setSortBy(e.target.value as SortKey)} className="border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-bold text-gray-700 bg-white outline-none focus:border-[#2C5530]">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="name-asc">Name A–Z</option>
+          <option value="name-desc">Name Z–A</option>
+          <option value="orders-desc">Most orders</option>
+          <option value="orders-asc">Fewest orders</option>
+        </select>
+        {filtersActive && (
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="flex items-center gap-1 px-3 py-2.5 text-xs font-bold text-gray-500 hover:text-red-600"
+          >
+            <X size={14} /> Clear
+          </button>
+        )}
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-x-auto">
@@ -109,7 +204,7 @@ const UserManagement: React.FC = () => {
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-100">
-            {users.map((user) => (
+            {visibleUsers.map((user: any) => (
               <tr key={user._id} className="hover:bg-gray-50/60 transition-colors">
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="flex items-center">
@@ -135,7 +230,7 @@ const UserManagement: React.FC = () => {
                   </span>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-bold">
-                  {user.orderCount ?? user.orders?.length ?? 0}
+                  {orderCountOf(user)}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-xs text-gray-500 font-medium">
                   {new Date(user.createdAt).toLocaleDateString("en-IN")}
@@ -155,8 +250,10 @@ const UserManagement: React.FC = () => {
             ))}
           </tbody>
         </table>
-        {users.length === 0 && (
-          <div className="p-12 text-center text-gray-500">No users found.</div>
+        {visibleUsers.length === 0 && (
+          <div className="p-12 text-center text-gray-500">
+            {users.length === 0 ? "No users found." : "No users match these filters."}
+          </div>
         )}
       </div>
     </div>
