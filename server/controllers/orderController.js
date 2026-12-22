@@ -10,6 +10,7 @@ const Setting = require("../models/Setting");
 const Product = require("../models/Product");
 const { canDeliver } = require("../utils/deliveryRules");
 const { isValidMobile } = require("../utils/phone");
+const { resolveWelcomeOffer, welcomeCode, WELCOME_ORDER_SUFFIX } = require("../utils/welcomeOffer");
 
 /** Names of the ordered items that cannot be delivered to this address. */
 const findUndeliverableItems = async (items, address) => {
@@ -71,6 +72,7 @@ const createPaymentSession = async (req, res) => {
     }
 
     // 1. Strict coupon/discount verification
+    let usesWelcomeOffer = false;
     if (discount && Number(discount) > 0) {
       const settings = await Setting.findOne();
       if (!settings) {
@@ -81,37 +83,20 @@ const createPaymentSession = async (req, res) => {
       }
 
       const inputCoupon = (couponName || "").trim().toUpperCase();
-      const firstTimeCoupon = (settings.firstTimeOffer?.couponCode || "CHEESE15").trim().toUpperCase();
+      const firstTimeCoupon = welcomeCode(settings);
       const flashSaleCoupon = (settings.couponName || "").trim().toUpperCase();
 
       let validated = false;
       let expectedDiscount = 0;
 
-      // Check if it's the First-Time Customer Offer coupon
+      // Festive / welcome offer: once per logged-in customer
       if (inputCoupon === firstTimeCoupon) {
-        if (!settings.firstTimeOffer?.isEnabled) {
-          return res.status(400).json({
-            success: false,
-            message: "First-time customer offer is currently disabled",
-          });
+        const offer = await resolveWelcomeOffer(settings, req.user, orderAmount);
+        if (offer.error) {
+          return res.status(400).json({ success: false, message: offer.error });
         }
-
-        // Authoritative eligibility check: Count completed non-cancelled orders for this user
-        const priorOrdersCount = await Order.countDocuments({
-          user: req.user._id,
-          paymentStatus: "completed",
-          orderStatus: { $ne: "cancelled" },
-        });
-
-        if (priorOrdersCount > 0) {
-          return res.status(400).json({
-            success: false,
-            message: "This offer is available for first-time orders only. It looks like you've already placed your first order.",
-          });
-        }
-
-        const discountPct = Number(settings.firstTimeOffer?.discountPercent) || 15;
-        expectedDiscount = Math.round(Number(orderAmount) * (discountPct / 100));
+        expectedDiscount = offer.discountAmount;
+        usesWelcomeOffer = true;
         validated = true;
       } else if (inputCoupon === flashSaleCoupon && flashSaleCoupon) {
         if (!settings.flashSaleEnabled) {
@@ -171,7 +156,7 @@ const createPaymentSession = async (req, res) => {
     }
 
     // Generate unique Order ID
-    const orderId = `ORD-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+    const orderId = `ORD-${Date.now()}-${Math.floor(Math.random() * 1000)}${usesWelcomeOffer ? WELCOME_ORDER_SUFFIX : ""}`;
 
     console.log(
       `[Order] Creating session for ${req.user.email}, amount: ${finalAmount}`,
@@ -222,6 +207,12 @@ const verifyPayment = async (req, res) => {
     if (cfOrder.order_status === "PAID") {
       try {
         if (!order) {
+          const couponCode = orderId.endsWith(WELCOME_ORDER_SUFFIX)
+            ? welcomeCode(await Setting.findOne())
+            : orderData.couponName
+              ? String(orderData.couponName).trim().toUpperCase()
+              : null;
+
           // Create Order ONLY NOW
           order = await Order.create({
             orderId,
@@ -229,6 +220,7 @@ const verifyPayment = async (req, res) => {
             items: orderData.items,
             orderAmount: orderData.orderAmount,
             discount: orderData.discount || 0,
+            couponCode,
             deliveryCharge: orderData.deliveryCharge || 0,
             taxAmount: orderData.taxAmount || 0,
             finalAmount: orderData.finalAmount,
@@ -552,46 +544,23 @@ const validateCoupon = async (req, res) => {
     }
 
     const inputCode = couponCode.trim().toUpperCase();
-    const firstTimeCoupon = (settings.firstTimeOffer?.couponCode || "CHEESE15").trim().toUpperCase();
+    const firstTimeCoupon = welcomeCode(settings);
     const flashSaleCoupon = (settings.couponName || "").trim().toUpperCase();
 
-    // 1. Check First-Time Customer Offer
+    // 1. Festive / welcome offer: once per logged-in customer
     if (inputCode === firstTimeCoupon) {
-      if (!settings.firstTimeOffer?.isEnabled) {
-        return res.status(400).json({
-          success: false,
-          message: "This coupon is currently disabled or unavailable",
-        });
+      const offer = await resolveWelcomeOffer(settings, req.user, subtotal);
+      if (offer.error) {
+        return res.status(400).json({ success: false, message: offer.error });
       }
-
-      // Check if user is logged in
-      if (req.user && req.user._id) {
-        const priorOrdersCount = await Order.countDocuments({
-          user: req.user._id,
-          paymentStatus: "completed",
-          orderStatus: { $ne: "cancelled" },
-        });
-
-        if (priorOrdersCount > 0) {
-          return res.status(400).json({
-            success: false,
-            message: "This offer is available for first-time orders only. It looks like you've already placed your first order.",
-          });
-        }
-      }
-
-      const discountPercent = Number(settings.firstTimeOffer?.discountPercent) || 15;
-      const discountAmount = Math.round(subtotal * (discountPercent / 100));
-
       return res.status(200).json({
         success: true,
         data: {
-          couponCode: settings.firstTimeOffer?.couponCode || "CHEESE15",
-          discountPercent,
-          discountAmount,
+          couponCode: offer.code,
+          discountPercent: offer.discountPercent,
+          discountAmount: offer.discountAmount,
           type: "first_time",
-          requiresLoginForFinal: !req.user,
-          message: `First-time offer applied! (${discountPercent}% OFF)`,
+          message: `${offer.code} applied! (${offer.discountPercent}% OFF)`,
         },
       });
     }

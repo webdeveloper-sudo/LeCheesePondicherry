@@ -66,6 +66,11 @@ const orderSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    // Coupon used on this order (first-time offer, flash sale or an admin coupon)
+    couponCode: {
+      type: String,
+      default: null,
+    },
     deliveryCharge: {
       type: Number,
       default: 0,

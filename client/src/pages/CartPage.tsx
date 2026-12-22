@@ -618,7 +618,7 @@ export default function CartPage() {
                             <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#D5C7B5] text-[#2B1B17] mr-1.5">
                               {settings?.firstTimeOffer?.couponCode || "LPCPONGAL15"}
                             </span>
-                            <span>{settings?.firstTimeOffer?.discountPercent || 15}% OFF FIRST ORDER</span>
+                            <span>UP TO {settings?.firstTimeOffer?.discountPercent || 15}% OFF, ONE USE</span>
                           </p>
                         </div>
                       </div>
