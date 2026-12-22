@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Sparkles, Check, Copy } from "lucide-react";
-import popupBgImage from "@/assets/images/bg-elements/hom-popup.webp";
-import logo from "@/assets/images/logo.webp";
+import { Award, Check, Copy, Leaf, Milk, ShieldCheck, X } from "lucide-react";
+import popupBgImage from "@/assets/images/bg-elements/pongal-popup.webp";
+import logo from "@/assets/images/logo-christmas.gif";
 import { enquiryAPI } from "@/lib/api";
 import { useToastStore } from "@/store/useToastStore";
 
@@ -11,19 +11,34 @@ interface FirstTimeOfferModalProps {
   onClose: () => void;
   couponCode?: string;
   discountPercent?: number;
+  /** Coupon for returning customers, if one is live */
+  returningCouponCode?: string;
+  returningDiscountPercent?: number;
 }
+
+const GOLD_TEXT = "bg-gradient-to-b from-[#FBE3A0] to-[#D9A441] bg-clip-text text-transparent";
+const GOLD_FILL = "bg-gradient-to-b from-[#FCE7A6] via-[#F1C75B] to-[#D9A02F] text-[#2B0A10]";
+
+const FEATURES = [
+  { icon: Leaf, label: "Artisanal & Handcrafted" },
+  { icon: Milk, label: "Made from Cow Milk" },
+  { icon: ShieldCheck, label: "Rich Flavours" },
+  { icon: Award, label: "Premium Quality" },
+];
 
 export const FirstTimeOfferModal: React.FC<FirstTimeOfferModalProps> = ({
   isOpen,
   onClose,
-  couponCode = "CHEESE15",
+  couponCode = "LPCPONGAL15",
   discountPercent = 15,
+  returningCouponCode,
+  returningDiscountPercent = 10,
 }) => {
   const { addToast } = useToastStore();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [claimed, setClaimed] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,11 +67,11 @@ export const FirstTimeOfferModal: React.FC<FirstTimeOfferModalProps> = ({
     }
   };
 
-  const handleCopyCode = () => {
-    navigator.clipboard.writeText(couponCode);
-    setCopied(true);
-    addToast(`Coupon code ${couponCode} copied to clipboard!`, "success");
-    setTimeout(() => setCopied(false), 2500);
+  const handleCopyCode = (code: string) => {
+    navigator.clipboard.writeText(code);
+    setCopied(code);
+    addToast(`Coupon code ${code} copied to clipboard!`, "success");
+    setTimeout(() => setCopied(null), 2500);
   };
 
   const handleDismiss = () => {
@@ -64,10 +79,44 @@ export const FirstTimeOfferModal: React.FC<FirstTimeOfferModalProps> = ({
     onClose();
   };
 
+  // Closes on Escape, and keeps the page behind from scrolling
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && handleDismiss();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
+
+  const offers = [
+    {
+      title: "New Customers",
+      percent: discountPercent,
+      note: "A little cheesy welcome from us!",
+    },
+    {
+      title: "Returning Customers",
+      percent: returningDiscountPercent,
+      note: "Thank you for being part of our cheese-loving family!",
+    },
+  ];
+
+  const coupons = [
+    { title: "New customers", code: couponCode, percent: discountPercent },
+    ...(returningCouponCode
+      ? [{ title: "Returning customers", code: returningCouponCode, percent: returningDiscountPercent }]
+      : []),
+  ];
+
   return (
     <AnimatePresence>
       {isOpen && (
-        <div data-offer-modal className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div data-offer-modal className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -80,142 +129,158 @@ export const FirstTimeOfferModal: React.FC<FirstTimeOfferModalProps> = ({
 
           {/* Modal Container */}
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="festive-offer-title"
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="relative w-full max-w-3xl bg-[#FAF7F2] rounded-2xl shadow-2xl overflow-hidden z-10 grid grid-cols-1 md:grid-cols-12 border border-[#E8DFC8]/60"
-            onClick={(e) => e.stopPropagation()}
+            className="relative z-10 w-full max-w-md md:max-w-5xl overflow-hidden rounded-2xl border border-[#E3B552]/60 bg-[#5A0B1C] shadow-2xl"
           >
-            {/* Close Button */}
+            {/* Close Button: outside the scroll area so it is always reachable */}
             <button
+              type="button"
               onClick={handleDismiss}
               aria-label="Close modal"
-              className="absolute top-3 right-3 md:top-4 md:right-4 z-20 p-2 rounded-full bg-black/5 hover:bg-black/10 text-gray-700 hover:text-gray-900 transition-colors"
+              className="absolute top-3 right-3 z-20 rounded-full bg-black/40 p-2 text-white transition-colors hover:bg-black/60"
             >
               <X size={20} />
             </button>
 
-            {/* Left Column: Artisan Cheese Product Image */}
-            <div className="md:col-span-5 relative bg-[#EFE9DF] min-h-[220px] md:min-h-[460px] overflow-hidden flex items-center justify-center">
-              <img
-                src={popupBgImage}
-                alt="Artisanal Le Pondichéry Cheese Selection"
-                className="w-full h-full object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent md:hidden" />
-            </div>
-
-            {/* Right Column: Offer Pitch & Lead Form */}
-            <div className="md:col-span-7 p-6 sm:p-8 md:p-10 flex flex-col justify-between text-center">
-              {/* Brand Logo & Supertitle */}
-              <div className="flex flex-col items-center">
-                <div className="w-14 h-14 mb-2 flex items-center justify-center">
-                  <img
-                    src={logo}
-                    alt="Le Pondichéry Cheese"
-                    className="max-h-full max-w-full object-contain drop-shadow-sm"
-                  />
-                </div>
-                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.25em] text-[#A67C38] mb-1">
-                  <Sparkles size={13} className="text-[#C99846]" />
-                  <span>Unlock</span>
-                  <Sparkles size={13} className="text-[#C99846]" />
-                </div>
-
-                {/* Main Headline */}
-                <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-black tracking-tight text-[#2B1B17] font-serif uppercase leading-tight mt-1 mb-2">
-                  {discountPercent}% OFF
-                  <span className="block text-lg sm:text-xl font-medium tracking-normal text-[#5C4D3C] font-sans mt-0.5">
-                    YOUR FIRST ORDER
-                  </span>
-                </h2>
-
-                <p className="text-xs sm:text-sm text-[#6E6259] max-w-xs mx-auto leading-relaxed mb-6">
-                  Sign up with your email to unlock exclusive savings on fresh artisanal cheeses crafted in Pondicherry.
-                </p>
+            <div className="grid max-h-[calc(100dvh-2rem)] grid-cols-1 overflow-y-auto md:grid-cols-2">
+              {/* Left Column: festive artwork */}
+              <div className="relative h-52 sm:h-64 md:h-auto">
+                <img
+                  src={popupBgImage}
+                  alt="Le Pondicherry Cheese selection with a Pongal pot and festive lamps"
+                  className="absolute inset-0 h-full w-full object-cover object-[45%_60%]"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#5A0B1C] to-transparent md:inset-y-0 md:left-auto md:right-0 md:h-full md:w-16 md:bg-gradient-to-l" />
               </div>
 
-              {!claimed ? (
-                /* Form State */
-                <form onSubmit={handleSubmit} className="w-full max-w-sm mx-auto space-y-3">
-                  <div>
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="Enter your email address"
-                      className="w-full px-4 py-3 bg-white border border-[#D5C7B5] rounded-xl text-sm text-[#2B1B17] placeholder-[#A09383] focus:outline-none focus:ring-2 focus:ring-[#A67C38] focus:border-transparent transition-all shadow-sm"
-                    />
-                  </div>
+              {/* Right Column: offer details */}
+              <div className="flex flex-col items-center justify-center bg-[radial-gradient(circle_at_top,#8A1530_0%,#5A0B1C_65%)] px-4 py-5 text-center text-white sm:px-6">
+                <img src={logo} alt="Le Pondicherry Cheese" className="h-20 w-20 object-contain" />
 
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full py-3.5 px-6 bg-[#2B1B17] hover:bg-[#422D26] text-[#F7EFE3] font-bold text-xs uppercase tracking-[0.18em] rounded-xl shadow-md transition-all active:scale-[0.98] disabled:opacity-60 flex items-center justify-center gap-2"
-                  >
-                    {loading ? (
-                      <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    ) : (
-                      <span>Continue & Claim {discountPercent}% Off</span>
-                    )}
-                  </button>
-
-                  <div className="pt-2">
-                    <button
-                      type="button"
-                      onClick={handleDismiss}
-                      className="text-xs text-[#8C7D6F] hover:text-[#2B1B17] hover:underline transition-colors cursor-pointer"
-                    >
-                      No, thanks
-                    </button>
-                  </div>
-
-                  <p className="text-[10px] text-[#A69B8F] leading-tight pt-1">
-                    *Offer valid on your first order. By signing up, you agree to receive promotional updates from Le Pondichéry Cheese.
-                  </p>
-                </form>
-              ) : (
-                /* Claimed Success State */
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="w-full max-w-sm mx-auto bg-white p-5 rounded-xl border border-emerald-200 shadow-sm text-center space-y-3"
+                <h2
+                  id="festive-offer-title"
+                  className={`mt-2 text-[26px] font-semibold leading-tight sm:text-3xl ${GOLD_TEXT}`}
+                  style={{ fontFamily: "'Playfair Display', serif", fontWeight: 600 }}
                 >
-                  <div className="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
-                    <Check size={20} />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-gray-900">Your Coupon is Ready!</h3>
-                    <p className="text-xs text-gray-500 mt-0.5">
-                      Apply this code at checkout to enjoy {discountPercent}% off:
-                    </p>
-                  </div>
+                  New Year & Pongal
+                  <br />
+                  Celebration Offer
+                </h2>
 
-                  <div className="flex items-center justify-between bg-[#FAF7F2] border border-[#E8DFC8] rounded-lg p-2.5 px-4">
-                    <span className="font-mono font-extrabold text-base tracking-widest text-[#2B1B17]">
-                      {couponCode}
-                    </span>
+                <p className={`mt-3 rounded-full px-5 py-1 text-sm font-semibold ${GOLD_FILL}`}>
+                  Artisanal Cheese, Authentic Flavours
+                </p>
+                <p className="mt-2 max-w-sm text-sm leading-snug text-white/90">
+                  Make your Pongal more special with our handcrafted, premium cheeses from Pondicherry.
+                </p>
+
+                {!claimed ? (
+                  <>
+                    <div className="mt-6 grid w-full max-w-md grid-cols-2 gap-3">
+                      {offers.map((offer) => (
+                        <div
+                          key={offer.title}
+                          className="relative rounded-xl border-2 border-[#E3B552] bg-gradient-to-b from-[#FFF8E6] to-[#F9E6BF] px-2 pb-3 pt-5"
+                        >
+                          <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#E3B552] bg-[#6B0F2B] px-2.5 py-1 text-[9px] font-semibold uppercase leading-none tracking-wide text-white sm:text-[10px]">
+                            {offer.title}
+                          </span>
+                          <p className="text-2xl font-black leading-none text-[#7A0C22] sm:text-3xl">
+                            {offer.percent}% OFF
+                          </p>
+                          <p className="mt-1 text-sm font-semibold text-[#2B1B17]">Your Next Order</p>
+                          <p className="mt-1 text-xs leading-snug text-[#5C4D3C]">{offer.note}</p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <ul className="mt-4 grid w-full max-w-md grid-cols-4 gap-2">
+                      {FEATURES.map(({ icon: Icon, label }) => (
+                        <li key={label} className="flex flex-col items-center gap-1 text-[11px] leading-tight text-white/90">
+                          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E3B552] text-[#F1C75B]">
+                            <Icon size={16} />
+                          </span>
+                          {label}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <form onSubmit={handleSubmit} className="mt-4 w-full max-w-sm space-y-2.5">
+                      <input
+                        type="email"
+                        required
+                        aria-label="Email address"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="Enter your email address"
+                        className="w-full rounded-full border border-[#E3B552] bg-white px-5 py-2.5 text-sm text-[#2B1B17] placeholder-[#8C7D6F] focus:outline-none focus:ring-2 focus:ring-[#F1C75B]"
+                      />
+                      <button
+                        type="submit"
+                        disabled={loading}
+                        className={`flex w-full items-center justify-center rounded-full px-6 py-3 text-base font-bold shadow-lg transition-all hover:brightness-105 active:scale-[0.98] disabled:opacity-60 ${GOLD_FILL}`}
+                      >
+                        {loading ? (
+                          <span className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-[#2B0A10] border-t-transparent" />
+                        ) : (
+                          "Claim Your Festive Offer Now"
+                        )}
+                      </button>
+                    </form>
+                  </>
+                ) : (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="mt-5 w-full max-w-sm space-y-3 rounded-xl border-2 border-[#E3B552] bg-[#FFF8E6] p-5 text-[#2B1B17]"
+                  >
+                    <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                      <Check size={20} />
+                    </div>
+                    <h3 className="text-lg font-bold">Your Coupon is Ready!</h3>
+                    {coupons.map(({ title, code, percent }) => (
+                      <div key={title} className="text-left">
+                        <p className="mb-1 text-xs text-[#5C4D3C]">
+                          {title}: {percent}% off at checkout
+                        </p>
+                        <div className="flex items-center justify-between rounded-lg border border-dashed border-[#B98A2C] bg-white px-4 py-2.5">
+                          <span className="font-mono text-base font-extrabold tracking-widest">{code}</span>
+                          <button
+                            type="button"
+                            onClick={() => handleCopyCode(code)}
+                            className="flex items-center gap-1 text-xs font-bold text-[#7A0C22] hover:underline"
+                          >
+                            {copied === code ? <Check size={14} /> : <Copy size={14} />}
+                            {copied === code ? "Copied" : "Copy"}
+                          </button>
+                        </div>
+                      </div>
+                    ))}
                     <button
                       type="button"
-                      onClick={handleCopyCode}
-                      className="flex items-center gap-1 text-xs font-bold text-[#A67C38] hover:text-[#805E28] transition-colors"
+                      onClick={onClose}
+                      className={`w-full rounded-full py-2.5 text-sm font-bold transition-all hover:brightness-105 ${GOLD_FILL}`}
                     >
-                      {copied ? <Check size={14} /> : <Copy size={14} />}
-                      <span>{copied ? "Copied" : "Copy"}</span>
+                      Start Shopping
                     </button>
-                  </div>
+                  </motion.div>
+                )}
 
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="w-full py-2.5 bg-[#2B1B17] text-[#F7EFE3] text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#422D26] transition-colors"
-                  >
-                    Start Shopping
-                  </button>
-                </motion.div>
-              )}
+                <p className="mt-3 text-xs leading-snug text-white/80">
+                  Limited-period festive offer. Valid until 31 January. Terms & Conditions Apply.
+                </p>
+                {!claimed && (
+                  <p className="mt-1 text-[11px] leading-snug text-white/70">
+                    By signing up, you agree to receive promotional updates from us.
+                  </p>
+                )}
+              </div>
             </div>
           </motion.div>
         </div>

@@ -15,7 +15,7 @@ import { GiftItems } from "./GiftItems";
 import Icon3D from "./ui/Icon3D";
 import AllBlogs from "@/pages/blogs/AllBlogs";
 import { BlogsGrid } from "@/pages/blogs/components/BlogsGrid";
-import logo from "@/assets/images/logo.webp";
+import logo from "@/assets/images/logo-christmas.gif";
 import DecorativeWrapper from "./DecorativeWrapper";
 import cheesesparks from "@/assets/images/bg-elements/—Pngtree—sliced cheese with crumbs_18128831.webp";
 import cheesslice from "@/assets/images/bg-elements/—Pngtree—sliced cheese with crumbs_18128831.webp";
@@ -34,8 +34,7 @@ import { products as staticProducts } from "@/data/products";
 import axios from "axios";
 import { HomeBlogsGrid } from "./HomeBlogsGrid";
 import TestimonialsSlider from "./portfolio/TestimonialsSlider";
-import FirstTimeOfferModal from "@/components/FirstTimeOfferModal";
-import { settingsAPI } from "@/lib/api";
+import FirstTimeOfferPopup from "@/components/FirstTimeOfferPopup";
 
 interface HomeClientProps {
   featuredProducts: Product[];
@@ -52,70 +51,6 @@ export default function HomeClient({
   const [subscribingId, setSubscribingId] = useState<string | null>(null);
   const [successId, setSuccessId] = useState<string | null>(null);
   const { name, isAuthenticated, wishlistCount, role } = useUserStore();
-
-  // First-Time Customer Offer Modal State
-  const [showOfferModal, setShowOfferModal] = useState(false);
-  const [offerCouponCode, setOfferCouponCode] = useState("CHEESE15");
-  const [offerDiscountPercent, setOfferDiscountPercent] = useState(15);
-
-  useEffect(() => {
-    // Only show to non-authenticated guest users
-    if (isAuthenticated()) return;
-
-    // Skip if already dismissed or claimed in current session
-    if (
-      sessionStorage.getItem("firstTimeOfferDismissed") ||
-      sessionStorage.getItem("firstTimeOfferClaimed")
-    ) {
-      return;
-    }
-
-    let isMounted = true;
-    let scrollListener: (() => void) | null = null;
-
-    // Fetch live settings to verify if feature is enabled and get customized coupon code / discount
-    settingsAPI.getSettings().then((res: any) => {
-      if (!isMounted) return;
-
-      const settingsData = res?.data?.data || res?.data;
-      if (res.success && settingsData?.firstTimeOffer) {
-        if (settingsData.firstTimeOffer.isEnabled === false) {
-          return;
-        }
-        if (settingsData.firstTimeOffer.couponCode) {
-          setOfferCouponCode(settingsData.firstTimeOffer.couponCode);
-        }
-        if (settingsData.firstTimeOffer.discountPercent) {
-          setOfferDiscountPercent(settingsData.firstTimeOffer.discountPercent);
-        }
-      }
-
-      scrollListener = () => {
-        if (window.scrollY > 180) {
-          if (
-            !sessionStorage.getItem("firstTimeOfferDismissed") &&
-            !sessionStorage.getItem("firstTimeOfferClaimed")
-          ) {
-            setShowOfferModal(true);
-          }
-          if (scrollListener) {
-            window.removeEventListener("scroll", scrollListener);
-          }
-        }
-      };
-
-      window.addEventListener("scroll", scrollListener, { passive: true });
-    }).catch((err) => {
-      console.warn("Could not fetch settings for offer modal:", err);
-    });
-
-    return () => {
-      isMounted = false;
-      if (scrollListener) {
-        window.removeEventListener("scroll", scrollListener);
-      }
-    };
-  }, [isAuthenticated]);
 
   const handleSubscribe = async (planId: string) => {
     setSubscribingId(planId);
@@ -661,12 +596,7 @@ Action: Item added to cart for checkout.
       </section>
 
       {/* First-Time Customer Promotion Modal */}
-      <FirstTimeOfferModal
-        isOpen={showOfferModal}
-        onClose={() => setShowOfferModal(false)}
-        couponCode={offerCouponCode}
-        discountPercent={offerDiscountPercent}
-      />
+      <FirstTimeOfferPopup />
     </>
   );
 }

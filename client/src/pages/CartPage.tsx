@@ -599,12 +599,12 @@ export default function CartPage() {
                     <button
                       type="button"
                       onClick={() => {
-                        const code = settings?.firstTimeOffer?.couponCode || "CHEESE15";
+                        const code = settings?.firstTimeOffer?.couponCode || "LPCPONGAL15";
                         setCouponCode(code);
                         executeApplyCoupon(code, true);
                       }}
                       className={`w-full text-left p-2.5 rounded-xl border transition-all flex items-center justify-between gap-2 group cursor-pointer ${
-                        isCouponApplied && appliedCoupon === (settings?.firstTimeOffer?.couponCode || "CHEESE15")
+                        isCouponApplied && appliedCoupon === (settings?.firstTimeOffer?.couponCode || "LPCPONGAL15")
                           ? "bg-emerald-50 border-emerald-300 text-emerald-800 shadow-sm"
                           : "bg-[#FAF7F2] border-[#E8DFC8] hover:bg-[#F5EFE6] hover:border-[#D5C7B5] text-gray-800"
                       }`}
@@ -616,14 +616,14 @@ export default function CartPage() {
                         <div className="min-w-0">
                           <p className="text-xs font-bold truncate">
                             <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#D5C7B5] text-[#2B1B17] mr-1.5">
-                              {settings?.firstTimeOffer?.couponCode || "CHEESE15"}
+                              {settings?.firstTimeOffer?.couponCode || "LPCPONGAL15"}
                             </span>
                             <span>{settings?.firstTimeOffer?.discountPercent || 15}% OFF FIRST ORDER</span>
                           </p>
                         </div>
                       </div>
                       <span className="text-[11px] font-bold text-[#A67C38] shrink-0 group-hover:underline">
-                        {isCouponApplied && appliedCoupon === (settings?.firstTimeOffer?.couponCode || "CHEESE15")
+                        {isCouponApplied && appliedCoupon === (settings?.firstTimeOffer?.couponCode || "LPCPONGAL15")
                           ? "✓ Active"
                           : "Apply"}
                       </span>

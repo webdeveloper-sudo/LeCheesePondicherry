@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import logo from "@/assets/images/logo.webp";
+import logo from "@/assets/images/logo-christmas.gif";
 import { File, Mail, Map, Phone } from "lucide-react";
 import fssai from "@/assets/document/lpc-fssai-certifcation.pdf";
 import { FssaiLogo, HalalLogo } from "./CertLogos";
