@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { cdnImage } from "@/lib/cdnImage";
 import { Link } from "react-router-dom";
 import { useUserStore } from "@/store/useUserStore";
 import { wishlistAPI } from "@/lib/api";
@@ -164,7 +165,7 @@ export default function WishlistPage() {
                   className="block relative aspect-square bg-bg-cream-light overflow-hidden group"
                 >
                   <img
-                    src={product.image}
+                    src={cdnImage(product.image, 600)}
                     alt={productDisplayName(product.id, product.name)}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />

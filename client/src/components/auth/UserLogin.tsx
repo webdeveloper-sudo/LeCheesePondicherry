@@ -1247,7 +1247,6 @@ export default function UserLogin() {
           style={{
             background:
               "radial-gradient(circle,rgba(233, 215, 154, 0.77) 0%, rgba(249, 182, 25, 0.62) 100%)",
-            animation: "gradientBG 20s ease infinite",
           }}
         ></div>
 

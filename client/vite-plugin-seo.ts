@@ -83,6 +83,17 @@ function renderHtaccess(prerenderedPaths: string[]): string {
 Options -MultiViews
 DirectoryIndex index.html
 
+# Built files have a hash in their name, so browsers can keep them for a year.
+# Pages are checked on every visit, so a new release shows up at once.
+<IfModule mod_headers.c>
+  <FilesMatch "-[A-Za-z0-9_-]{8}\\.(js|css|webp|avif|jpe?g|png|gif|svg|mp4|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /

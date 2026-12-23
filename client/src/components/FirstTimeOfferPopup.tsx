@@ -4,6 +4,9 @@ import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Copy, X } from "lucide-react";
 import banner from "@/assets/images/bg-elements/pongal-banner.webp";
+import bannerAvif from "@/assets/images/bg-elements/pongal-banner.avif";
+import bannerMobile from "@/assets/images/bg-elements/pongal-banner-mobile.webp";
+import bannerMobileAvif from "@/assets/images/bg-elements/pongal-banner-mobile.avif";
 import { orderAPI, settingsAPI } from "@/lib/api";
 import { SHOP_PATH } from "@/seo/seoConfig";
 import { useToastStore } from "@/store/useToastStore";
@@ -13,13 +16,12 @@ import { useUserStore } from "@/store/useUserStore";
 export const OFFER_ENDS_AT = new Date("2027-02-01T00:00:00+05:30");
 const LOGIN_PATH = `/user/login?redirect=${encodeURIComponent(SHOP_PATH)}`;
 const CLOSED_KEY = "festiveOfferClosed";
-/** Set when a guest clicks the banner, so it opens again right after they log in. */
-const PENDING_KEY = "festiveOfferPending";
+const PHONE = "(max-width: 767.98px) and (orientation: portrait)";
 /** The cart and checkout pages apply this coupon by themselves for the session. */
 const ACTIVE_COUPON_KEY = "activeCouponCode";
 
 /**
- * Festive banner on the home and shop pages, once per session.
+ * Festive banner, shown as soon as the home or shop page opens, until it is closed (per session).
  * Guests who click it go to login and then the shop page, where it opens again.
  * Logged-in customers who click it get their coupon.
  */
@@ -38,12 +40,6 @@ export default function FirstTimeOfferPopup() {
     if (sessionStorage.getItem(CLOSED_KEY) || new Date() >= OFFER_ENDS_AT) return;
 
     let isMounted = true;
-    const onScroll = () => {
-      if (window.scrollY <= 180) return;
-      window.removeEventListener("scroll", onScroll);
-      setIsOpen(true);
-    };
-
     // Live settings decide whether the offer is on, and its coupon code
     settingsAPI
       .getSettings()
@@ -53,21 +49,14 @@ export default function FirstTimeOfferPopup() {
         const live = res.success ? settings?.firstTimeOffer : undefined;
         if (live?.isEnabled === false) return;
         if (live?.couponCode) setCouponCode(live.couponCode);
-
-        if (isAuthenticated() && sessionStorage.getItem(PENDING_KEY)) {
-          sessionStorage.removeItem(PENDING_KEY);
-          setIsOpen(true);
-        } else {
-          window.addEventListener("scroll", onScroll, { passive: true });
-        }
+        setIsOpen(true);
       })
       .catch((err) => console.warn("Could not fetch settings for offer popup:", err));
 
     return () => {
       isMounted = false;
-      window.removeEventListener("scroll", onScroll);
     };
-  }, [isAuthenticated]);
+  }, []);
 
   const close = () => {
     sessionStorage.setItem(CLOSED_KEY, "true");
@@ -89,7 +78,6 @@ export default function FirstTimeOfferPopup() {
 
   const handleBannerClick = async () => {
     if (!isAuthenticated()) {
-      sessionStorage.setItem(PENDING_KEY, "true");
       setIsOpen(false);
       navigate(LOGIN_PATH);
       return;
@@ -143,9 +131,9 @@ export default function FirstTimeOfferPopup() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.94 }}
             transition={{ duration: 0.25 }}
-            className="relative overflow-hidden rounded-xl bg-[#5A0B1C] shadow-2xl"
+            className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto overflow-x-hidden rounded-xl bg-[#5A0B1C] shadow-2xl [--min-w:20rem] [--ratio:1.953] max-md:portrait:[--min-w:16rem] max-md:portrait:[--ratio:0.75]"
             // As wide as fits while the whole banner (and the coupon below it) stays on screen
-            style={{ width: `min(100%, 72rem, calc((100dvh - ${hasPanel ? 11 : 2}rem) * 1.953))`, minWidth: "min(100%, 20rem)" }}
+            style={{ width: `min(100%, 72rem, calc((100dvh - ${hasPanel ? 11 : 2}rem) * var(--ratio)))`, minWidth: "min(100%, var(--min-w))" }}
           >
             <button
               type="button"
@@ -163,13 +151,19 @@ export default function FirstTimeOfferPopup() {
               aria-label="Claim your festive offer"
               className={`block w-full ${offer ? "cursor-default" : "cursor-pointer"} ${checking ? "opacity-70" : ""}`}
             >
-              <img
-                src={banner}
-                width={1920}
-                height={983}
-                alt="New Year & Pongal Celebration Offer: new customers 15% off, returning customers 10% off. Valid until 31 January."
-                className="block h-auto w-full"
-              />
+              {/* Upright phones get the portrait design; same condition as --ratio above */}
+              <picture>
+                <source media={PHONE} type="image/avif" srcSet={bannerMobileAvif} width={1080} height={1440} />
+                <source media={PHONE} srcSet={bannerMobile} width={1080} height={1440} />
+                <source type="image/avif" srcSet={bannerAvif} />
+                <img
+                  src={banner}
+                  width={1920}
+                  height={983}
+                  alt="New Year & Pongal Celebration Offer: new customers 15% off, returning customers 10% off. Valid until 31 January."
+                  className="block h-auto w-full"
+                />
+              </picture>
             </button>
 
             <div aria-live="polite">

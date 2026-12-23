@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { cdnImage } from "@/lib/cdnImage";
 import { useCart } from "@/context/CartContext";
 import { useToastStore } from "@/store/useToastStore";
 import { Product } from "@/data/products";
@@ -16,7 +17,7 @@ export default function QuickAddCard({ product }: { product: Product }) {
     <div className="h-full bg-white rounded-lg p-3 flex items-center gap-3 text-left">
       <Link to={productPath(product.id)} className="shrink-0">
         <img
-          src={product.image}
+          src={cdnImage(product.image, 200)}
           alt={name}
           loading="lazy"
           referrerPolicy="no-referrer"

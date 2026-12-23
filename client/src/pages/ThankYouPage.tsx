@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { cdnImage } from "@/lib/cdnImage";
 import { Link, useSearchParams, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -516,7 +517,7 @@ export default function ThankYouPage() {
                     <div key={index} className="py-4 first:pt-0 last:pb-0 flex items-center gap-4">
                       <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-bg-cream-light overflow-hidden shrink-0 border border-gray-100">
                         <img
-                          src={displayImg}
+                          src={cdnImage(displayImg, 200)}
                           alt={item.name}
                           className="w-full h-full object-cover"
                         />

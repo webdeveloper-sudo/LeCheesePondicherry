@@ -1,6 +1,7 @@
 import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
+import { cdnImage } from "@/lib/cdnImage";
 
 const LENS_ZOOM = 2.5;
 const MIN_SCALE = 1;
@@ -63,7 +64,7 @@ export default function ProductImageGallery({ src, alt, images, overlay }: Produ
           onClick={openViewer}
         >
           <img
-            src={src}
+            src={cdnImage(src, 1200)}
             alt={alt}
             className="w-full h-full object-cover transition-all duration-300"
           />
@@ -88,7 +89,7 @@ export default function ProductImageGallery({ src, alt, images, overlay }: Produ
             style={{ width: lens.w, height: lens.h }}
           >
             <img
-              src={src}
+              src={cdnImage(src, 2000)}
               alt={`${alt} zoomed view`}
               className="absolute max-w-none object-cover"
               style={{
@@ -245,7 +246,7 @@ function ImageViewer({ images, alt, index, onIndexChange, onClose }: ImageViewer
         }}
       >
         <img
-          src={images[index]}
+          src={cdnImage(images[index], 2000)}
           alt={`${alt} ${index + 1}`}
           draggable={false}
           className={`max-w-[90vw] max-h-full object-contain transition-transform ${
@@ -294,7 +295,7 @@ function ImageViewer({ images, alt, index, onIndexChange, onClose }: ImageViewer
               }`}
               aria-label={`View image ${i + 1}`}
             >
-              <img src={img} alt={`${alt} thumbnail ${i + 1}`} className="w-full h-full object-cover" />
+              <img src={cdnImage(img, 200)} alt={`${alt} thumbnail ${i + 1}`} className="w-full h-full object-cover" />
             </button>
           ))}
         </div>

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import FlashSaleBanner from "@/components/FlashSaleBanner";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -15,46 +15,46 @@ import { SHOP_PATH } from "@/seo/seoConfig";
 import { API_BASE_URL } from "@/config";
 
 import HomePage from "@/pages/HomePage";
-import AboutPage from "@/pages/AboutPage";
 import ShopPage from "@/pages/products/AllProductsShopPage";
-import CartPage from "@/pages/CartPage";
-import CheckoutPage from "@/pages/CheckoutPage";
-import ContactPage from "@/pages/Contact";
-import FaqPage from "@/pages/FaqPage";
-import GiftsPage from "@/pages/GiftsPage";
-import PrivacyPage from "@/pages/PrivacyPage";
-import ProcessPage from "@/pages/ProcessPage";
-import ProductPage from "@/pages/products/SingleProductPage";
-import RefundPolicyPage from "@/pages/RefundPolicyPage";
-import ShippingPolicyPage from "@/pages/ShippingPolicyPage";
-import TermsPage from "@/pages/TermsPage";
-import UserLoginPage from "@/app/user/login/page";
-import UserDashboardPage from "@/app/user/page";
-import WholesalePage from "@/pages/WholeSale";
-import DummyPage from "@/app/dummy/page";
 
-import WishlistPage from "@/pages/WishListPage";
-import EditUserProfile from "./pages/user/EditUserProfile";
-import AllBlogs from "./pages/blogs/AllBlogs";
-import SingleBlogDetails from "./pages/blogs/SingleBlogDetails";
-import AdminLoginPage from "./pages/admin/AdminLoginPage";
-import AdminDashboardPage from "./pages/admin/AdminDashboardPage";
-import OrderStatusPage from "./pages/OrderStatusPage";
-import ThankYouPage from "./pages/ThankYouPage";
-import YourOrders from "./pages/user/YourOrders";
-import NotFoundPage from "./pages/NotFoundPage";
-import ReturnPolicyPage from "./pages/ReturnPolicyPage";
-import OurFacilityPage from "./pages/portfolio/OurFacility";
-import GalleryPage from "./pages/portfolio/Gallery";
-import TestimonialsPage from "./pages/portfolio/TestimonialsPage";
-import AchievementsPage from "./pages/portfolio/Achievements";
-import CheeseCookingChallengePage from "@/pages/challenge/CheeseCookingChallengePage";
-import CookingChallengeLeaderboardPage from "@/pages/challenge/CookingChallengeLeaderboardPage";
+// Every other page is downloaded only when it is opened
+const AboutPage = lazy(() => import("@/pages/AboutPage"));
+const CartPage = lazy(() => import("@/pages/CartPage"));
+const CheckoutPage = lazy(() => import("@/pages/CheckoutPage"));
+const ContactPage = lazy(() => import("@/pages/Contact"));
+const FaqPage = lazy(() => import("@/pages/FaqPage"));
+const GiftsPage = lazy(() => import("@/pages/GiftsPage"));
+const PrivacyPage = lazy(() => import("@/pages/PrivacyPage"));
+const ProcessPage = lazy(() => import("@/pages/ProcessPage"));
+const ProductPage = lazy(() => import("@/pages/products/SingleProductPage"));
+const RefundPolicyPage = lazy(() => import("@/pages/RefundPolicyPage"));
+const ShippingPolicyPage = lazy(() => import("@/pages/ShippingPolicyPage"));
+const TermsPage = lazy(() => import("@/pages/TermsPage"));
+const UserLoginPage = lazy(() => import("@/app/user/login/page"));
+const UserDashboardPage = lazy(() => import("@/app/user/page"));
+const WholesalePage = lazy(() => import("@/pages/WholeSale"));
+const DummyPage = lazy(() => import("@/app/dummy/page"));
+const WishlistPage = lazy(() => import("@/pages/WishListPage"));
+const EditUserProfile = lazy(() => import("./pages/user/EditUserProfile"));
+const AllBlogs = lazy(() => import("./pages/blogs/AllBlogs"));
+const SingleBlogDetails = lazy(() => import("./pages/blogs/SingleBlogDetails"));
+const AdminLoginPage = lazy(() => import("./pages/admin/AdminLoginPage"));
+const AdminDashboardPage = lazy(() => import("./pages/admin/AdminDashboardPage"));
+const OrderStatusPage = lazy(() => import("./pages/OrderStatusPage"));
+const ThankYouPage = lazy(() => import("./pages/ThankYouPage"));
+const YourOrders = lazy(() => import("./pages/user/YourOrders"));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
+const ReturnPolicyPage = lazy(() => import("./pages/ReturnPolicyPage"));
+const OurFacilityPage = lazy(() => import("./pages/portfolio/OurFacility"));
+const GalleryPage = lazy(() => import("./pages/portfolio/Gallery"));
+const TestimonialsPage = lazy(() => import("./pages/portfolio/TestimonialsPage"));
+const AchievementsPage = lazy(() => import("./pages/portfolio/Achievements"));
+const CheeseCookingChallengePage = lazy(() => import("@/pages/challenge/CheeseCookingChallengePage"));
+const CookingChallengeLeaderboardPage = lazy(() => import("@/pages/challenge/CookingChallengeLeaderboardPage"));
 
 export default function App() {
   const location = useLocation();
   const isAdminPath = location.pathname.startsWith("/admin");
-  const [isRouting, setIsRouting] = useState(false);
   const [settings, setSettings] = useState<any>(null);
 
   // The header is position: fixed, so the space under it has to match its real
@@ -78,14 +78,14 @@ export default function App() {
     return () => observer.disconnect();
   }, [isAdminPath]);
 
+  // Fetch the pages shoppers usually open next, once the current one has settled
   useEffect(() => {
-    setIsRouting(true);
+    if (isAdminPath || import.meta.env.MODE === "test") return;
     const timer = setTimeout(() => {
-      setIsRouting(false);
-    }, 200);
-
+      Promise.all([import("@/pages/products/SingleProductPage"), import("@/pages/CartPage")]).catch(() => {});
+    }, 4000);
     return () => clearTimeout(timer);
-  }, [location.pathname]);
+  }, [isAdminPath]);
 
   useEffect(() => {
     if (isAdminPath) return;
@@ -107,7 +107,6 @@ export default function App() {
 
   return (
     <CartProvider>
-      {/* {isRouting && <LoaderComponent fullScreen={true} size="lg" label="Loading..." />} */}
       {!isAdminPath && (
         <div
           ref={headerSpacerRef}
@@ -122,6 +121,7 @@ export default function App() {
       )}
       <ScrollToTop />
       <main>
+        <Suspense fallback={<div className="min-h-screen"><LoaderComponent /></div>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/cheese-cooking-challenge" element={<CheeseCookingChallengePage />} />
@@ -168,8 +168,10 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
           {/* Gifts landing and other legacy routes can be mapped here if needed */}
         </Routes>
+        {/* Inside Suspense, so it runs after a lazy page has set its title */}
+        <RouteTracker />
+        </Suspense>
       </main>
-      <RouteTracker />
       {!isAdminPath && (
         <>
           <ChatBot />

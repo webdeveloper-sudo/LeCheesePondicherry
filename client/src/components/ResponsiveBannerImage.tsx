@@ -1,4 +1,5 @@
 import React from "react";
+import { cdnImage } from "@/lib/cdnImage";
 
 // Breakpoint matches Tailwind md: mobile image below 768px, large image from 768px (tabs + desktops)
 export const BANNER_MEDIA = {
@@ -35,9 +36,9 @@ const ResponsiveBannerImage = ({
 }: ResponsiveBannerImageProps) => {
   return (
     <picture>
-      <source media={BANNER_MEDIA.large} srcSet={image} />
+      <source media={BANNER_MEDIA.large} srcSet={cdnImage(image, 1920)} />
       <img
-        src={mobileImage || image}
+        src={cdnImage(mobileImage || image, 900)}
         alt={alt}
         loading={loading}
         draggable={false}

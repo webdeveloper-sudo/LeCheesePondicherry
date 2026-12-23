@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { cdnImage } from "@/lib/cdnImage";
 import { Link } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
 import { useUserStore } from "@/store/useUserStore";
@@ -371,7 +372,7 @@ export default function CartPage() {
                   {/* Product Image */}
                   <div className="w-24 h-24 md:w-32 md:h-32 bg-bg-cream-light rounded-lg overflow-hidden relative flex-shrink-0">
                     <img
-                      src={product.image}
+                      src={cdnImage(product.image, 200)}
                       alt={productDisplayName(product.id, product.name)}
                       className="w-full h-full object-cover"
                     />

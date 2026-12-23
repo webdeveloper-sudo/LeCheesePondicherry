@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { cdnImage } from "@/lib/cdnImage";
 import { Link, useNavigate } from "react-router-dom";
 import { Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
@@ -218,7 +219,7 @@ export default function ProductDetailClient({
                       }`}
                     >
                       <img
-                        src={img}
+                        src={cdnImage(img, 200)}
                         alt={`${product.name} view ${i + 1}`}
                         className="w-full h-full object-cover"
                       />

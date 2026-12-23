@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { cdnImage } from "@/lib/cdnImage";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
 import { useUserStore } from "@/store/useUserStore";
@@ -1196,7 +1197,7 @@ export default function CheckoutPage() {
                       <div key={i} className="flex gap-4">
                         <div className="w-16 h-16 bg-bg-cream-light rounded-xl overflow-hidden flex-shrink-0">
                           <img
-                            src={product.image}
+                            src={cdnImage(product.image, 200)}
                             alt={productDisplayName(product.id, product.name)}
                             className="w-full h-full object-cover"
                           />

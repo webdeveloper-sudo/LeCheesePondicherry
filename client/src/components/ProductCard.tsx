@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { fadeUp } from "@/animations/variants";
 import { useToastStore } from "@/store/useToastStore";
 import { trackSelectItem } from "@/lib/gtm";
+import { cdnImage } from "@/lib/cdnImage";
 import { productDisplayName, productPath } from "@/seo/seoConfig";
 
 interface ProductCardProps {
@@ -101,11 +102,12 @@ export default function ProductCard({
         onClick={handleProductClick}
       >
         <img
-          src={image}
+          src={cdnImage(image, 600)}
           alt={name}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
           referrerPolicy="no-referrer"
           loading="lazy"
+          decoding="async"
         />
         {/* Quick View Overlay */}
         <div className="absolute inset-0 bg-black/0 group-hover:bg-brand-green/15 transition-colors duration-300 flex items-center justify-center">

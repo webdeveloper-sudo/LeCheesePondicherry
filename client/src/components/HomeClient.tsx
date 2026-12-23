@@ -9,6 +9,8 @@ import YourPicks from "@/components/YourPicks";
 import { useUserStore } from "@/store/useUserStore";
 import heroCheeseBoardImage from "@/assets/images/hero-cheese-board.webp";
 import heroVideo from "@/assets/videos/hero.mp4";
+import heroVideoMobile from "@/assets/videos/hero-mobile.mp4";
+import heroPoster from "@/assets/images/hero-poster.webp";
 import cheesemaker from "@/assets/images/cheesemaker.webp";
 import GiftsPage from "@/pages/GiftsPage";
 import { GiftItems } from "./GiftItems";
@@ -36,6 +38,8 @@ import { HomeBlogsGrid } from "./HomeBlogsGrid";
 import TestimonialsSlider from "./portfolio/TestimonialsSlider";
 import FirstTimeOfferPopup from "@/components/FirstTimeOfferPopup";
 
+const isPhone = () => !!window.matchMedia?.("(max-width: 767px)").matches;
+
 interface HomeClientProps {
   featuredProducts: Product[];
   subscriptionPlans: Product[];
@@ -48,6 +52,7 @@ export default function HomeClient({
   testimonials,
 }: HomeClientProps) {
   const { addToCart } = useCart();
+  const [heroSrc] = useState(() => (isPhone() ? heroVideoMobile : heroVideo));
   const [subscribingId, setSubscribingId] = useState<string | null>(null);
   const [successId, setSuccessId] = useState<string | null>(null);
   const { name, isAuthenticated, wishlistCount, role } = useUserStore();
@@ -170,7 +175,8 @@ Action: Item added to cart for checkout.
       <section className="relative h-[85vh] md:h-[92vh] bg-black w-full min-h-[560px] overflow-hidden">
         {/* Background Video */}
         <video
-          src={heroVideo}
+          src={heroSrc}
+          poster={heroPoster}
           className="absolute inset-0 w-full h-full object-cover"
           autoPlay
           loop
@@ -247,7 +253,7 @@ Action: Item added to cart for checkout.
                 </Link>
                 < Link
                   to="/about"
-                  className="group inline-flex items-center gap-2 border border-white/40 text-white hover:border-brand-gold hover:text-brand-gold font-semibold text-sm px-8 py-3.5 rounded-full transition-all duration-300 backdrop-blur-sm hover:-translate-y-0.5"
+                  className="group inline-flex items-center gap-2 border border-white/40 text-white hover:border-brand-gold hover:text-brand-gold font-semibold text-sm px-8 py-3.5 rounded-full transition-all duration-300 hover:-translate-y-0.5"
                 >
                   Our Story
                   <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">

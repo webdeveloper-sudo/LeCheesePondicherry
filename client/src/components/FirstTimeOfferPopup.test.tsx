@@ -9,7 +9,7 @@ const Login = () => <p>login {useLocation().search}</p>;
 const banner = () => screen.queryByLabelText("Claim your festive offer");
 const logIn = () => useUserStore.setState({ uid: "u1", token: "t", role: "user" });
 
-async function open({ isEnabled = true, now = "2026-12-25T10:00:00+05:30", scroll = true } = {}) {
+async function open({ isEnabled = true, now = "2026-12-25T10:00:00+05:30" } = {}) {
   vi.setSystemTime(new Date(now));
   vi.spyOn(settingsAPI, "getSettings").mockResolvedValue({
     success: true,
@@ -25,9 +25,6 @@ async function open({ isEnabled = true, now = "2026-12-25T10:00:00+05:30", scrol
       </MemoryRouter>,
     );
   });
-  if (!scroll) return;
-  Object.defineProperty(window, "scrollY", { value: 400, configurable: true });
-  await act(async () => void fireEvent.scroll(window));
 }
 const clickBanner = () => act(async () => void fireEvent.click(banner()!));
 
@@ -44,7 +41,7 @@ describe("FirstTimeOfferPopup", () => {
     vi.restoreAllMocks();
   });
 
-  it("sends guests to login, then opens again without scrolling once logged in", async () => {
+  it("sends guests to login, then opens again once logged in", async () => {
     await open();
     await clickBanner();
     expect(screen.getByText("login ?redirect=%2Fbuy-cheese-online")).toBeTruthy();
@@ -52,7 +49,7 @@ describe("FirstTimeOfferPopup", () => {
 
     cleanup();
     logIn();
-    await open({ scroll: false });
+    await open();
     expect(banner()).toBeTruthy();
   });
 
