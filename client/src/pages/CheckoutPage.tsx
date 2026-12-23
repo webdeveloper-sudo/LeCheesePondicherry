@@ -6,6 +6,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router-do
 import { useCart } from "@/context/CartContext";
 import { useUserStore } from "@/store/useUserStore";
 import { orderAPI, userAPI } from "@/lib/api";
+import { returningCustomerNote } from "@/lib/offerNote";
 import {
   Home,
   Briefcase,
@@ -122,6 +123,7 @@ export default function CheckoutPage() {
   const [appliedCoupon, setAppliedCoupon] = useState("");
   const [isCouponApplied, setIsCouponApplied] = useState(false);
   const [appliedDiscount, setAppliedDiscount] = useState(0);
+  const [appliedPercent, setAppliedPercent] = useState(0);
   const [couponType, setCouponType] = useState<"first_time" | "flash_sale" | null>(null);
   const [validatingCoupon, setValidatingCoupon] = useState(false);
   const hasTrackedCheckout = useRef(false);
@@ -189,6 +191,7 @@ export default function CheckoutPage() {
       if (res.success && res.data && res.data.data) {
         const couponData = res.data.data;
         setAppliedDiscount(couponData.discountAmount);
+        setAppliedPercent(couponData.discountPercent);
         setAppliedCoupon(couponData.couponCode);
         setCouponType(couponData.type);
         setIsCouponApplied(true);
@@ -244,6 +247,10 @@ export default function CheckoutPage() {
   }, [subtotal]);
 
   const discount = isCouponApplied ? appliedDiscount : 0;
+  const returningNote =
+    isCouponApplied && couponType === "first_time"
+      ? returningCustomerNote(settings?.firstTimeOffer?.discountPercent, appliedPercent)
+      : "";
 
   const isPuducherry =
     shipping.city.toLowerCase().includes("puducherry") ||
@@ -1234,6 +1241,11 @@ export default function CheckoutPage() {
                       </span>
                       <span>-₹{discount.toLocaleString()}</span>
                     </div>
+                  )}
+                  {returningNote && (
+                    <p className="text-xs font-semibold text-amber-800 bg-amber-50 px-3 py-2 rounded-lg border border-amber-200">
+                      {returningNote}
+                    </p>
                   )}
                   <div className="flex justify-between text-sm text-text-secondary items-center">
                     <div className="flex items-center gap-1.5">

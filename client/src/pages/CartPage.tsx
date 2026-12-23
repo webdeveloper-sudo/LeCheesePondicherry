@@ -7,6 +7,7 @@ import { useCart } from "@/context/CartContext";
 import { useUserStore } from "@/store/useUserStore";
 import { Tag, Gift, Sparkles, X, MapPin } from "lucide-react";
 import { orderAPI } from "@/lib/api";
+import { returningCustomerNote } from "@/lib/offerNote";
 import { useToastStore } from "@/store/useToastStore";
 import axios from "axios";
 import { API_BASE_URL } from "@/config";
@@ -44,6 +45,7 @@ export default function CartPage() {
   const [appliedCoupon, setAppliedCoupon] = useState("");
   const [isCouponApplied, setIsCouponApplied] = useState(false);
   const [appliedDiscount, setAppliedDiscount] = useState(0);
+  const [appliedPercent, setAppliedPercent] = useState(0);
   const [couponType, setCouponType] = useState<"first_time" | "flash_sale" | null>(null);
   const [validatingCoupon, setValidatingCoupon] = useState(false);
 
@@ -115,6 +117,7 @@ export default function CartPage() {
       if (res.success && res.data && res.data.data) {
         const couponData = res.data.data;
         setAppliedDiscount(couponData.discountAmount);
+        setAppliedPercent(couponData.discountPercent);
         setAppliedCoupon(couponData.couponCode);
         setCouponType(couponData.type);
         setIsCouponApplied(true);
@@ -170,6 +173,10 @@ export default function CartPage() {
   }, [subtotal]);
 
   const discount = isCouponApplied ? appliedDiscount : 0;
+  const returningNote =
+    isCouponApplied && couponType === "first_time"
+      ? returningCustomerNote(settings?.firstTimeOffer?.discountPercent, appliedPercent)
+      : "";
   const total = Math.max(0, subtotal - discount);
 
   // Deliverable items first, then restricted ones with the notice below them.
@@ -569,6 +576,11 @@ export default function CartPage() {
                     </span>
                     <span>-₹{discount.toLocaleString()}</span>
                   </div>
+                )}
+                {returningNote && (
+                  <p className="text-xs font-semibold text-amber-800 bg-amber-50 px-3 py-2 rounded-lg border border-amber-200">
+                    {returningNote}
+                  </p>
                 )}
                 {/* Shipping and Tax calculated on Checkout */}
                 <div className="flex justify-between text-lg font-bold pt-3 border-t text-text-primary">

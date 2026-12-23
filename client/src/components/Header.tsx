@@ -203,7 +203,7 @@ export default function Header({ settings, isFlashSaleActive }: HeaderProps) {
               {/* Logo & Brand Name */}
               <Link to="/" className="flex items-center gap-3 group">
                 <motion.div
-                  className="relative w-24 h-24 xl:w-32 xl:h-32 mx-4 overflow-hidden top-4 xl:top-6 rounded-full border p-1 bg-white border-gray-100 shadow-sm"
+                  className="relative w-28 h-28 xl:w-40 xl:h-40 mx-3 top-4 xl:top-7"
                   variants={logoVariants}
                   initial="initial"
                   animate="animate"
@@ -212,7 +212,7 @@ export default function Header({ settings, isFlashSaleActive }: HeaderProps) {
                   <img
                     src={logo}
                     alt="Le Pondicherry Cheese Logo"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain"
                   />
                 </motion.div>
               </Link>
@@ -440,7 +440,7 @@ export default function Header({ settings, isFlashSaleActive }: HeaderProps) {
         <div className="flex justify-between items-center -mt-9 border-b pe-3 border-gray-300">
           <Link to="/" className="flex items-center gap-3">
             <motion.div
-              className=" w-24 h-24 xl:w-28 xl:h-28 mx-4 border border-brand-gold-subtle border-2 relative top-12 overflow-hidden rounded-full p-1 bg-white shadow-sm"
+              className="relative top-12 w-32 h-32 mx-3 -mb-8"
               variants={logoVariants}
               initial="initial"
               animate="animate"
@@ -449,7 +449,7 @@ export default function Header({ settings, isFlashSaleActive }: HeaderProps) {
               <img
                 src={logo}
                 alt="Le Pondicherry Cheese Logo"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             </motion.div>
           </Link>

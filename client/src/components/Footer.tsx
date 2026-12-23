@@ -40,11 +40,11 @@ export default function Footer() {
 
             <div className="flex flex-col items-center md:items-start">
               <Link to="/">
-                <div className="relative w-20 h-20 md:w-24 md:h-24 overflow-hidden rounded-full border-2 border-brand-gold-subtle shadow-lg mb-6 hover:scale-105 transition-transform duration-300">
+                <div className="relative w-32 h-32 md:w-36 md:h-36 mb-6 hover:scale-105 transition-transform duration-300">
                   <img
                     src={logo}
                     alt="Le Pondicherry Cheese Logo"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain"
                   />
                 </div>
               </Link>

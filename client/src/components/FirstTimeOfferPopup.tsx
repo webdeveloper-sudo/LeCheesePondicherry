@@ -8,6 +8,7 @@ import bannerAvif from "@/assets/images/bg-elements/pongal-banner.avif";
 import bannerMobile from "@/assets/images/bg-elements/pongal-banner-mobile.webp";
 import bannerMobileAvif from "@/assets/images/bg-elements/pongal-banner-mobile.avif";
 import { orderAPI, settingsAPI } from "@/lib/api";
+import { returningCustomerNote } from "@/lib/offerNote";
 import { SHOP_PATH } from "@/seo/seoConfig";
 import { useToastStore } from "@/store/useToastStore";
 import { useUserStore } from "@/store/useUserStore";
@@ -31,6 +32,7 @@ export default function FirstTimeOfferPopup() {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [couponCode, setCouponCode] = useState("LPCPONGAL15");
+  const [firstOrderPercent, setFirstOrderPercent] = useState(15);
   const [checking, setChecking] = useState(false);
   const [copied, setCopied] = useState(false);
   const [offer, setOffer] = useState<{ code: string; percent: number } | null>(null);
@@ -49,6 +51,7 @@ export default function FirstTimeOfferPopup() {
         const live = res.success ? settings?.firstTimeOffer : undefined;
         if (live?.isEnabled === false) return;
         if (live?.couponCode) setCouponCode(live.couponCode);
+        if (live?.discountPercent) setFirstOrderPercent(live.discountPercent);
         setIsOpen(true);
       })
       .catch((err) => console.warn("Could not fetch settings for offer popup:", err));
@@ -109,6 +112,7 @@ export default function FirstTimeOfferPopup() {
     }
   };
 
+  const returningNote = returningCustomerNote(firstOrderPercent, offer?.percent);
   const hasPanel = !!offer || !!problem;
 
   return createPortal(
@@ -133,7 +137,7 @@ export default function FirstTimeOfferPopup() {
             transition={{ duration: 0.25 }}
             className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto overflow-x-hidden rounded-xl bg-[#5A0B1C] shadow-2xl [--min-w:20rem] [--ratio:1.953] max-md:portrait:[--min-w:16rem] max-md:portrait:[--ratio:0.75]"
             // As wide as fits while the whole banner (and the coupon below it) stays on screen
-            style={{ width: `min(100%, 72rem, calc((100dvh - ${hasPanel ? 11 : 5}rem) * var(--ratio)))`, minWidth: "min(100%, var(--min-w))" }}
+            style={{ width: `min(100%, 72rem, calc((100dvh - ${hasPanel ? (returningNote ? 14 : 11) : 5}rem) * var(--ratio)))`, minWidth: "min(100%, var(--min-w))" }}
           >
             <button
               type="button"
@@ -202,7 +206,8 @@ export default function FirstTimeOfferPopup() {
               {offer && (
                 <div className="flex flex-col items-center justify-center gap-3 px-4 py-4 text-center text-white sm:flex-row sm:gap-6 sm:text-left">
                   <div>
-                    <p className="text-xl font-bold leading-tight text-[#F1C75B]">{offer.percent}% OFF your order</p>
+                    <p className="text-xl font-bold leading-tight text-[#F1C75B]">{offer.percent}% OFF {returningNote ? "your order" : "your first order"}</p>
+                    {returningNote && <p className="max-w-md text-sm font-semibold text-white">{returningNote}</p>}
                     <p className="text-sm text-white/90">Added to your cart for this visit. One use per customer.</p>
                   </div>
                   <div className="flex items-stretch overflow-hidden rounded-lg bg-white text-[#2B0A10]">

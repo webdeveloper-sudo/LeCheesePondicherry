@@ -70,6 +70,22 @@ describe("FirstTimeOfferPopup", () => {
     expect(sessionStorage.getItem("activeCouponCode")).toBe("LPCPONGAL15");
   });
 
+  it.each([
+    [10, "The 15% offer is for the first order only. As a returning customer, you get 10% off.", "10% OFF your order"],
+    [15, null, "15% OFF your first order"],
+  ])("explains the rate at %i%%", async (percent, note, title) => {
+    logIn();
+    vi.spyOn(orderAPI, "validateCoupon").mockResolvedValue({
+      success: true,
+      data: { success: true, data: { couponCode: "LPCPONGAL15", discountPercent: percent, discountAmount: 1, type: "first_time" } },
+    } as any);
+    await open();
+    await clickBanner();
+    expect(screen.getByText(title)).toBeTruthy();
+    if (note) expect(screen.getByText(note)).toBeTruthy();
+    else expect(screen.queryByText(/first order only/)).toBeNull();
+  });
+
   it("shows the reason when the coupon was already used", async () => {
     logIn();
     vi.spyOn(orderAPI, "validateCoupon").mockResolvedValue({ success: false, message: "You have already used LPCPONGAL15." });
