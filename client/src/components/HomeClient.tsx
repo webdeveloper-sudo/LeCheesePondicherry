@@ -188,8 +188,8 @@ Action: Item added to cart for checkout.
         <div className="absolute inset-0 bg-black/45" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
 
-        {/* Content — centered */}
-        <div className="relative z-10 h-full w-full flex items-center justify-center">
+        {/* Content — centered; lower on short screens, so the header logo does not cover it */}
+        <div className="relative z-10 h-full w-full flex items-center justify-center md:[@media(max-height:750px)]:pt-16">
           <MotionContainer className="w-full px-6 md:px-16 text-center max-w-4xl mx-auto" stagger>
             <div className="flex flex-col items-center">
 

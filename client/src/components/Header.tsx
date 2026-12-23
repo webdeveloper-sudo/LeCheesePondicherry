@@ -203,7 +203,7 @@ export default function Header({ settings, isFlashSaleActive }: HeaderProps) {
               {/* Logo & Brand Name */}
               <Link to="/" className="flex items-center gap-3 group">
                 <motion.div
-                  className="relative w-28 h-28 xl:w-40 xl:h-40 mx-3 top-4 xl:top-7"
+                  className="relative w-28 h-28 xl:w-36 xl:h-36 mx-4 top-5 xl:top-9"
                   variants={logoVariants}
                   initial="initial"
                   animate="animate"
