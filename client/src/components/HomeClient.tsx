@@ -550,7 +550,7 @@ Action: Item added to cart for checkout.
           </MotionContainer>
         </section>
       </div>
-      {/* Journals Section */}
+      {/* Blogs Section */}
       <div className="bg-pattern">
         <section className="py-20 ">
           <MotionContainer className=" mx-auto px-4" stagger>
@@ -558,7 +558,7 @@ Action: Item added to cart for checkout.
               className="text-3xl md:text-4xl text-center mb-4"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              The Cheese Journal
+              The Cheese Blog
             </MotionHeading>
             <MotionText className="text-center text-text-secondary max-w-2xl mx-auto mb-12">
               Stories of tradition, craft, and the slow art of affinage from the

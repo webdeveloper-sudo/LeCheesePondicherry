@@ -10,7 +10,7 @@ import DecorativeWrapper from "@/components/DecorativeWrapper";
 import LoaderComponent from "@/components/Loader";
 import ToastContainer from "@/components/ToastContainer";
 import { CartProvider } from "@/context/CartContext";
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation, useParams } from "react-router-dom";
 import { SHOP_PATH } from "@/seo/seoConfig";
 import { API_BASE_URL } from "@/config";
 
@@ -51,6 +51,12 @@ const TestimonialsPage = lazy(() => import("./pages/portfolio/TestimonialsPage")
 const AchievementsPage = lazy(() => import("./pages/portfolio/Achievements"));
 const CheeseCookingChallengePage = lazy(() => import("@/pages/challenge/CheeseCookingChallengePage"));
 const CookingChallengeLeaderboardPage = lazy(() => import("@/pages/challenge/CookingChallengeLeaderboardPage"));
+
+/** Blog posts used to live under /stories. */
+function OldBlogUrl() {
+  const { slug } = useParams();
+  return <Navigate to={slug ? `/blogs/${slug}` : "/blogs"} replace />;
+}
 
 export default function App() {
   const location = useLocation();
@@ -146,8 +152,12 @@ export default function App() {
           <Route path="/products/:slug" element={<ProductPage />} />
           <Route path="/refund-policy" element={<RefundPolicyPage />} />
           <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
-          <Route path="/stories" element={<AllBlogs />} />
-          <Route path="/stories/:slug" element={<SingleBlogDetails />} />
+          <Route path="/blogs" element={<AllBlogs />} />
+          <Route path="/blogs/:slug" element={<SingleBlogDetails />} />
+          {["/stories", "/journal", "/journals", "/blog"].flatMap((old) => [
+            <Route key={old} path={old} element={<OldBlogUrl />} />,
+            <Route key={`${old}/:slug`} path={`${old}/:slug`} element={<OldBlogUrl />} />,
+          ])}
           <Route path="/terms-of-service" element={<TermsPage />} />
           <Route path="/terms" element={<Navigate to="/terms-of-service" replace />} />
           <Route path="/portfolio/facility" element={<OurFacilityPage />} />

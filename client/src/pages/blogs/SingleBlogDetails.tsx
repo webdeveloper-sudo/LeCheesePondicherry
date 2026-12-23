@@ -1,4 +1,6 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, Navigate } from "react-router-dom";
+import Seo from "@/components/Seo";
+import { SITE_NAME, SITE_URL } from "@/seo/seoConfig";
 import BlogSidebar from "./components/BlogSidebar";
 import heroImage from "@/assets/images/hero-cheese-board.webp";
 import { useEffect, useState } from "react";
@@ -15,7 +17,8 @@ import {
   Linkedin,
   Loader,
 } from "lucide-react";
-import ReactMarkdown from "react-markdown";
+import BlogContent from "./components/BlogContent";
+import { BLOG_REDIRECTS, blogSchema, getBlogSeo } from "@/seo/blogSeo";
 import { blogs as staticBlogs } from "@/data/blogs";
 import { FETCH_MODE } from "@/config";
 import { useCart } from "@/context/CartContext";
@@ -26,6 +29,7 @@ interface Blog {
   title: string;
   slug?: string;
   content: string;
+  excerpt?: string;
   image: string;
   category: string;
   date: string;
@@ -55,6 +59,8 @@ export default function SingleBlogDetails() {
     setLoading(false);
   }, [slug, allBlogs, cartLoading]);
 
+  if (slug && BLOG_REDIRECTS[slug]) return <Navigate to={`/blogs/${BLOG_REDIRECTS[slug]}`} replace />;
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FAF7F2]">
@@ -67,13 +73,13 @@ export default function SingleBlogDetails() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#FAF7F2]">
         <h1 className="text-4xl font-bold text-brand-green mb-4">
-          Story Not Found
+          Blog Not Found
         </h1>
         <Link
-          to="/stories"
+          to="/blogs"
           className="text-[#C9A961] font-bold hover:underline"
         >
-          ← Back to Stories
+          ← Back to Blogs
         </Link>
       </div>
     );
@@ -85,8 +91,20 @@ export default function SingleBlogDetails() {
   const nextPost =
     currentIndex < allBlogs.length - 1 ? allBlogs[currentIndex + 1] : null;
 
+  // Gallery images that are not already part of the text
+  const gallery = (blog.gallery || []).filter((img) => !blog.content.includes(img));
+  const pageSeo = getBlogSeo(blog.slug);
+
   return (
     <>
+      <Seo
+        title={pageSeo?.title || `${blog.title} | ${SITE_NAME}`}
+        description={pageSeo?.description || blog.excerpt}
+        path={`/blogs/${blog.slug || slug}`}
+        ogType="article"
+        ogImage={blog.image.startsWith("/") ? `${SITE_URL}${blog.image}` : blog.image}
+        schema={pageSeo ? blogSchema(pageSeo, blog.content) : undefined}
+      />
       {/* Full-screen pattern background - covers entire body */}
       <div className="fixed inset-0 bg-pattern -z-10" />
 
@@ -123,89 +141,22 @@ export default function SingleBlogDetails() {
               {/* Main Content Area */}
               <div className="lg:col-span-3">
                 <div className="rounded-2xl overflow-hidden shadow-sm border border-gray-100 p-6 md:p-10 mb-10 bg-white/90 backdrop-blur-sm">
-                  {/* Main Image */}
-                  <div className="rounded-xl overflow-hidden mb-10 shadow-lg">
-                    <img
-                      src={blog.image}
-                      alt={blog.title}
-                      className="w-full h-auto object-cover max-h-[500px]"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                    />
-                  </div>
+                  {/* Main Image, unless the text already shows it */}
+                  {!blog.content.includes(blog.image) && (
+                    <div className="rounded-xl overflow-hidden mb-10 shadow-lg">
+                      <img
+                        src={blog.image}
+                        alt={blog.title}
+                        className="w-full h-auto object-cover max-h-[500px]"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
 
                   {/* Content */}
                   <div className="prose prose-slate max-w-none prose-headings:font-heading prose-headings:text-[#1A1A1A] prose-p:text-gray-600 prose-p:leading-relaxed prose-p:mb-6">
-                    <ReactMarkdown
-                      components={{
-                        h1: ({ children }) => (
-                          <h1 className="text-3xl font-bold text-[#1A1A1A] mt-10 mb-4 pb-2 border-b border-gray-100">
-                            {children}
-                          </h1>
-                        ),
-                        h2: ({ children }) => (
-                          <h2 className="text-2xl font-bold text-[#1A1A1A] mt-10 mb-4 pb-2 border-b border-gray-100">
-                            {children}
-                          </h2>
-                        ),
-                        h3: ({ children }) => (
-                          <h3 className="text-xl font-bold text-[#1A1A1A] mt-8 mb-3">
-                            {children}
-                          </h3>
-                        ),
-                        h4: ({ children }) => (
-                          <h4 className="text-lg font-bold text-[#1A1A1A] mt-6 mb-2">
-                            {children}
-                          </h4>
-                        ),
-                        p: ({ children }) => (
-                          <p className="text-gray-600 leading-relaxed mb-6">
-                            {children}
-                          </p>
-                        ),
-                        ul: ({ children }) => (
-                          <ul className="list-disc list-outside pl-6 mb-6 space-y-2 text-gray-600">
-                            {children}
-                          </ul>
-                        ),
-                        ol: ({ children }) => (
-                          <ol className="list-decimal list-outside pl-6 mb-6 space-y-2 text-gray-600">
-                            {children}
-                          </ol>
-                        ),
-                        li: ({ children }) => (
-                          <li className="text-gray-600 leading-relaxed">
-                            {children}
-                          </li>
-                        ),
-                        strong: ({ children }) => (
-                          <strong className="font-bold text-[#1A1A1A]">
-                            {children}
-                          </strong>
-                        ),
-                        em: ({ children }) => (
-                          <em className="italic text-gray-600">{children}</em>
-                        ),
-                        blockquote: ({ children }) => (
-                          <blockquote className="border-l-4 border-[#C9A961] pl-6 my-6 italic text-gray-500">
-                            {children}
-                          </blockquote>
-                        ),
-                        hr: () => (
-                          <hr className="my-8 border-t border-gray-100" />
-                        ),
-                        a: ({ href, children }) => (
-                          <a
-                            href={href}
-                            className="text-brand-green underline hover:text-[#C9A961] transition-colors"
-                          >
-                            {children}
-                          </a>
-                        ),
-                      }}
-                    >
-                      {blog.content}
-                    </ReactMarkdown>
+                    <BlogContent content={blog.content} title={blog.title} />
                   </div>
 
                   {/* Quote */}
@@ -224,9 +175,9 @@ export default function SingleBlogDetails() {
                   )}
 
                   {/* Secondary Images Grid */}
-                  {blog.gallery && blog.gallery.length >= 2 && (
+                  {gallery.length >= 2 && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-10">
-                      {blog.gallery.map((img, idx) => (
+                      {gallery.map((img, idx) => (
                         <div
                           key={idx}
                           className="rounded-xl overflow-hidden shadow-sm"
@@ -253,7 +204,7 @@ export default function SingleBlogDetails() {
                         blog.tags.map((tag) => (
                           <Link
                             key={tag}
-                            to="/stories"
+                            to="/blogs"
                             className="px-3 py-1.5 bg-gray-50 text-gray-500 text-[12px] border border-gray-300 rounded hover:bg-brand-green hover:text-white transition-all"
                           >
                             {tag}
@@ -281,7 +232,7 @@ export default function SingleBlogDetails() {
                 <div className="flex flex-col md:flex-row gap-4 mb-10">
                   {prevPost && (
                     <Link
-                      to={`/stories/${prevPost.slug || prevPost.id}`}
+                      to={`/blogs/${prevPost.slug || prevPost.id}`}
                       className="flex-1 bg-white/90 p-6 border border-green-800 rounded-2xl border border-gray-100 flex items-center gap-4 hover:shadow-md transition-all group backdrop-blur-sm"
                     >
                       <div className="p-2 bg-gray-50 rounded-lg text-[#C9A961] group-hover:bg-[#C9A961] group-hover:text-white transition-all">
@@ -299,7 +250,7 @@ export default function SingleBlogDetails() {
                   )}
                   {nextPost && (
                     <Link
-                      to={`/stories/${nextPost.slug || nextPost.id}`}
+                      to={`/blogs/${nextPost.slug || nextPost.id}`}
                       className="flex-1 bg-white/90 p-6 rounded-2xl border border-green-800 flex items-center justify-end text-right gap-4 hover:shadow-md transition-all group backdrop-blur-sm"
                     >
                       <div>

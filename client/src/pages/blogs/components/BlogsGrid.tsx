@@ -35,7 +35,7 @@ export const BlogsGrid = () => {
   if (blogs.length === 0) {
     return (
       <div className="text-center py-20 text-gray-500">
-        <p>No stories found yet. Check back soon!</p>
+        <p>No blogs found yet. Check back soon!</p>
       </div>
     );
   }
@@ -50,7 +50,7 @@ export const BlogsGrid = () => {
           {blogs.map((story: any) => (
             <motion.div key={story._id} variants={fadeUp}>
               <Link
-                to={`/stories/${story.slug}`}
+                to={`/blogs/${story.slug}`}
                 className="soft-card overflow-hidden group h-full flex flex-col"
               >
                 <div className="aspect-[16/10] relative overflow-hidden bg-gray-200">

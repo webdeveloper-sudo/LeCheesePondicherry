@@ -187,14 +187,14 @@ const MENU_PAGES: PageDefinition[] = [
   },
   {
     pageKey: "/stories",
-    pageName: "Journal / Stories",
+    pageName: "Blogs",
     defaultVariant: "BannerAndBreadCrumb",
-    defaultTitle: "The Cheese Journal",
+    defaultTitle: "The Cheese Blog",
     defaultSlides: [
       {
         image: DEFAULT_BANNER.large,
         mobileImage: DEFAULT_BANNER.mobile,
-        title: "The Cheese Journal",
+        title: "The Cheese Blog",
       },
     ],
   },

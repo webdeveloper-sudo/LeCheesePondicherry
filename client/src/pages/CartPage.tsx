@@ -627,8 +627,8 @@ export default function CartPage() {
                           <Gift size={13} />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-xs font-bold truncate">
-                            <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#D5C7B5] text-[#2B1B17] mr-1.5">
+                          <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs font-bold">
+                            <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#D5C7B5] text-[#2B1B17]">
                               {settings?.firstTimeOffer?.couponCode || "LPCPONGAL15"}
                             </span>
                             <span>UP TO {settings?.firstTimeOffer?.discountPercent || 15}% OFF, ONE USE</span>
@@ -663,8 +663,8 @@ export default function CartPage() {
                           <Sparkles size={13} />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-xs font-bold truncate">
-                            <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-yellow-200 text-yellow-900 mr-1.5">
+                          <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs font-bold">
+                            <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-yellow-200 text-yellow-900">
                               {settings.couponName}
                             </span>
                             <span>{settings.discountRate}% OFF FLASH SALE</span>

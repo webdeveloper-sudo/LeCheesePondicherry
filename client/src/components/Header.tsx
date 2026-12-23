@@ -138,7 +138,7 @@ export default function Header({ settings, isFlashSaleActive }: HeaderProps) {
     },
     // { href: "/cheese-cooking-challenge", label: "Contest 🛵", isContest: true },
     { href: "/wholesale", label: "Wholesale" },
-    { href: "/stories", label: "Journal" },
+    { href: "/blogs", label: "Blogs" },
     { href: "/contact", label: "Contact" },
   ];
 

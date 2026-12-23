@@ -13,6 +13,9 @@ export interface PageSeo {
   ogTitle?: string;
   ogDescription?: string;
   path: string;
+  /** Path of the share image, e.g. "/images/x.webp". */
+  image?: string;
+  ogType?: string;
   schema?: object;
 }
 

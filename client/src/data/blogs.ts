@@ -6,6 +6,9 @@ import babySwissTexture from "@/assets/images/products/LE PONDICHERRY CHEESE_PAC
 import daddySwissTexture from "@/assets/images/products/LE PONDICHERRY CHEESE_PACKEGING/DADDY SWISS/DADDY SWISS_Side_result.webp";
 import granaCherryTexture from "@/assets/images/products/LE PONDICHERRY CHEESE_PACKEGING/GRANA CHERY/GRANA CHERY_Side_result.webp";
 
+import cheeseMaking from "@/assets/content/blogs/artisanal-cheese-making-process.md?raw";
+import { BLOG_SEO } from "@/seo/blogSeo";
+
 export interface BlogPost {
   id: string;
   title: string;
@@ -29,82 +32,17 @@ export interface BlogPost {
 
 export const blogs: BlogPost[] = [
   {
-    id: "farm-to-fromage",
-    title: "From Farm to Fromage: The Art Behind Artisanal Cheese",
-    date: "May 12, 2024",
+    id: BLOG_SEO[0].slug,
+    title: BLOG_SEO[0].headline,
+    date: "December 23, 2026",
     author: "Admin",
     authorRole: "Master Cheesemaker",
-    authorImage: "/images/team/chef-1.webp",
-    category: "Tradition",
-    image: agedPondyOrange,
-    excerpt:
-      "In a world of mass-produced dairy, true artisanal cheese stands apart. It is not simply a food product — it is a craft shaped by patience, science, and tradition...",
-    tags: ["Artisan", "Farm", "Tradition", "Pondicherry"],
-    gallery: [
-      agedPondyOrange,
-      classicBrie,
-      kombuchaRind,
-      babySwissTexture,
-      daddySwissTexture,
-      granaCherryTexture,
-    ],
-    quote: {
-      text: "Just as fine wine reflects its terroir, great cheese reflects the land, the animals, and the people behind it.",
-      author: "Le Pondicherry Cheese",
-    },
-    content: `In a world of mass-produced dairy, true artisanal cheese stands apart. It is not simply a food product — it is a craft shaped by patience, science, and tradition.
-
-At **Le Pondicherry Cheese**, every wheel, block, and pearl of cheese begins with a single principle: exceptional milk creates exceptional cheese.
-
-Nestled in the coastal heritage region of Pondicherry, our cheese-making philosophy combines responsible dairy farming with refined European cheese traditions. The result is cheese that tells a story — from pasture to plate.
-
-## The Foundation: Exceptional Milk
-
-The soul of great cheese lies in the milk.
-
-Our cheeses are crafted using **fresh, locally sourced cow's milk** collected daily from trusted farms in and around Pondicherry. The milk is produced from **grass-fed cattle**, raised with ethical livestock practices that prioritize animal welfare and natural feeding.
-
-This approach ensures milk that is naturally rich in flavour, protein, and nutrients — creating the perfect base for artisanal cheese-making.
-
-Just as fine wine reflects its terroir, great cheese reflects the land, the animals, and the people behind it.
-
-## Craft Over Speed: The Artisanal Process
-
-Unlike industrial cheese production, artisanal cheese making is intentionally slow.
-
-At **Le Pondicherry Cheese**, each batch follows a carefully controlled process designed to preserve flavour, texture, and authenticity.
-
-The journey begins with gentle heating and the addition of natural cultures that develop the cheese's unique flavour profile. The milk is then transformed into curds, which are cut and stirred to achieve the ideal consistency.
-
-After shaping and pressing, select varieties are aged under controlled conditions — allowing time to deepen flavour and create the distinctive textures that define premium cheese.
-
-Time is not an obstacle in this process; it is an ingredient.
-
-## Purity in Every Bite
-
-In a marketplace filled with additives and stabilisers, we believe simplicity creates the best results.
-
-Our cheeses are made with fresh milk, natural cultures, traditional methods, and careful ageing — and nothing more. No preservatives. No artificial flavouring. No unnecessary additives.
-
-This commitment to purity allows the natural character of the milk to shine through in every bite.
-
-## A Global Tradition, Crafted Locally
-
-From Swiss-inspired cheeses to Mediterranean classics and Italian favourites, our collection reflects global cheese traditions — crafted with Indian milk and local expertise.
-
-Each variety brings a distinct culinary experience: Mozzarella for perfect stretch on pizzas, Halloumi for golden grilling, Swiss cheeses for creamy nuttiness, Feta and Ricotta for Mediterranean elegance, and Paneer for everyday Indian cuisine.
-
-This diverse range allows chefs, restaurants, and home cooks to explore international flavours while supporting locally crafted dairy.
-
-## A Future Built on Craft and Integrity
-
-As part of **Comatha Agro & Dairy Enterprises Private Limited**, Le Pondicherry Cheese represents a broader vision — to create a dairy enterprise where responsible farming meets modern dairy innovation.
-
-By combining **farm-origin authenticity**, **advanced dairy processing**, and **artisan craftsmanship**, we continue to build a brand rooted in quality, trust, and taste.
-
-Because great cheese is never rushed. It is nurtured.
-
-True cheese is more than an ingredient — it is an experience shaped by time, tradition, and care. And every slice of **Le Pondicherry Cheese** carries the story of responsible farming, patient craftsmanship, and a passion for dairy excellence.`,
+    category: "Cheesemaking",
+    image: BLOG_SEO[0].image,
+    excerpt: BLOG_SEO[0].description,
+    content: cheeseMaking,
+    gallery: Array.from(cheeseMaking.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g), (m) => m[1]),
+    tags: ["Artisanal Cheese", "Cheesemaking", "Fresh Cheese", "Aged Cheese"],
     relatedPosts: ["rise-of-artisanal", "craft-of-ageing"],
   },
   {
@@ -176,7 +114,7 @@ This evolving food culture creates exciting opportunities for artisanal cheese p
 The future of cheese in India will not be defined by mass production — but by craftsmanship, authenticity, and quality.
 
 Great cheese reflects the harmony between **nature, science, and time**. As consumers continue to value authenticity and flavour, artisanal cheeses will play an increasingly important role in India's evolving culinary story.`,
-    relatedPosts: ["farm-to-fromage", "craft-of-ageing"],
+    relatedPosts: [BLOG_SEO[0].slug, "craft-of-ageing"],
   },
   {
     id: "craft-of-ageing",
@@ -247,7 +185,7 @@ Fresh cheeses like **Mozzarella, Ricotta, and Paneer** offer lightness and delic
 At **Le Pondicherry Cheese**, this balance allows chefs, restaurants, and home cooks to explore a full spectrum of flavours — from clean, milky freshness to bold, matured depth.
 
 Cheese ageing is a beautiful reminder that some of the finest things in life require patience. With time, care, and craftsmanship, simple milk evolves into something remarkable — rich in flavour, texture, and tradition.`,
-    relatedPosts: ["farm-to-fromage", "chef-cheese-guide"],
+    relatedPosts: [BLOG_SEO[0].slug, "chef-cheese-guide"],
   },
   {
     id: "chef-cheese-guide",

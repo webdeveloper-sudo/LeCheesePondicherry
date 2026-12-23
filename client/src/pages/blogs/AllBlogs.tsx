@@ -6,8 +6,9 @@ export default function AllBlogs() {
     <div className="min-h-screen bg-pattern">
       {/* Dynamic Hero Banner */}
       <DynamicPageBanner
+        // The banner is saved under this key in the admin panel; it is not the page URL
         pageKey="/stories"
-        fallbackTitle="The Cheese Journal"
+        fallbackTitle="The Cheese Blog"
         fallbackVariant="BannerAndBreadCrumb"
       />
 

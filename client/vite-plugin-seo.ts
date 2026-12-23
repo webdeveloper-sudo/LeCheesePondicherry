@@ -19,6 +19,7 @@ import {
   legacyProductSlugs,
   type PageSeo,
 } from "./src/seo/seoConfig";
+import { BLOG_REDIRECTS, BLOG_SEO, BLOGS_PATH, blogSchema } from "./src/seo/blogSeo";
 
 // Public, indexable routes without their own SEO entry (listed in the sitemap only).
 const OTHER_PUBLIC_ROUTES = [
@@ -28,7 +29,7 @@ const OTHER_PUBLIC_ROUTES = [
   "/process",
   "/faq",
   "/gifts",
-  "/stories",
+  "/blogs",
   "/portfolio/facility",
   "/portfolio/gallery",
   "/portfolio/testimonials",
@@ -58,11 +59,12 @@ function renderPage(shell: string, page: PageSeo): string {
     meta("name", "keywords", page.keywords) +
     `  <link rel="canonical" href="${escapeAttr(url)}" />\n` +
     meta("property", "og:locale", "en_US") +
-    meta("property", "og:type", "website") +
+    meta("property", "og:type", page.ogType || "website") +
     meta("property", "og:site_name", SITE_NAME) +
     meta("property", "og:title", page.ogTitle || page.title) +
     meta("property", "og:description", page.ogDescription || page.description) +
     meta("property", "og:url", url) +
+    meta("property", "og:image", page.image && `${SITE_URL}${page.image}`) +
     (page.schema
       ? `  <script type="application/ld+json" data-seo="page-schema">${JSON.stringify(page.schema).replace(/</g, "\\u003c")}</script>\n`
       : "");
@@ -72,6 +74,17 @@ function renderPage(shell: string, page: PageSeo): string {
     .replace(/\s*<title>[\s\S]*?<\/title>/, "")
     .replace(/\s*<meta\s+(?:name="(?:description|keywords)"|property="og:[^"]+")[\s\S]*?\/?>/g, "");
   return stripped.replace("</head>", `${head}</head>`);
+}
+
+// A dist/blogs/ folder would hide the /blogs page itself on Apache, so blog posts are files in the root.
+const pageFile = (page: string) =>
+  page === "/" ? "index.html" : `${page.slice(1).replace(new RegExp(`^${BLOGS_PATH.slice(1)}/`), "blog-post-")}.html`;
+
+function blogPages(root: string): PageSeo[] {
+  return BLOG_SEO.map((seo) => {
+    const content = fs.readFileSync(path.join(root, `src/assets/content/blogs/${seo.slug}.md`), "utf8").replace(/\r\n/g, "\n");
+    return { ...seo, ogType: "article", schema: blogSchema(seo, content) };
+  });
 }
 
 function renderHtaccess(prerenderedPaths: string[]): string {
@@ -111,6 +124,14 @@ DirectoryIndex index.html
   RewriteRule ^return/?$ /return-policy [R=301,L]
 ${legacy}
 
+  # Blog: /stories, /journal and /blog -> /blogs
+${Object.entries(BLOG_REDIRECTS)
+  .map(([oldSlug, slug]) => `  RewriteRule ^(?:stories|journals?|blogs?)/${escapeRegex(oldSlug)}/?$ ${BLOGS_PATH}/${slug} [R=301,L]`)
+  .join("\n")}
+  RewriteRule ^(?:stories|journals?|blog)/(.+?)/?$ ${BLOGS_PATH}/$1 [R=301,L]
+  RewriteRule ^(?:stories|journals?|blog)/?$ ${BLOGS_PATH} [R=301,L]
+${BLOG_SEO.map((b) => `  RewriteRule ^${escapeRegex(b.path.slice(1))}/?$ /${pageFile(b.path)} [L]`).join("\n")}
+
   # Prerendered SEO pages (${prerenderedPaths.length}): /buy-cheese-online -> /buy-cheese-online.html
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^(.+?)/?$ /$1.html [L]
@@ -139,10 +160,12 @@ function renderRobots(): string {
 
 export default function seoPrerender(): Plugin {
   let outDir = "dist";
+  let root = "";
   return {
     name: "seo-prerender",
     apply: "build",
     configResolved(config) {
+      root = config.root;
       outDir = path.resolve(config.root, config.build.outDir);
     },
     closeBundle() {
@@ -150,10 +173,9 @@ export default function seoPrerender(): Plugin {
       const shell = fs.readFileSync(shellPath, "utf8");
       fs.writeFileSync(path.join(outDir, "200.html"), shell);
 
-      const pages: PageSeo[] = [HOME_SEO, SHOP_SEO, ...allProductSeo()];
+      const pages: PageSeo[] = [HOME_SEO, SHOP_SEO, ...allProductSeo(), ...blogPages(root)];
       for (const page of pages) {
-        const file = page.path === "/" ? "index.html" : `${page.path.slice(1)}.html`;
-        const target = path.join(outDir, file);
+        const target = path.join(outDir, pageFile(page.path));
         fs.mkdirSync(path.dirname(target), { recursive: true });
         fs.writeFileSync(target, renderPage(shell, page));
       }

@@ -20,6 +20,8 @@ interface BlogSidebarProps {
 export default function BlogSidebar({ blogs = [] }: BlogSidebarProps) {
   const categories = Array.from(new Set(blogs.map((b) => b.category)));
   const allTags = Array.from(new Set(blogs.flatMap((b) => b.tags)));
+  // "December 23, 2026" -> "December 2026"
+  const archives = Array.from(new Set(blogs.map((b) => (b.date || "").replace(/\s\d{1,2},/, "")).filter(Boolean)));
   const recentPosts = blogs.slice(0, 3);
   const galleryItems = blogs.flatMap((b) => b.gallery || []).slice(0, 6);
 
@@ -46,7 +48,7 @@ export default function BlogSidebar({ blogs = [] }: BlogSidebarProps) {
           {categories.map((category) => (
             <li key={category}>
               <Link
-                to="/stories"
+                to="/blogs"
                 className="flex items-center justify-between group text-gray-600 hover:text-brand-green transition-all"
               >
                 <span className="flex items-center gap-2">
@@ -62,16 +64,16 @@ export default function BlogSidebar({ blogs = [] }: BlogSidebarProps) {
         </ul>
       </div>
 
-      {/* Archives - Static for now as usually requires date parsing aggregation */}
+      {/* Archives */}
       <div>
         <h3 className="text-xl font-bold mb-6 pb-2 border-b-2 border-gray-100 text-[#1A1A1A] font-heading">
           Archives
         </h3>
         <ul className="space-y-3">
-          {["May 2024", "April 2024"].map((archive) => (
+          {archives.map((archive) => (
             <li key={archive}>
               <Link
-                to="/stories"
+                to="/blogs"
                 className="flex items-center gap-2 text-gray-600 hover:text-brand-green transition-all"
               >
                 <ChevronRight size={14} className="text-[#C9A961]" />
@@ -91,7 +93,7 @@ export default function BlogSidebar({ blogs = [] }: BlogSidebarProps) {
           {recentPosts.map((post) => (
             <Link
               key={post._id || post.id}
-              to={`/stories/${post.slug || post.id}`}
+              to={`/blogs/${post.slug || post.id}`}
               className="flex gap-4 group"
             >
               <div className="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
@@ -129,7 +131,7 @@ export default function BlogSidebar({ blogs = [] }: BlogSidebarProps) {
             >
               <img
                 src={item}
-                alt={`Le Pondicherry Cheese journal gallery image ${idx + 1}`}
+                alt={`Le Pondicherry Cheese blog gallery image ${idx + 1}`}
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 referrerPolicy="no-referrer"
                 loading="lazy"
@@ -148,7 +150,7 @@ export default function BlogSidebar({ blogs = [] }: BlogSidebarProps) {
           {allTags.map((tag) => (
             <Link
               key={tag}
-              to="/stories"
+              to="/blogs"
               className="px-4 py-1.5 bg-white border border-gray-100 text-gray-500 hover:bg-brand-green hover:text-white hover:border-brand-green text-xs font-bold rounded-md transition-all shadow-sm"
             >
               {tag}

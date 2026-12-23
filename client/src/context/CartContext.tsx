@@ -195,7 +195,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
               ...b,
               id: b._id,
               slug: b.slug || b._id,
-            }));
+            }))
+            // Dates are stored as text ("May 12, 2024"), so the server cannot sort them
+            .sort((a: any, b: any) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
           setAllBlogs(publishedBlogs);
         }
       } catch (blogErr: any) {
