@@ -43,6 +43,7 @@ describe("FirstTimeOfferPopup", () => {
 
   it("sends guests to login, then opens again once logged in", async () => {
     await open();
+    expect(screen.getByText(/here & log in to unlock your code/)).toBeTruthy();
     await clickBanner();
     expect(screen.getByText("login ?redirect=%2Fbuy-cheese-online")).toBeTruthy();
     expect(sessionStorage.getItem("activeCouponCode")).toBeNull();
@@ -60,7 +61,9 @@ describe("FirstTimeOfferPopup", () => {
       data: { success: true, data: { couponCode: "LPCPONGAL15", discountPercent: 10, discountAmount: 100, type: "first_time" } },
     } as any);
     await open();
+    expect(screen.getByText(/here to reveal your coupon code/)).toBeTruthy();
     await clickBanner();
+    expect(screen.queryByText(/here to reveal/)).toBeNull();
     expect(screen.getByText("LPCPONGAL15")).toBeTruthy();
     expect(screen.getByText("10% OFF your order")).toBeTruthy();
     expect(screen.getByText("Copy")).toBeTruthy();

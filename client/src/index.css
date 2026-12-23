@@ -382,6 +382,26 @@ body {
   animation-play-state: paused;
 }
 
+/* Festive popup: hints that the banner can be clicked (transform and opacity only, so they stay smooth) */
+@keyframes offer-ring {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(1.14, 1.7); opacity: 0; }
+}
+
+@keyframes offer-shine {
+  0% { transform: translateX(-100%) skewX(-20deg); }
+  55%, 100% { transform: translateX(400%) skewX(-20deg); }
+}
+
+@keyframes offer-tap {
+  0%, 60%, 100% { transform: translateY(35%); }
+  30% { transform: translateY(-5%) scale(0.88); }
+}
+
+.offer-ring { opacity: 0; animation: offer-ring 1.6s ease-out infinite; }
+.offer-shine { transform: translateX(-100%); animation: offer-shine 2.4s ease-in-out infinite; }
+.offer-tap { transform: translateY(35%); animation: offer-tap 1.6s ease-in-out infinite; }
+
 @keyframes gradientBG {
   0% {
     background-position: 0% 50%;

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Copy, X } from "lucide-react";
+import { Check, Copy, Pointer, X } from "lucide-react";
 import banner from "@/assets/images/bg-elements/pongal-banner.webp";
 import bannerAvif from "@/assets/images/bg-elements/pongal-banner.avif";
 import bannerMobile from "@/assets/images/bg-elements/pongal-banner-mobile.webp";
@@ -133,7 +133,7 @@ export default function FirstTimeOfferPopup() {
             transition={{ duration: 0.25 }}
             className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto overflow-x-hidden rounded-xl bg-[#5A0B1C] shadow-2xl [--min-w:20rem] [--ratio:1.953] max-md:portrait:[--min-w:16rem] max-md:portrait:[--ratio:0.75]"
             // As wide as fits while the whole banner (and the coupon below it) stays on screen
-            style={{ width: `min(100%, 72rem, calc((100dvh - ${hasPanel ? 11 : 2}rem) * var(--ratio)))`, minWidth: "min(100%, var(--min-w))" }}
+            style={{ width: `min(100%, 72rem, calc((100dvh - ${hasPanel ? 11 : 5}rem) * var(--ratio)))`, minWidth: "min(100%, var(--min-w))" }}
           >
             <button
               type="button"
@@ -149,21 +149,53 @@ export default function FirstTimeOfferPopup() {
               onClick={handleBannerClick}
               disabled={checking}
               aria-label="Claim your festive offer"
-              className={`block w-full ${offer ? "cursor-default" : "cursor-pointer"} ${checking ? "opacity-70" : ""}`}
+              className={`group relative block w-full rounded-none ${offer ? "cursor-default" : "cursor-pointer"} ${checking ? "opacity-70" : ""}`}
             >
-              {/* Upright phones get the portrait design; same condition as --ratio above */}
-              <picture>
-                <source media={PHONE} type="image/avif" srcSet={bannerMobileAvif} width={1080} height={1440} />
-                <source media={PHONE} srcSet={bannerMobile} width={1080} height={1440} />
-                <source type="image/avif" srcSet={bannerAvif} />
-                <img
-                  src={banner}
-                  width={1920}
-                  height={983}
-                  alt="New Year & Pongal Celebration Offer: new customers 15% off, returning customers 10% off. Valid until 31 January."
-                  className="block h-auto w-full"
-                />
-              </picture>
+              <span className="relative block overflow-hidden">
+                {/* Upright phones get the portrait design; same condition as --ratio above */}
+                <picture>
+                  <source media={PHONE} type="image/avif" srcSet={bannerMobileAvif} width={1080} height={1440} />
+                  <source media={PHONE} srcSet={bannerMobile} width={1080} height={1440} />
+                  <source type="image/avif" srcSet={bannerAvif} />
+                  <img
+                    src={banner}
+                    width={1920}
+                    height={983}
+                    alt="New Year & Pongal Celebration Offer: new customers 15% off, returning customers 10% off. Valid until 31 January."
+                    className="block h-auto w-full"
+                  />
+                </picture>
+                {/* Shows that the banner can be clicked; sits exactly on the golden button drawn in each design */}
+                {!hasPanel && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-[65.7%] top-[81.6%] h-[6.2%] w-[23%] max-md:portrait:left-[25.4%] max-md:portrait:top-[90.1%] max-md:portrait:h-[4.2%] max-md:portrait:w-[49.2%]"
+                  >
+                    <span className="offer-ring absolute inset-0 rounded-full border-2 border-[#FCE7A6]" />
+                    <span className="offer-ring absolute inset-0 rounded-full border-2 border-[#FCE7A6] [animation-delay:0.8s]" />
+                    <span className="absolute inset-0 overflow-hidden rounded-full">
+                      <span className="offer-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+                    </span>
+                    <Pointer className="offer-tap absolute right-[2%] top-1/2 h-8 w-8 fill-white text-[#5A0B1C] drop-shadow-lg md:h-10 md:w-10" strokeWidth={1.5} />
+                  </span>
+                )}
+              </span>
+              {!hasPanel && (
+                <span className="flex h-12 items-center justify-center gap-2 bg-gradient-to-b from-[#FCE7A6] via-[#F1C75B] to-[#D9A02F] px-3 text-sm font-bold text-[#2B0A10] transition group-hover:brightness-110 sm:text-base">
+                  <Pointer size={18} className="shrink-0" />
+                  <span>
+                    {checking ? (
+                      "Getting your code…"
+                    ) : (
+                      <>
+                        <span className="md:hidden">Tap</span>
+                        <span className="hidden md:inline">Click</span>
+                        {isAuthenticated() ? " here to reveal your coupon code" : " here & log in to unlock your code"}
+                      </>
+                    )}
+                  </span>
+                </span>
+              )}
             </button>
 
             <div aria-live="polite">
