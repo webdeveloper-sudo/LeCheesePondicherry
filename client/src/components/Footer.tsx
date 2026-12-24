@@ -158,6 +158,14 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
+                    to="/blog"
+                    className="hover:text-brand-gold-subtle transition-colors"
+                  >
+                    Blogs
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     to="/process"
                     className="hover:text-brand-gold-subtle transition-colors"
                   >

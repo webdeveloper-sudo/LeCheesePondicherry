@@ -29,7 +29,7 @@ const OTHER_PUBLIC_ROUTES = [
   "/process",
   "/faq",
   "/gifts",
-  "/blogs",
+  "/blog",
   "/portfolio/facility",
   "/portfolio/gallery",
   "/portfolio/testimonials",
@@ -76,7 +76,7 @@ function renderPage(shell: string, page: PageSeo): string {
   return stripped.replace("</head>", `${head}</head>`);
 }
 
-// A dist/blogs/ folder would hide the /blogs page itself on Apache, so blog posts are files in the root.
+// A dist/blog/ folder would hide the /blog page itself on Apache, so blog posts are files in the root.
 const pageFile = (page: string) =>
   page === "/" ? "index.html" : `${page.slice(1).replace(new RegExp(`^${BLOGS_PATH.slice(1)}/`), "blog-post-")}.html`;
 
@@ -124,12 +124,13 @@ DirectoryIndex index.html
   RewriteRule ^return/?$ /return-policy [R=301,L]
 ${legacy}
 
-  # Blog: /stories, /journal and /blog -> /blogs
+  # Blog: /stories and /journal -> /blog. Do not redirect /blogs here: /blog used to be redirected to it,
+  # and browsers that remember that would go round in circles. The React app moves /blogs to /blog.
 ${Object.entries(BLOG_REDIRECTS)
-  .map(([oldSlug, slug]) => `  RewriteRule ^(?:stories|journals?|blogs?)/${escapeRegex(oldSlug)}/?$ ${BLOGS_PATH}/${slug} [R=301,L]`)
+  .map(([oldSlug, slug]) => `  RewriteRule ^(?:stories|journals?|blog)/${escapeRegex(oldSlug)}/?$ ${BLOGS_PATH}/${slug} [R=301,L]`)
   .join("\n")}
-  RewriteRule ^(?:stories|journals?|blog)/(.+?)/?$ ${BLOGS_PATH}/$1 [R=301,L]
-  RewriteRule ^(?:stories|journals?|blog)/?$ ${BLOGS_PATH} [R=301,L]
+  RewriteRule ^(?:stories|journals?)/(.+?)/?$ ${BLOGS_PATH}/$1 [R=301,L]
+  RewriteRule ^(?:stories|journals?)/?$ ${BLOGS_PATH} [R=301,L]
 ${BLOG_SEO.map((b) => `  RewriteRule ^${escapeRegex(b.path.slice(1))}/?$ /${pageFile(b.path)} [L]`).join("\n")}
 
   # Prerendered SEO pages (${prerenderedPaths.length}): /buy-cheese-online -> /buy-cheese-online.html

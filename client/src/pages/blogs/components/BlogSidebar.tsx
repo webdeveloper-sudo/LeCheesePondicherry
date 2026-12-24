@@ -48,7 +48,7 @@ export default function BlogSidebar({ blogs = [] }: BlogSidebarProps) {
           {categories.map((category) => (
             <li key={category}>
               <Link
-                to="/blogs"
+                to="/blog"
                 className="flex items-center justify-between group text-gray-600 hover:text-brand-green transition-all"
               >
                 <span className="flex items-center gap-2">
@@ -73,7 +73,7 @@ export default function BlogSidebar({ blogs = [] }: BlogSidebarProps) {
           {archives.map((archive) => (
             <li key={archive}>
               <Link
-                to="/blogs"
+                to="/blog"
                 className="flex items-center gap-2 text-gray-600 hover:text-brand-green transition-all"
               >
                 <ChevronRight size={14} className="text-[#C9A961]" />
@@ -93,7 +93,7 @@ export default function BlogSidebar({ blogs = [] }: BlogSidebarProps) {
           {recentPosts.map((post) => (
             <Link
               key={post._id || post.id}
-              to={`/blogs/${post.slug || post.id}`}
+              to={`/blog/${post.slug || post.id}`}
               className="flex gap-4 group"
             >
               <div className="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
@@ -150,7 +150,7 @@ export default function BlogSidebar({ blogs = [] }: BlogSidebarProps) {
           {allTags.map((tag) => (
             <Link
               key={tag}
-              to="/blogs"
+              to="/blog"
               className="px-4 py-1.5 bg-white border border-gray-100 text-gray-500 hover:bg-brand-green hover:text-white hover:border-brand-green text-xs font-bold rounded-md transition-all shadow-sm"
             >
               {tag}

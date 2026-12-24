@@ -121,7 +121,7 @@ export default function BlogManagement() {
             <div
               key={blog._id}
               className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all group cursor-pointer"
-              onClick={() => window.open(`/blogs/${blog.slug}`, "_blank")}
+              onClick={() => window.open(`/blog/${blog.slug}`, "_blank")}
             >
               <div className="relative h-48 overflow-hidden">
                 <img

@@ -59,7 +59,7 @@ export default function SingleBlogDetails() {
     setLoading(false);
   }, [slug, allBlogs, cartLoading]);
 
-  if (slug && BLOG_REDIRECTS[slug]) return <Navigate to={`/blogs/${BLOG_REDIRECTS[slug]}`} replace />;
+  if (slug && BLOG_REDIRECTS[slug]) return <Navigate to={`/blog/${BLOG_REDIRECTS[slug]}`} replace />;
 
   if (loading) {
     return (
@@ -76,7 +76,7 @@ export default function SingleBlogDetails() {
           Blog Not Found
         </h1>
         <Link
-          to="/blogs"
+          to="/blog"
           className="text-[#C9A961] font-bold hover:underline"
         >
           ← Back to Blogs
@@ -100,7 +100,7 @@ export default function SingleBlogDetails() {
       <Seo
         title={pageSeo?.title || `${blog.title} | ${SITE_NAME}`}
         description={pageSeo?.description || blog.excerpt}
-        path={`/blogs/${blog.slug || slug}`}
+        path={`/blog/${blog.slug || slug}`}
         ogType="article"
         ogImage={blog.image.startsWith("/") ? `${SITE_URL}${blog.image}` : blog.image}
         schema={pageSeo ? blogSchema(pageSeo, blog.content) : undefined}
@@ -204,7 +204,7 @@ export default function SingleBlogDetails() {
                         blog.tags.map((tag) => (
                           <Link
                             key={tag}
-                            to="/blogs"
+                            to="/blog"
                             className="px-3 py-1.5 bg-gray-50 text-gray-500 text-[12px] border border-gray-300 rounded hover:bg-brand-green hover:text-white transition-all"
                           >
                             {tag}
@@ -232,7 +232,7 @@ export default function SingleBlogDetails() {
                 <div className="flex flex-col md:flex-row gap-4 mb-10">
                   {prevPost && (
                     <Link
-                      to={`/blogs/${prevPost.slug || prevPost.id}`}
+                      to={`/blog/${prevPost.slug || prevPost.id}`}
                       className="flex-1 bg-white/90 p-6 border border-green-800 rounded-2xl border border-gray-100 flex items-center gap-4 hover:shadow-md transition-all group backdrop-blur-sm"
                     >
                       <div className="p-2 bg-gray-50 rounded-lg text-[#C9A961] group-hover:bg-[#C9A961] group-hover:text-white transition-all">
@@ -250,7 +250,7 @@ export default function SingleBlogDetails() {
                   )}
                   {nextPost && (
                     <Link
-                      to={`/blogs/${nextPost.slug || nextPost.id}`}
+                      to={`/blog/${nextPost.slug || nextPost.id}`}
                       className="flex-1 bg-white/90 p-6 rounded-2xl border border-green-800 flex items-center justify-end text-right gap-4 hover:shadow-md transition-all group backdrop-blur-sm"
                     >
                       <div>

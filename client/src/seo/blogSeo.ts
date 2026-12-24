@@ -2,7 +2,7 @@
 // so this file must not import images or other assets.
 import { SITE_NAME, SITE_URL, type PageSeo } from "./seoConfig";
 
-export const BLOGS_PATH = "/blogs";
+export const BLOGS_PATH = "/blog";
 
 export interface BlogSeo extends PageSeo {
   slug: string;

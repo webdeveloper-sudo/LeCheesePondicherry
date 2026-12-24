@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 
 // Parent paths that are real pages; anything else in the trail is plain text
-const LINKED_PATHS = new Set(["/portfolio/facility", "/blogs", "/wholesale", "/contact", "/about"]);
+const LINKED_PATHS = new Set(["/portfolio/facility", "/blog", "/wholesale", "/contact", "/about"]);
 
 /** Slim trail shown under the page banner, so it never covers the banner artwork. */
 export default function Breadcrumbs() {
@@ -19,7 +19,7 @@ export default function Breadcrumbs() {
         </li>
         {parts.map((part, index) => {
           const path = "/" + parts.slice(0, index + 1).join("/");
-          const label = part.replace(/-/g, " ");
+          const label = path === "/blog" ? "Blogs" : part.replace(/-/g, " ");
           const isLast = index === parts.length - 1;
           return (
             <li key={path} className="flex items-center gap-2 capitalize">

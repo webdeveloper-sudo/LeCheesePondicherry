@@ -52,10 +52,10 @@ const AchievementsPage = lazy(() => import("./pages/portfolio/Achievements"));
 const CheeseCookingChallengePage = lazy(() => import("@/pages/challenge/CheeseCookingChallengePage"));
 const CookingChallengeLeaderboardPage = lazy(() => import("@/pages/challenge/CookingChallengeLeaderboardPage"));
 
-/** Blog posts used to live under /stories. */
+/** Blog posts used to live under /stories, then /blogs. */
 function OldBlogUrl() {
   const { slug } = useParams();
-  return <Navigate to={slug ? `/blogs/${slug}` : "/blogs"} replace />;
+  return <Navigate to={slug ? `/blog/${slug}` : "/blog"} replace />;
 }
 
 export default function App() {
@@ -152,9 +152,9 @@ export default function App() {
           <Route path="/products/:slug" element={<ProductPage />} />
           <Route path="/refund-policy" element={<RefundPolicyPage />} />
           <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
-          <Route path="/blogs" element={<AllBlogs />} />
-          <Route path="/blogs/:slug" element={<SingleBlogDetails />} />
-          {["/stories", "/journal", "/journals", "/blog"].flatMap((old) => [
+          <Route path="/blog" element={<AllBlogs />} />
+          <Route path="/blog/:slug" element={<SingleBlogDetails />} />
+          {["/stories", "/journal", "/journals", "/blogs"].flatMap((old) => [
             <Route key={old} path={old} element={<OldBlogUrl />} />,
             <Route key={`${old}/:slug`} path={`${old}/:slug`} element={<OldBlogUrl />} />,
           ])}

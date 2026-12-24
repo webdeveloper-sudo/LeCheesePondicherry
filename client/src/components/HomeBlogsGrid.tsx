@@ -50,7 +50,7 @@ export const HomeBlogsGrid = () => {
           {blogs.slice(0, 3).map((story: any) => (
             <motion.div key={story._id} variants={fadeUp}>
               <Link
-                to={`/blogs/${story.slug}`}
+                to={`/blog/${story.slug}`}
                 className="soft-card overflow-hidden group h-full flex flex-col"
               >
                 <div className="aspect-[16/10] relative overflow-hidden bg-gray-200">
