@@ -17,7 +17,7 @@ import { GiftItems } from "./GiftItems";
 import Icon3D from "./ui/Icon3D";
 import AllBlogs from "@/pages/blogs/AllBlogs";
 import { BlogsGrid } from "@/pages/blogs/components/BlogsGrid";
-import logo from "@/assets/images/logo-christmas.gif";
+import logo from "@/assets/images/logo.webp";
 import DecorativeWrapper from "./DecorativeWrapper";
 import cheesesparks from "@/assets/images/bg-elements/—Pngtree—sliced cheese with crumbs_18128831.webp";
 import cheesslice from "@/assets/images/bg-elements/—Pngtree—sliced cheese with crumbs_18128831.webp";
