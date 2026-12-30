@@ -277,6 +277,59 @@ export const trackBeginCheckout = (
   );
 };
 
+export interface CustomerData {
+  email?: string;
+  phone?: string;
+  firstName?: string;
+  lastName?: string;
+  city?: string;
+  state?: string;
+  zip?: string;
+  /** ISO 3166-1 alpha-2, e.g. "in". Defaults to India. */
+  country?: string;
+}
+
+/**
+ * Makes the customer's contact details available to GTM for Meta Advanced Matching
+ * and the Conversions API, by pushing a `user_data` object to the dataLayer.
+ *
+ * - Values are NORMALISED (trimmed, lower-cased; phone reduced to digits with the
+ *   country code) but NOT hashed. Meta's own tags hash them with SHA-256 before they
+ *   leave the browser/server, which is what Meta expects for Advanced Matching.
+ * - Only fields we actually have are included; an empty field is left out, never "".
+ * - Nothing is pushed unless we have at least an email or a phone, so GTM never reads
+ *   an empty object.
+ *
+ * GTM setup: read this with a Data Layer Variable named `user_data` (and nested paths
+ * such as `user_data.email`), triggered by the Custom Event `user_data`. This does not
+ * touch the purchase/event tracking above.
+ */
+export const pushUserData = (customer: CustomerData) => {
+  const norm = (v?: string) => (v ? String(v).trim().toLowerCase() : "");
+  const digits = (v?: string) => String(v || "").replace(/\D/g, "");
+
+  // Meta wants the phone as digits only, including the country code
+  let phone = digits(customer.phone);
+  if (phone.length === 10) phone = `91${phone}`; // bare 10-digit Indian mobile
+  if (phone.length === 11 && phone.startsWith("0")) phone = `91${phone.slice(1)}`;
+
+  const email = norm(customer.email);
+  const user_data: Record<string, string> = {};
+  if (email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) user_data.email = email;
+  if (phone) user_data.phone = phone;
+  if (customer.firstName) user_data.first_name = norm(customer.firstName);
+  if (customer.lastName) user_data.last_name = norm(customer.lastName);
+  if (customer.city) user_data.city = norm(customer.city);
+  if (customer.state) user_data.state = norm(customer.state);
+  if (customer.zip) user_data.zip = digits(customer.zip);
+  user_data.country = norm(customer.country) || "in";
+
+  // No identifier to match on → nothing worth pushing
+  if (!user_data.email && !user_data.phone) return;
+
+  pushToDataLayer({ event: "user_data", user_data });
+};
+
 const readTrackedPurchases = (): string[] => {
   try {
     const raw = localStorage.getItem(TRACKED_PURCHASES_KEY);

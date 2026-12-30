@@ -31,7 +31,7 @@ import { calculateShipping } from "@/lib/shippingUtils";
 import { restrictedItemsMessage } from "@/lib/deliveryRules";
 import axios from "axios";
 import { API_BASE_URL } from "@/config";
-import { trackBeginCheckout } from "@/lib/gtm";
+import { trackBeginCheckout, pushUserData } from "@/lib/gtm";
 import { productDisplayName } from "@/seo/seoConfig";
 
 
@@ -127,6 +127,7 @@ export default function CheckoutPage() {
   const [couponType, setCouponType] = useState<"first_time" | "flash_sale" | null>(null);
   const [validatingCoupon, setValidatingCoupon] = useState(false);
   const hasTrackedCheckout = useRef(false);
+  const hasPushedUserData = useRef(false);
 
   // Track begin_checkout once, after the customer's cart has fully loaded (a partly
   // loaded cart would report the wrong items and value)
@@ -149,6 +150,26 @@ export default function CheckoutPage() {
       appliedCoupon || undefined
     );
   }, [cartLoading, selectedItems.length, subtotal, appliedCoupon]);
+
+  // Make the customer's contact details available to GTM (Meta Advanced Matching /
+  // Conversions API) once they reach the payment step, when name, phone and address
+  // are confirmed. Pushed once per visit; does not affect the purchase event.
+  useEffect(() => {
+    if (step !== "payment" || hasPushedUserData.current) return;
+    const fullName = (shipping.name || userName || "").trim();
+    const parts = fullName.split(/\s+/).filter(Boolean);
+    pushUserData({
+      email: userEmail,
+      phone: shipping.phone || userMobile,
+      firstName: parts[0],
+      lastName: parts.slice(1).join(" "),
+      city: shipping.city,
+      state: shipping.state,
+      zip: shipping.pincode,
+      country: "in",
+    });
+    hasPushedUserData.current = true;
+  }, [step, shipping.name, shipping.phone, shipping.city, shipping.state, shipping.pincode, userEmail, userMobile, userName]);
 
   useEffect(() => {
     const fetchSettings = async () => {
