@@ -32,7 +32,7 @@ import { products as staticProducts, Product } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 
 import { orderAPI } from "@/lib/api";
-import { trackPurchase } from "@/lib/gtm";
+import { trackPurchase, pushUserData } from "@/lib/gtm";
 import Icon3D from "@/components/ui/Icon3D";
 
 export default function ThankYouPage() {
@@ -152,6 +152,23 @@ export default function ThankYouPage() {
   // trackPurchase refuses a transaction it has already sent, so reloads and remounts do not repeat it.
   useEffect(() => {
     if (!isOrderConfirmation || !orderDetails || !conversionOrderId || orderItems.length === 0) return;
+
+    // Advanced Matching for the Purchase event. The thank-you page is a fresh load
+    // after the payment redirect, so any user_data from checkout is gone — send it
+    // again here (from the saved order + account) before the purchase fires.
+    const purchaseAddr = orderDetails.deliveryAddress || orderDetails.shippingAddress || {};
+    const purchaseName = (purchaseAddr.name || userName || "").trim();
+    const purchaseNameParts = purchaseName.split(/\s+/).filter(Boolean);
+    pushUserData({
+      email: userEmail || orderDetails.email || orderDetails.customerEmail,
+      phone: purchaseAddr.mobile || purchaseAddr.phone || userMobile,
+      firstName: purchaseNameParts[0],
+      lastName: purchaseNameParts.slice(1).join(" "),
+      city: purchaseAddr.city,
+      state: purchaseAddr.state,
+      zip: purchaseAddr.pincode,
+      country: "in",
+    });
 
     const sent = trackPurchase({
       transactionId: String(conversionOrderId),

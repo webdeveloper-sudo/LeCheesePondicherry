@@ -151,16 +151,20 @@ export default function CheckoutPage() {
     );
   }, [cartLoading, selectedItems.length, subtotal, appliedCoupon]);
 
-  // Make the customer's contact details available to GTM (Meta Advanced Matching /
-  // Conversions API) once they reach the payment step, when name, phone and address
-  // are confirmed. Pushed once per visit; does not affect the purchase event.
+  // Make the customer's contact details available for Meta Advanced Matching / the
+  // Conversions API as soon as we know who they are — a logged-in shopper on load, or
+  // a guest once they fill the delivery form — so InitiateCheckout is matched. Pushed
+  // once per visit; the purchase event and its value/currency are untouched.
   useEffect(() => {
-    if (step !== "payment" || hasPushedUserData.current) return;
+    if (hasPushedUserData.current) return;
+    const email = userEmail;
+    const phone = shipping.phone || userMobile;
+    if (!email && !phone) return; // wait until there is something to match on
     const fullName = (shipping.name || userName || "").trim();
     const parts = fullName.split(/\s+/).filter(Boolean);
     pushUserData({
-      email: userEmail,
-      phone: shipping.phone || userMobile,
+      email,
+      phone,
       firstName: parts[0],
       lastName: parts.slice(1).join(" "),
       city: shipping.city,
@@ -169,7 +173,7 @@ export default function CheckoutPage() {
       country: "in",
     });
     hasPushedUserData.current = true;
-  }, [step, shipping.name, shipping.phone, shipping.city, shipping.state, shipping.pincode, userEmail, userMobile, userName]);
+  }, [userEmail, userMobile, userName, shipping.name, shipping.phone, shipping.city, shipping.state, shipping.pincode]);
 
   useEffect(() => {
     const fetchSettings = async () => {

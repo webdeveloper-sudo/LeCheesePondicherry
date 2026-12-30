@@ -39,6 +39,9 @@ export interface GTMPurchaseData {
 
 const DEFAULT_CURRENCY = "INR";
 const TRACKED_PURCHASES_KEY = "lepondy_tracked_purchases";
+// Same pixel ID as index.html; used to attach Advanced Matching data once the
+// customer is known, so the Meta events sent from this file are matched to a person.
+const META_PIXEL_ID = "1331119815418577";
 
 const pushToDataLayer = (payload: Record<string, any>) => {
   if (typeof window === "undefined") return;
@@ -290,19 +293,25 @@ export interface CustomerData {
 }
 
 /**
- * Makes the customer's contact details available to GTM for Meta Advanced Matching
- * and the Conversions API, by pushing a `user_data` object to the dataLayer.
+ * Makes the customer's contact details available for Meta Advanced Matching and the
+ * Conversions API. It does two things, so matching works whichever way the Meta tags
+ * are wired up:
+ *   1. Pushes a `user_data` object to the dataLayer, for any GTM Meta tag (pixel or
+ *      Conversions API) that reads it.
+ *   2. Attaches the same details to the browser pixel via fbq('init', ...), so the
+ *      Meta events this file already sends (InitiateCheckout, Purchase, ...) are
+ *      matched to a person.
  *
  * - Values are NORMALISED (trimmed, lower-cased; phone reduced to digits with the
- *   country code) but NOT hashed. Meta's own tags hash them with SHA-256 before they
- *   leave the browser/server, which is what Meta expects for Advanced Matching.
+ *   country code) but NOT hashed. Meta hashes them with SHA-256 before they leave the
+ *   browser, which is what Advanced Matching expects — so do not hash them again.
  * - Only fields we actually have are included; an empty field is left out, never "".
- * - Nothing is pushed unless we have at least an email or a phone, so GTM never reads
- *   an empty object.
+ * - Nothing happens unless we have at least an email or a phone.
+ * - The purchase/event value, currency and product tracking above are untouched; this
+ *   only adds who the customer is.
  *
- * GTM setup: read this with a Data Layer Variable named `user_data` (and nested paths
- * such as `user_data.email`), triggered by the Custom Event `user_data`. This does not
- * touch the purchase/event tracking above.
+ * GTM setup: read it with a Data Layer Variable named `user_data` (and nested paths
+ * such as `user_data.email`), triggered by the Custom Event `user_data`.
  */
 export const pushUserData = (customer: CustomerData) => {
   const norm = (v?: string) => (v ? String(v).trim().toLowerCase() : "");
@@ -324,10 +333,26 @@ export const pushUserData = (customer: CustomerData) => {
   if (customer.zip) user_data.zip = digits(customer.zip);
   user_data.country = norm(customer.country) || "in";
 
-  // No identifier to match on → nothing worth pushing
+  // No identifier to match on → nothing worth sending
   if (!user_data.email && !user_data.phone) return;
 
+  // 1. dataLayer, for GTM's Meta tags (pixel + Conversions API)
   pushToDataLayer({ event: "user_data", user_data });
+
+  // 2. Browser pixel Advanced Matching, using Meta's short field names
+  if (typeof window !== "undefined" && typeof window.fbq === "function") {
+    const am: Record<string, string> = {};
+    if (user_data.email) am.em = user_data.email;
+    if (user_data.phone) am.ph = user_data.phone;
+    if (user_data.first_name) am.fn = user_data.first_name;
+    if (user_data.last_name) am.ln = user_data.last_name;
+    if (user_data.city) am.ct = user_data.city;
+    if (user_data.state) am.st = user_data.state;
+    if (user_data.zip) am.zp = user_data.zip;
+    if (user_data.country) am.country = user_data.country;
+    // Re-init with the same pixel ID only adds the matching data; it sends no PageView.
+    window.fbq("init", META_PIXEL_ID, am);
+  }
 };
 
 const readTrackedPurchases = (): string[] => {
